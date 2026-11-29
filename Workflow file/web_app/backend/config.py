@@ -12,7 +12,11 @@ WEB_DIR = Path(__file__).resolve().parent.parent            # .../Workflow file/
 WORKFLOW_DIR = WEB_DIR.parent                               # .../Workflow file
 PROJECT_DIR = WORKFLOW_DIR.parent
 FRONTEND_DIR = WEB_DIR / "frontend"
-DATA_DIR = WEB_DIR / "data"                                 # audit log and derived caches (safe to delete)
+# Vercel sets VERCEL=1 on its servers; there the code folder is read-only and only /tmp can be written.
+ON_VERCEL = bool(os.environ.get("VERCEL"))
+# Audit log and derived caches (safe to delete). GROUNDWORK_DATA_DIR overrides the location.
+DATA_DIR = Path(os.environ.get("GROUNDWORK_DATA_DIR")
+                or ("/tmp/groundwork" if ON_VERCEL else WEB_DIR / "data"))
 CACHE_DIR = DATA_DIR / "cache"
 
 NOTEBOOK_PATH = WORKFLOW_DIR / "House_Price_OSEMN_Workflow_v2.ipynb"
@@ -88,7 +92,7 @@ def key_source():
 TITLE = ("A Hybrid Machine Learning and LLM-Based Framework for Property"
          " Price Prediction and Locality Recommendation")
 
-HOST = setting("GROUNDWORK_HOST", "127.0.0.1")
+HOST = setting("GROUNDWORK_HOST", "0.0.0.0" if ON_VERCEL else "127.0.0.1")
 PORT = int(setting("GROUNDWORK_PORT", "8600"))
 
 # Usage controls for calls that reach the language model.

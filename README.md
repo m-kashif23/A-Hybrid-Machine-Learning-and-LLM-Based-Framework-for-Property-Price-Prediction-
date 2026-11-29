@@ -83,6 +83,21 @@ python -m pytest tests -q -p no:cacheprovider    # tests
 python tools/notebook_parity.py                  # compares the web app's top ten with the notebook's ranking functions
 ```
 
+**Deploying Groundwork to Vercel.** The deployment is built from local files, because the generated data is
+not in this repository. Building and deploying the bundle does not use git.
+
+```bash
+cd "Workflow file/web_app"
+python tools/build_vercel_bundle.py         # assembles ~/groundwork-vercel: app, results and generated data, no keys
+cd ~/groundwork-vercel
+npx vercel@latest deploy --prod
+```
+
+The function is larger than Vercel's standard 500 MB Python limit, so the Vercel project needs the environment
+variable `VERCEL_SUPPORT_LARGE_FUNCTIONS=1`. Set `OPENAI_API_KEY` there too, for live search. On Vercel the app
+writes only to `/tmp`, loads the data inside the first request after a cold start, and never serves the
+request log.
+
 **Labelling application**
 
 ```bash

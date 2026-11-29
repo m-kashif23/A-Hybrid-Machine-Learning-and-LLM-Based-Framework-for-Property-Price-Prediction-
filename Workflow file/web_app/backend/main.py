@@ -89,8 +89,18 @@ async def unexpected(request, error):
     return problem(500, "server_error", "Something went wrong on the server. The error has been logged.")
 
 
+def load_in_request():
+    """On Vercel, load the artefacts inside the request that needs them (about 20 s after a cold start).
+
+    A serverless instance may never run the start-up hook, and may pause background threads between requests,
+    so waiting for the background loader could leave the site 'loading' for good. Locally nothing changes."""
+    if config.ON_VERCEL and not engine.ready and not engine.load_error:
+        engine.warm()
+
+
 def loaded():
     """Dependency: the artefacts, or a 503 that the page turns into a 'still loading' state."""
+    load_in_request()
     if engine.load_error:
         raise HTTPException(503, {"code": "artefacts_unavailable",
                                   "message": "The notebook's prototype artefacts could not be loaded: " + engine.load_error})
@@ -112,6 +122,7 @@ def llm_allowed(request: Request):
 # ---------------------------------------------------------------------------------------- status
 @app.get("/api/health")
 def health():
+    load_in_request()
     key = config.api_key()
     body = {"status": "error" if engine.load_error else "ready" if engine.ready else "loading",
             "detail": engine.load_error,
@@ -438,7 +449,8 @@ def export_figures():
 @app.get("/api/export/audit.csv")
 def export_audit(request: Request):
     # The log holds what every visitor typed, so it is handed only to the machine the server runs on.
-    if (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost", "testclient"):
+    # On Vercel every visitor arrives through Vercel's proxy, so the log is never handed out there.
+    if config.ON_VERCEL or (request.client.host if request.client else "") not in ("127.0.0.1", "::1", "localhost", "testclient"):
         raise HTTPException(403, {"code": "local_only", "message": "The request log can be downloaded only on the "
                                                                    "computer that runs Groundwork."})
     return attachment(exports.audit_csv(), "text/csv", "groundwork_request_log.csv")
