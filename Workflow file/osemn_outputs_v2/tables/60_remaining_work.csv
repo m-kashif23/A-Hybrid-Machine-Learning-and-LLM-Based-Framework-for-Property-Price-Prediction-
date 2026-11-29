@@ -1,0 +1,8 @@
+item,status in this run,what is still needed
+Verification of the 96 free-form gold labels (RO2),Verified: 2 of 96 queries,Fill labelling/gold_label_verification.csv and save it as DataSet/human_labels/gold_label_verification.csv
+Queries written by people (RO2),Pending,Queries with gold slots in DataSet/human_labels/human_queries.csv
+Relevance labels from people on the persona sample (RO3),Pending: sheet of 100 listings is ready,Fill labelling/relevance_human_sample.csv and save it as DataSet/human_labels/relevance_human_sample.csv
+Explanation ratings by the author and a second rater (RO4),Pending: blind sheet of 50 explanations is ready,Each rater fills labelling/explanation_rating_sheet.csv independently and saves it as explanation_ratings_author.csv / explanation_ratings_rater2.csv in DataSet/human_labels
+Latency of the deployed prototype,Measured on a local Streamlit server (app_v2),A test at realistic load
+Temporal validation,Forward-in-time check inside the six-month window (Section 4.11),Sales covering several years
+Property type,Not a constraint: the data has no property-type field; the app says so,A dataset that records the property type

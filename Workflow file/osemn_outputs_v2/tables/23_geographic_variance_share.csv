@@ -1,0 +1,5 @@
+level,groups,variance_explained_price_pct,adjusted_price_pct,variance_explained_log1p(price)_pct,adjusted_log1p(price)_pct
+state,52,13.7,13.7,23.9,23.9
+ZIP3 (first three ZIP digits),820,28.0,28.0,40.7,40.6
+city (within state),17839,42.1,40.8,53.6,52.5
+ZIP code,19695,46.7,45.4,57.8,56.8

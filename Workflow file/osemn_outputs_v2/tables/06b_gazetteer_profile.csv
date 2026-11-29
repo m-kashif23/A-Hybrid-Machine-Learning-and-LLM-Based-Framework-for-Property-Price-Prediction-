@@ -1,0 +1,8 @@
+item,value
+source,"US Census Bureau, 2023 Gazetteer Files, ZIP Code Tabulation Areas"
+file,2023_Gaz_zcta_national.txt
+file size (MB),6.5
+SHA-256,dd7e3573594f3898e503482a7538f1b9682be31ad095abe9bdcb427453a036eb
+ZIP areas with a centroid,"33,791"
+latitude range,-14.32 to 71.25
+longitude range,-176.67 to 145.75

@@ -1,0 +1,4 @@
+variant,explanations,mean_words,factual_claims,unsupported_claims,explanations_with_an_unsupported_claim_pct,numbers_stated,numbers_not_in_evidence,unsupported_claim_rate_pct,numbers_not_in_evidence_pct
+Template,50,92.9,469,0,0.0,596,0,0.0,0.0
+Grounded LLM,50,122.34,465,3,6.0,587,0,0.6451612903225806,0.0
+Ungrounded LLM,50,90.72,256,114,98.0,171,0,44.53125,0.0

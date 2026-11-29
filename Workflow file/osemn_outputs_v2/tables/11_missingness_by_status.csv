@@ -1,0 +1,8 @@
+field,for_sale,sold,all_statuses,handling
+bed,29.553969554157028,8.606253403543874,21.820414735434454,"median imputation fitted on each training fold, plus a missing-value flag"
+bath,29.37074937845025,9.586350834222463,22.066672428144514,"median imputation fitted on each training fold, plus a missing-value flag"
+house_size,33.395103745450136,12.759377764416858,25.77673060390901,"median imputation fitted on each training fold, plus a missing-value flag"
+acre_lot,13.986960434248399,13.376635857150953,13.761638564300366,"median imputation fitted on each training fold, plus a missing-value flag"
+prev_sold_date,50.99981540981905,0.00012320520813055807,32.17156164857108,kept as recorded; not used as a model input (Section 3.4)
+brokered_by,0.10621145958917147,0.37207972855428545,0.20436568403145766,kept as recorded; not used as a model input
+street,0.5469926221612049,0.28041505370515024,0.44857653592660485,kept as recorded; used only for the relisting key

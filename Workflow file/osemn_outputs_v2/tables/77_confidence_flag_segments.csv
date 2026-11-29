@@ -1,0 +1,9 @@
+segment,records,MdAPE,flagged
+predicted <100k,8209,50.77365266122209,True
+predicted 100-250k,43803,22.857061567723672,False
+predicted 250-500k,67481,15.517331203502485,False
+predicted 500k-1M,35154,16.132376152719296,False
+predicted 1-2M,9603,21.353651240412827,False
+predicted >2M,2389,25.566999133663323,False
+living area missing,20793,50.42655460357273,True
+fewer than 10 sold records in the ZIP code,6264,34.71902688808525,True

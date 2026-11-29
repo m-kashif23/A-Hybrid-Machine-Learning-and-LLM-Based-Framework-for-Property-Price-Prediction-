@@ -1,0 +1,14 @@
+step,population,records_before,records_after,removed,removed_pct,reason
+0. raw download,all statuses,2226382,2226382,0,0.0,starting point
+1a. price present,all statuses,2226382,2224841,1541,0.069,a missing target cannot be imputed
+1b. price positive,all statuses,2224841,2224561,280,0.013,zero and negative values are not valid prices
+1c. status is for_sale or sold,all statuses,2224561,2200109,24452,1.099,ready_to_build records have no concrete price for an existing home
+"2. city, state and five-digit ZIP present",all statuses,2200109,2198512,1597,0.073,the locality aggregates and the recommendation layer are keyed on them
+3. impossible structural values set to missing,all statuses,2198512,2198512,0,0.0,"2,269 values blanked; the row keeps its valid price and location"
+4a. exact duplicate rows removed,all statuses,2198512,2198510,2,0.0,byte-identical records are scraping artefacts
+"4b. relisted properties grouped, not removed",all statuses,2198510,2198510,0,0.0,"289,891 records in 140,987 street + ZIP groups share a property_group_id"
+5. records with missing non-target fields kept,all statuses,2198510,2198510,0,0.0,nothing is imputed here; imputers are fitted on training folds only
+5b. ZIP centroid attached where the gazetteer resolves it,all statuses,2198510,2198510,0,0.0,"2,197,284 records receive approximate coordinates; the others keep missing coordinates and stay in the data"
+6a. for-sale inventory (asking price),for_sale,2198510,1386856,0,0.0,kept with flags for filtering and ranking; never used to train the price model
+6b. sold-status records (sold price),sold,2198510,811654,0,0.0,the only population that defines the RO1 target
+7. sold price inside the plausible band,sold,811654,808561,3093,0.381,"extreme-price rule: below $10,000, above $20,000,000 or a placeholder value"

@@ -1,0 +1,4 @@
+variant,hall_schools,hall_safety or crime,hall_amenities or services,hall_market trend or forecast,hall_value judgement or advice,hall_neighbourhood character,hall_condition of the home
+Template,0,0,0,0,0,0,0
+Grounded LLM,0,0,0,0,0,0,0
+Ungrounded LLM,6,0,21,1,8,18,0

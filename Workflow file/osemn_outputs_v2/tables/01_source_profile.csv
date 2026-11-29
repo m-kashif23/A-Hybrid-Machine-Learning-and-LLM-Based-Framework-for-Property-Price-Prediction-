@@ -1,0 +1,9 @@
+item,value
+dataset,USA Real Estate Dataset
+publisher / origin,Kaggle (Ahmed Shahriar Sakib); compiled from realtor.com
+file,realtor-data.zip.csv
+file size (MB),170.6
+SHA-256,2678a7d0a1054861464d0dbdf938c133ffd3e5c5f22c8065255bab87e9af0de4
+records in file,"2,226,382"
+records analysed,"2,226,382"
+columns,12

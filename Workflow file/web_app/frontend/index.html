@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Hybrid Machine Learning and LLM-Based Framework for Property Price Prediction and Locality Recommendation</title>
+  <meta name="description" content="A Hybrid Machine Learning and LLM-Based Framework for Property Price Prediction and Locality Recommendation: explore the notebook's results, the data and the model, and try the live pipeline.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/InterTight-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/views.css">
+  <link rel="modulepreload" href="/js/lib/dom.js">
+  <link rel="modulepreload" href="/js/lib/api.js">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="wordmark" href="#/overview" aria-label="Groundwork, overview">
+        <svg class="wordmark__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5.5 20.5V10.2L12 4.5l6.5 5.7v10.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 16.5h6" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Groundwork</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Sections">
+        <a href="#/overview" data-route="overview">Overview</a>
+        <a href="#/search" data-route="search">Search</a>
+        <a href="#/insights" data-route="insights">Insights</a>
+        <a href="#/data" data-route="data">Data</a>
+        <a href="#/model" data-route="model">Model</a>
+        <a href="#/assistant" data-route="assistant">Assistant</a>
+        <a href="#/reports" data-route="reports">Reports</a>
+      </nav>
+      <div class="nav__tools">
+        <button class="status" id="status" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <span class="status__dot" aria-hidden="true"></span><span class="status__text">Starting</span>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/><path class="icon-moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+        </button>
+        <button class="icon-button nav__menu" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="status-panel" id="status-panel" role="dialog" aria-label="System status" hidden></div>
+  </header>
+
+  <main id="view" tabindex="-1">
+    <div class="boot" id="boot" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading Groundwork</p>
+    </div>
+    <noscript><p class="boot">Groundwork needs JavaScript to draw its charts and talk to the model.</p></noscript>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p><strong>Groundwork</strong> is the web front end of the WQD7025 research project “A Hybrid Machine Learning and LLM-Based Framework for Property Price Prediction and Locality Recommendation”, Universiti Malaya. Every result shown comes from the project notebook. Prices are based on 2021–2022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates; they are not current market prices, and the estimate is a model output, not a market value. Nothing here is legal, mortgage, tax or financial advice.</p>
+      <p class="footer__meta" id="footer-meta"></p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

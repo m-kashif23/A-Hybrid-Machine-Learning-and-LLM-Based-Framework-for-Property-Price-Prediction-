@@ -1,0 +1,25 @@
+parser,category,queries,exact_match
+Rules (regular expressions),canonical,60,1.0
+Rules (regular expressions),paraphrase,60,0.5833333333333334
+Rules (regular expressions),colloquial,60,0.6333333333333333
+Rules (regular expressions),missing location,60,1.0
+Rules (regular expressions),conflicting constraints,60,1.0
+Rules (regular expressions),out of scope,60,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",canonical,60,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",paraphrase,60,0.9666666666666667
+"LLM gpt-4.1-2025-04-14, strict schema",colloquial,60,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",missing location,60,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",conflicting constraints,60,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",out of scope,60,0.9833333333333333
+"LLM gpt-4.1-mini-2025-04-14, strict schema",canonical,60,0.9166666666666666
+"LLM gpt-4.1-mini-2025-04-14, strict schema",paraphrase,60,0.9333333333333333
+"LLM gpt-4.1-mini-2025-04-14, strict schema",colloquial,60,0.9
+"LLM gpt-4.1-mini-2025-04-14, strict schema",missing location,60,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",conflicting constraints,60,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",out of scope,60,0.13333333333333333
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",canonical,60,0.65
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",paraphrase,60,0.8833333333333333
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",colloquial,60,0.8166666666666667
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",missing location,60,0.7166666666666667
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",conflicting constraints,60,0.7833333333333333
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",out of scope,60,0.4166666666666667

@@ -1,0 +1,3 @@
+parser,searchable_queries,answered,not_answered,recommended_listings_meeting_gold_pct,queries_fully_correct_pct
+Rules (regular expressions),56,38,18,61.53846153846154,30.357142857142858
+"LLM gpt-4.1-2025-04-14, strict schema",56,56,0,100.0,100.0

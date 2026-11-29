@@ -1,0 +1,12 @@
+measure,value
+records with a complete street + ZIP key,2188648.0
+incomplete-key records kept as single-record groups,9862.0
+distinct property groups,2049606.0
+groups with more than one record (relisted properties),140987.0
+records inside a relisted group,289891.0
+relisted groups containing both for_sale and sold records,125155.0
+relisted groups among sold-status records only,1126.0
+sold-status records inside those groups,2564.0
+largest group (records),31.0
+relisted groups whose records all show the same price (%),89.0
+90th percentile of the max/min price ratio inside a relisted group,1.0189

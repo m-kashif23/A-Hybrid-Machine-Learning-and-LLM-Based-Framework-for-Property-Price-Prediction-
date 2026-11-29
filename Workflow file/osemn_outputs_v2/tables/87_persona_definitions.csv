@@ -1,0 +1,25 @@
+persona,description,stated intent,family household,min bedrooms,min bathrooms,budget (quantile of local listed prices),distance limit (km),nice-to-have needs,edge persona
+P01,"Young couple, first home",owner_occupier,False,2,,0.5,15.0,"headroom, short_commute, complete_listing",False
+P02,"First-time buyer, tight budget",unspecified,False,1,,0.3,,"starter_price, complete_listing",False
+P03,Family of four,owner_occupier,True,3,2.0,0.7,20.0,"spacious, yard, extra_bedroom",False
+P04,Large family,owner_occupier,True,4,2.0,0.8,25.0,"spacious, yard, extra_bath",False
+P05,Buy-to-let investor,investment,False,2,,0.5,,"low_price_per_sqft, active_market, complete_listing",False
+P06,Portfolio investor,investment,False,3,,0.6,25.0,"low_price_per_sqft, active_market, headroom",False
+P07,Commuting professional,owner_occupier,False,1,,0.6,10.0,"short_commute, complete_listing",False
+P08,Remote worker who wants space,owner_occupier,False,3,,0.6,30.0,"spacious, yard, extra_bedroom",False
+P09,Retired downsizer,owner_occupier,False,2,,0.5,25.0,"compact, headroom, complete_listing",False
+P10,Single parent,owner_occupier,True,3,,0.4,15.0,"headroom, short_commute, complete_listing",False
+P11,High-budget buyer,owner_occupier,False,4,3.0,0.95,20.0,"spacious, yard, extra_bath",False
+P12,Low-budget investor,investment,False,1,,0.25,,"low_price_per_sqft, starter_price, active_market",False
+P13,Multi-generational household,owner_occupier,True,5,3.0,0.9,30.0,"spacious, extra_bath",False
+P14,Small household near the centre,unspecified,False,1,,0.4,5.0,"short_commute, headroom",False
+P15,Growing family,owner_occupier,True,3,,0.6,,"extra_bedroom, yard, complete_listing",False
+P16,Investor in larger homes,investment,False,4,,0.7,25.0,"low_price_per_sqft, extra_bath, active_market",False
+P17,"Couple, no stated purpose",unspecified,False,2,2.0,0.6,20.0,"spacious, complete_listing",False
+P18,Keen gardener,owner_occupier,False,2,,0.5,30.0,"yard, headroom",False
+P19,"Edge: very low budget, three bedrooms",owner_occupier,False,3,,0.05,15.0,"headroom, complete_listing",True
+P20,"Edge: five bedrooms, four bathrooms, median budget",unspecified,False,5,4.0,0.5,,"spacious, complete_listing",True
+P21,Edge: very small radius,owner_occupier,False,2,,0.5,3.0,"short_commute, headroom",True
+P22,Edge: no budget stated,unspecified,False,2,,,15.0,"spacious, complete_listing",True
+P23,Edge: investor in a small market,investment,False,2,,0.5,,"low_price_per_sqft, active_market",True
+P24,"Edge: family, no bedroom count stated",owner_occupier,True,3,,0.6,20.0,"spacious, yard",True

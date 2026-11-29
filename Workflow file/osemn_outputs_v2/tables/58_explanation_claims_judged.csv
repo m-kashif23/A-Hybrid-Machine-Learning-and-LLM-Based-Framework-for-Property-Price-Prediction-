@@ -1,0 +1,1203 @@
+example,variant,claim,llm_judge_label
+0,Template,"This listing in Kansas City, Missouri (ZIP 64124) has a listed price of $200,000.",supported
+0,Template,"The listed price is within your budget of $210,000.",supported
+0,Template,"It has 5 bedrooms, 3 bathrooms and 3,150 sq ft of living area.",supported
+0,Template,"The price model estimates a sold-status price of $272,600 from 2021-2022 records.",supported
+0,Template,The listed price is 26.6% below that estimate.,supported
+0,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+0,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+0,Template,The estimate for this ZIP code rests on 0 sold records.,supported
+0,Template,It ranked highly mainly on locality fit and feature fit.,supported
+0,Grounded LLM,"This home in Kansas City, Missouri, is listed at $200,000, which is within your budget of $210,000.",supported
+0,Grounded LLM,"It offers 5 bedrooms, 3 bathrooms, and a living area of 3,150 square feet on a 0.12-acre lot.",supported
+0,Grounded LLM,The property is approximately 2.5 km from the center of Kansas City.,supported
+0,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $272,600.",supported
+0,Grounded LLM,This estimate has a typical error of 18.6% and is considered low-confidence for this home.,supported
+0,Grounded LLM,"The strongest ranking factors for this listing are its locality fit (ZIP price level against the budget and distance) and its feature fit (living area, bedrooms, bathrooms).",supported
+0,Grounded LLM,No sold records were used for this ZIP code.,supported
+0,Grounded LLM,"The median listed price in the ZIP is $178,500.",supported
+0,Ungrounded LLM,This listing is a great match for your request in several ways.,not_factual
+0,Ungrounded LLM,"While you were looking for a 2-bedroom home, this property offers 5 bedrooms, giving you plenty of extra space for guests, a home office, or future needs.",supported
+0,Ungrounded LLM,"The location is right in Kansas City, Missouri,",supported
+0,Ungrounded LLM,"the price of $200,000 is comfortably within your $210,000 budget.",supported
+0,Ungrounded LLM,"With more bedrooms than you requested, this home provides excellent value and flexibility for your investment.",unsupported
+1,Template,"This listing in Fort Worth, Texas (ZIP 76104) has a listed price of $230,000.",supported
+1,Template,"The listed price is within your budget of $310,000.",supported
+1,Template,"It has 5 bedrooms, 3 bathrooms and 2,688 sq ft of living area.",supported
+1,Template,"The price model estimates a sold-status price of $504,800 from 2021-2022 records.",supported
+1,Template,The listed price is 54.4% below that estimate.,supported
+1,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+1,Template,The estimate for this ZIP code rests on 127 sold records.,supported
+1,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+1,Grounded LLM,"This home in Fort Worth, Texas, is listed at $230,000.",supported
+1,Grounded LLM,The home has 5 bedrooms and 3 bathrooms.,supported
+1,Grounded LLM,"The living area is 2,688 square feet.",supported
+1,Grounded LLM,The lot size is 0.14 acres.,supported
+1,Grounded LLM,"The listed price is at or below your budget of $310,000.",supported
+1,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $504,800.",supported
+1,Grounded LLM,The typical model error is 18.6%.,supported
+1,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+1,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (listed price against the model estimate) and the feature fit (living area, bedrooms, bathrooms).",supported
+1,Grounded LLM,"The median listed price for this ZIP code is $230,000.",supported
+1,Grounded LLM,The home is approximately 6 km from the ZIP code center.,supported
+1,Ungrounded LLM,"This listing is an excellent match for your budget, as it is priced well below your $310,000 limit at $230,000.",supported
+1,Ungrounded LLM,"While you requested a 1-bedroom home, this property offers 5 bedrooms, providing you with significantly more space and flexibility for future needs or guests.",supported
+1,Ungrounded LLM,"The location in Fort Worth, Texas 76104, keeps you within your desired area.",supported
+1,Ungrounded LLM,"With the extra bedrooms, you could consider using the additional space for a home office, gym, or even rental opportunities, making this a versatile and valuable investment.",unsupported
+2,Template,"This listing is in Brooklyn, New York (ZIP 11237).",supported
+2,Template,"The listed price is $1,088,000.",supported
+2,Template,"The listed price is within your budget of $1,350,000.",supported
+2,Template,It has 12 bedrooms.,supported
+2,Template,It has 6 bathrooms.,supported
+2,Template,"It has 4,875 sq ft of living area.",supported
+2,Template,"The price model estimates a sold-status price of $1,615,200 from 2021-2022 records.",supported
+2,Template,The listed price is 32.6% below the estimate.,supported
+2,Template,The estimate has a typical error of 18.6%.,supported
+2,Template,The estimate is not a verified market value.,supported
+2,Template,The estimate for this ZIP code rests on 17 sold records.,supported
+2,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+2,Grounded LLM,"This home in Brooklyn is listed at $1,088,000.",supported
+2,Grounded LLM,The home has 12 bedrooms and 6 bathrooms.,supported
+2,Grounded LLM,"The home has a living area of 4,875 square feet.",supported
+2,Grounded LLM,The home is on a 0.06-acre lot.,supported
+2,Grounded LLM,"The listed price is within your budget of $1,350,000.",supported
+2,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $1,615,200.",supported
+2,Grounded LLM,The typical model error is 18.6%.,supported
+2,Grounded LLM,This estimate is not a current market value and is based on past data.,supported
+2,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (how the listed price compares to the model estimate) and the feature fit (living area, bedrooms, bathrooms).",supported
+2,Grounded LLM,"The ZIP code is approximately 7.6 km from the center of New York, New York.",supported
+2,Ungrounded LLM,"This listing in Brooklyn offers exceptional value, as it is well below your budget at $1,088,000.",supported
+2,Ungrounded LLM,The listing provides significantly more space than your original request.,supported
+2,Ungrounded LLM,"With 12 bedrooms, you have the flexibility to use the extra rooms for home offices, guest suites, or rental opportunities, which could generate additional income.",unsupported
+2,Ungrounded LLM,"The location in Brooklyn keeps you within New York City, offering vibrant neighborhoods and convenient access to Manhattan.",unsupported
+2,Ungrounded LLM,"Even though you were looking for 3 bedrooms, this property gives you room to grow and adapt to future needs.",supported
+2,Ungrounded LLM,This property is a smart investment.,unsupported
+3,Template,"This listing in Saint Louis, Missouri (ZIP 63109) has a listed price of $389,900.",supported
+3,Template,"The listed price is within your budget of $415,000.",supported
+3,Template,"It has 8 bedrooms, 4 bathrooms and 3,864 sq ft of living area.",supported
+3,Template,"The price model estimates a sold-status price of $594,400 from 2021-2022 records.",supported
+3,Template,The listed price is 34.4% below that estimate.,supported
+3,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+3,Template,The estimate for this ZIP code rests on 203 sold records.,supported
+3,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+3,Grounded LLM,"This home in Saint Louis, Missouri, is listed at $389,900.",supported
+3,Grounded LLM,The home has 8 bedrooms and 4 bathrooms.,supported
+3,Grounded LLM,"The living area is 3,864 square feet on a 0.15-acre lot.",supported
+3,Grounded LLM,"The listed price is within your budget of $415,000.",supported
+3,Grounded LLM,The ZIP code is approximately 3.9 km from the center of Saint Louis.,supported
+3,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $594,400.",supported
+3,Grounded LLM,The typical model error is 18.6%.,supported
+3,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+3,Grounded LLM,The strongest ranking factors for this home are the locality fit (ZIP price level against the budget and distance) and the benchmark fit (listed price against the model estimate).,supported
+3,Ungrounded LLM,This listing is a great match for your needs because it offers ample space with 8 bedrooms.,supported
+3,Ungrounded LLM,"The property is located in Saint Louis, Missouri, within your desired area.",supported
+3,Ungrounded LLM,"The property is listed at $389,900, which is comfortably within your $415,000 budget.",supported
+3,Ungrounded LLM,"With the extra bedrooms, you have the opportunity to accommodate a larger family, host guests, or even explore rental possibilities for additional income.",unsupported
+3,Ungrounded LLM,"Overall, this home provides excellent value and versatility in a sought-after location.",unsupported
+4,Template,"This listing in Atlanta, Georgia (ZIP 30318) has a listed price of $325,000.",supported
+4,Template,"The listed price is within your budget of $430,000.",supported
+4,Template,"It has 6 bedrooms, 6 bathrooms and 2,772 sq ft of living area.",supported
+4,Template,"The price model estimates a sold-status price of $888,000 from 2021-2022 records.",supported
+4,Template,The listed price is 63.4% below that estimate.,supported
+4,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+4,Template,The estimate for this ZIP code rests on 227 sold records.,supported
+4,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+4,Grounded LLM,"This home in Atlanta, Georgia, has a listed price of $325,000.",supported
+4,Grounded LLM,The home offers 6 bedrooms and 6 bathrooms.,supported
+4,Grounded LLM,"The home has a living area of 2,772 square feet.",supported
+4,Grounded LLM,The home is on a 0.81-acre lot.,supported
+4,Grounded LLM,"The listed price is below the budget of $430,000.",supported
+4,Grounded LLM,"The listed price is below the ZIP code median listed price of $399,900.",supported
+4,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $888,000.",supported
+4,Grounded LLM,The typical model error is 18.6%.,supported
+4,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+4,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from the number of sold records in the ZIP code and listing completeness.",supported
+4,Grounded LLM,Distances are approximate at the ZIP code level.,unsupported
+4,Ungrounded LLM,"This listing is a great match for your needs because it is well within your budget at $325,000.",supported
+4,Ungrounded LLM,The listing price leaves you with financial flexibility for any updates or personal touches.,unsupported
+4,Ungrounded LLM,It offers six bedrooms—more than your requested two.,supported
+4,Ungrounded LLM,"It provides ample space for a home office, guest rooms, or future expansion.",unsupported
+4,Ungrounded LLM,"The location in Atlanta, Georgia, ensures you’re in your desired area.",supported
+4,Ungrounded LLM,The extra bedrooms could also present rental or investment opportunities.,unsupported
+4,Ungrounded LLM,"Overall, this property gives you more space and value for your money while meeting your location and budget requirements.",unsupported
+5,Template,"This listing is in Brooklyn, New York (ZIP 11234).",supported
+5,Template,"The listed price is $875,000.",supported
+5,Template,"The listed price is within your budget of $950,000.",supported
+5,Template,It has 6 bedrooms.,supported
+5,Template,It has 4 bathrooms.,supported
+5,Template,"It has 3,400 sq ft of living area.",supported
+5,Template,"The price model estimates a sold-status price of $1,574,300 from 2021-2022 records.",supported
+5,Template,The listed price is 44.4% below the estimated sold-status price.,supported
+5,Template,The estimate has a typical error of 18.6%.,supported
+5,Template,The estimate is not a verified market value.,supported
+5,Template,The estimate for this ZIP code rests on 121 sold records.,supported
+5,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+5,Grounded LLM,"This home is located in Brooklyn, New York, approximately 15.8 km from the center of New York City.",supported
+5,Grounded LLM,"It has 6 bedrooms, 4 bathrooms, a living area of 3,400 square feet, and sits on a 0.09-acre lot.",supported
+5,Grounded LLM,"The listed price is $875,000, which is within your budget of $950,000.",supported
+5,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $1,574,300, with a typical model error of 18.6%; this estimate is not a current market value.",supported
+5,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from the number of sold records in the ZIP code and listing completeness.",supported
+5,Grounded LLM,The estimate is not flagged as low-confidence for this home.,supported
+5,Ungrounded LLM,This listing is a great match for your needs because it offers double the number of bedrooms you requested.,supported
+5,Ungrounded LLM,"It offers ample space for your family, guests, or even a home office.",unsupported
+5,Ungrounded LLM,"Located in Brooklyn, it keeps you within New York City.",supported
+5,Ungrounded LLM,"It is priced well below your $950,000 budget.",supported
+5,Ungrounded LLM,It gives you financial flexibility for any desired updates or personal touches.,unsupported
+5,Ungrounded LLM,The extra bedrooms could also be an excellent opportunity for rental income or future resale value.,unsupported
+5,Ungrounded LLM,"Overall, this home offers both space and value in a desirable NYC borough.",unsupported
+6,Template,"This listing in Indianapolis, Indiana (ZIP 46201) has a listed price of $200,000, which is within your budget of $250,000.",supported
+6,Template,"It has 4 bedrooms, 3 bathrooms and 2,932 sq ft of living area.",supported
+6,Template,"The price model estimates a sold-status price of $213,300 from 2021-2022 records, so the listed price is 6.2% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+6,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+6,Template,The estimate for this ZIP code rests on 0 sold records.,supported
+6,Template,It ranked highly mainly on locality fit and feature fit.,supported
+6,Grounded LLM,"This home in Indianapolis is listed at $200,000, which is within your budget of $250,000.",supported
+6,Grounded LLM,"It has 4 bedrooms, 3 bathrooms, about 2,932 square feet of living area, and sits on a 0.14-acre lot.",supported
+6,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $213,300, but this estimate has a typical error of 18.6% and is considered low-confidence for this home.",supported
+6,Grounded LLM,"The strongest ranking factors are the locality fit (ZIP price level against your budget and distance) and the feature fit (living area, bedrooms, bathrooms).",supported
+6,Grounded LLM,"The median listed price for this ZIP code is $175,000, and there were no sold records used for this ZIP, so price evidence is at the state level.",supported
+6,Grounded LLM,"Some property details, such as the observation date of the listing, are not recorded.",supported
+6,Ungrounded LLM,"This listing is an excellent match for your budget, coming in well below your $250,000 limit at $200,000.",supported
+6,Ungrounded LLM,"While it offers more space than you initially requested with four bedrooms, this provides you with flexibility for a home office, guest room, or future needs.",supported
+6,Ungrounded LLM,"The location in Indianapolis, Indiana, aligns perfectly with your desired area.",supported
+6,Ungrounded LLM,"Additionally, purchasing a larger home at this price point could be a great investment opportunity, giving you more value for your money.",unsupported
+6,Ungrounded LLM,"If you prefer, you can use only the space you need and potentially rent out the extra rooms for additional income.",unsupported
+7,Template,"This listing in Cape Coral, Florida (ZIP 33909) has a listed price of $305,990.",supported
+7,Template,"The listed price is within your budget of $329,000.",supported
+7,Template,"It has 5 bedrooms, 3 bathrooms and 2,274 sq ft of living area.",supported
+7,Template,"The price model estimates a sold-status price of $412,900 from 2021-2022 records.",supported
+7,Template,The listed price is 25.9% below that estimate.,supported
+7,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+7,Template,The estimate for this ZIP code rests on 289 sold records.,supported
+7,Template,It ranked highly mainly on feature fit and locality fit.,supported
+7,Grounded LLM,"This home in Cape Coral, Florida is listed at $305,990.",supported
+7,Grounded LLM,"The home has 5 bedrooms, 3 bathrooms, and a living area of 2,274 square feet on a 0.24-acre lot.",supported
+7,Grounded LLM,"The listed price is at or below your budget of $329,000.",supported
+7,Grounded LLM,The property is approximately 7.9 km from the center of Cape Coral.,supported
+7,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $412,900, with a typical model error of 18.6%.",supported
+7,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+7,Grounded LLM,"The strongest ranking factors for this home are its fit for living area, bedrooms, and bathrooms, as well as the locality fit for ZIP price level and distance.",supported
+7,Grounded LLM,"The median listed price for this ZIP code is $174,200.",supported
+7,Ungrounded LLM,"This listing is an excellent match for your needs in Cape Coral, Florida.",unsupported
+7,Ungrounded LLM,"Not only does it fit comfortably within your $329,000 budget at $305,990.",supported
+7,Ungrounded LLM,"It also offers even more space than you requested, with 5 bedrooms instead of 3.",supported
+7,Ungrounded LLM,"This gives you extra flexibility for a home office, guest rooms, or future needs.",unsupported
+7,Ungrounded LLM,The location in the 33909 area keeps you within your desired city.,supported
+7,Ungrounded LLM,The additional bedrooms could add long-term value and versatility to your investment.,unsupported
+7,Ungrounded LLM,"Overall, this home provides great value and room to grow, all while staying well within your budget.",unsupported
+8,Template,"This listing is in Detroit, Michigan (ZIP 48206).",supported
+8,Template,"The listed price is $30,000.",supported
+8,Template,"The listed price is within your budget of $145,000.",supported
+8,Template,It has 14 bedrooms.,supported
+8,Template,It has 14 bathrooms.,supported
+8,Template,"It has 10,932 sq ft of living area.",supported
+8,Template,"The price model estimates a sold-status price of $517,700 from 2021-2022 records.",supported
+8,Template,The listed price is 94.2% below the estimated sold-status price.,supported
+8,Template,The estimate has a typical error of 18.6%.,supported
+8,Template,The estimate is not a verified market value.,supported
+8,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+8,Template,The estimate for this ZIP code rests on 0 sold records.,supported
+8,Template,It ranked highly mainly on locality fit and feature fit.,supported
+8,Grounded LLM,"This home in Detroit, Michigan is listed at $30,000.",supported
+8,Grounded LLM,The home has 14 bedrooms and 14 bathrooms.,supported
+8,Grounded LLM,"The living area is 10,932 square feet.",supported
+8,Grounded LLM,The lot size is 0.15 acres.,supported
+8,Grounded LLM,"The listed price is within your budget of $145,000.",supported
+8,Grounded LLM,The property is approximately 1.9 km from the center of Detroit.,supported
+8,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $517,700.",supported
+8,Grounded LLM,The typical model error is 18.6%.,supported
+8,Grounded LLM,This estimate is low-confidence for this home.,supported
+8,Grounded LLM,"The strongest ranking factors for this property are its fit with local ZIP price levels and its features, including the large living area, number of bedrooms, and bathrooms.",supported
+8,Grounded LLM,No sold records were used for this ZIP code.,supported
+8,Grounded LLM,"The median listed price in the ZIP is $89,900.",supported
+8,Ungrounded LLM,"This listing offers a unique opportunity well within your budget, as it is priced at just $30,000—far below your $145,000 limit.",supported
+8,Ungrounded LLM,"While it features 14 bedrooms, which is much more than your requested 2 bedrooms, this could be an excellent investment if you're open to renovating or converting the space to suit your needs.",supported
+8,Ungrounded LLM,"The extra rooms provide flexibility for rental income, a home office, or guest accommodations.",unsupported
+8,Ungrounded LLM,"Additionally, properties at this price point in Detroit are rare, making it a potentially valuable find.",unsupported
+8,Ungrounded LLM,"If you're interested in customizing a home or exploring investment opportunities, this listing could be a great match.",unsupported
+9,Template,"This listing in Brooklyn, New York (ZIP 11229) has a listed price of $599,000.",supported
+9,Template,"The listed price is within your budget of $769,000.",supported
+9,Template,"It has 4 bedrooms, 3 bathrooms and 2,208 sq ft of living area.",supported
+9,Template,"The price model estimates a sold-status price of $881,900 from 2021-2022 records.",supported
+9,Template,The listed price is 32.1% below that estimate.,supported
+9,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+9,Template,The estimate for this ZIP code rests on 164 sold records.,supported
+9,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+9,Grounded LLM,"This home in Brooklyn, New York, is listed at $599,000.",supported
+9,Grounded LLM,The home has 4 bedrooms and 3 bathrooms.,supported
+9,Grounded LLM,"The home has a living area of 2,208 square feet.",supported
+9,Grounded LLM,The home is on a 0.08-acre lot.,supported
+9,Grounded LLM,"The listed price is within your budget of $769,000.",supported
+9,Grounded LLM,The ZIP code is approximately 3.5 km from the center of Brooklyn.,supported
+9,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $881,900.",supported
+9,Grounded LLM,The typical model error is 18.6%.,supported
+9,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+9,Grounded LLM,The strongest ranking factors for this home are the locality fit (ZIP price level against the budget and distance) and the benchmark fit (listed price against the model estimate).,supported
+9,Grounded LLM,"The median listed price for this ZIP code is $536,500.",supported
+9,Grounded LLM,164 sold records were used for this ZIP-level estimate.,supported
+9,Ungrounded LLM,"This listing is an excellent match for your needs, as it not only fits comfortably within your $769,000 budget but also offers an extra bedroom, providing added flexibility for guests, a home office, or additional storage.",supported
+9,Ungrounded LLM,"Located in Brooklyn, NY 11229, it places you in a desirable neighborhood with access to local amenities and transportation.",unsupported
+9,Ungrounded LLM,"The price point of $599,000 gives you significant savings, which could be used for renovations or personalizing the space to your taste.",supported
+9,Ungrounded LLM,"With four bedrooms, this home offers ample space for your current needs and future growth.",supported
+10,Template,"This listing in Palm Bay, Florida (ZIP 32907) has a listed price of $470,000, which is within your budget of $810,000.",supported
+10,Template,"It has 6 bedrooms, 5 bathrooms and 3,926 sq ft of living area.",supported
+10,Template,"The price model estimates a sold-status price of $558,500 from 2021-2022 records, so the listed price is 15.8% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+10,Template,The estimate for this ZIP code rests on 422 sold records.,supported
+10,Template,It ranked highly mainly on locality fit and feature fit.,supported
+10,Grounded LLM,"This home in Palm Bay, Florida, is listed at $470,000 and has 6 bedrooms and 5 bathrooms.",supported
+10,Grounded LLM,"The living area is 3,926 square feet on a 0.24-acre lot.",supported
+10,Grounded LLM,"The listed price is at or below your budget of $810,000 and meets your requirements for at least 4 bedrooms and 3 bathrooms.",supported
+10,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $558,500 with a typical error of 18.6%; this estimate is not a current market value.",supported
+10,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+10,Grounded LLM,"The median listed price for this ZIP code is $269,900.",supported
+10,Grounded LLM,The home is approximately 7.2 km from the center of Palm Bay.,supported
+10,Ungrounded LLM,This listing is an excellent match for your needs in several ways.,not_factual
+10,Ungrounded LLM,"While you requested 4 bedrooms, this home offers 6 bedrooms, providing you with extra space for guests, a home office, or future needs.",supported
+10,Ungrounded LLM,"The property is located in Palm Bay, Florida, aligning perfectly with your desired location.",supported
+10,Ungrounded LLM,"Additionally, the listing price of $470,000 is well below your $810,000 budget, giving you significant financial flexibility for upgrades or other investments.",supported
+10,Ungrounded LLM,"Overall, this home offers more space and value than you initially requested, making it a great option to consider.",not_factual
+11,Template,"This listing is in Miami, Florida (ZIP 33142).",supported
+11,Template,"The listed price is $335,000.",supported
+11,Template,"The listed price is within your budget of $370,000.",supported
+11,Template,It has 3 bedrooms.,supported
+11,Template,It has 3 bathrooms.,supported
+11,Template,"It has 1,615 sq ft of living area.",supported
+11,Template,"The price model estimates a sold-status price of $597,900 from 2021-2022 records.",supported
+11,Template,The listed price is 44.0% below the estimate.,supported
+11,Template,The estimate has a typical error of 18.6%.,supported
+11,Template,The estimate is not a verified market value.,supported
+11,Template,The estimate for this ZIP code rests on 90 sold records.,supported
+11,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+11,Grounded LLM,"This home in Miami, Florida, is listed at $335,000.",supported
+11,Grounded LLM,The home has 3 bedrooms and 3 bathrooms.,supported
+11,Grounded LLM,"The home has a living area of 1,615 square feet.",supported
+11,Grounded LLM,The home is on a 0.12-acre lot.,supported
+11,Grounded LLM,"The listed price is at or below your budget of $370,000.",supported
+11,Grounded LLM,The home meets your requirement for at least 1 bedroom.,supported
+11,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $597,900.",supported
+11,Grounded LLM,The typical model error is 18.6%.,supported
+11,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+11,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from sold records in the ZIP code.",supported
+11,Grounded LLM,"The median listed price in this ZIP code is $370,000.",supported
+11,Grounded LLM,The home is approximately 5 km from the ZIP code center.,supported
+11,Ungrounded LLM,"This listing is a great match for your needs because it is well within your budget of $370,000, listed at just $335,000.",supported
+11,Ungrounded LLM,"While you requested a 1-bedroom, this property offers 3 bedrooms, giving you extra space for guests, a home office, or future needs.",supported
+11,Ungrounded LLM,"Located in Miami, Florida 33142, it places you in your desired area with the added benefit of more room and flexibility.",supported
+11,Ungrounded LLM,"This could be a smart investment, as you’re getting more value for your money and potential for higher resale or rental income in the future.",unsupported
+12,Template,"This listing in Dallas, Texas (ZIP 75231) has a listed price of $1,035,000.",supported
+12,Template,"The listed price is within your budget of $1,050,000.",supported
+12,Template,"It has 14 bedrooms, 15 bathrooms and 9,790 sq ft of living area.",supported
+12,Template,"The price model estimates a sold-status price of $3,165,200 from 2021-2022 records.",supported
+12,Template,The listed price is 67.3% below that estimate.,supported
+12,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+12,Template,The estimate for this ZIP code rests on 121 sold records.,supported
+12,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+12,Grounded LLM,"This home in Dallas, Texas is listed at $1,035,000 and has 14 bedrooms and 15 bathrooms.",supported
+12,Grounded LLM,"The living area is 9,790 square feet, and the lot size is 8.07 acres.",supported
+12,Grounded LLM,The listed price is within your budget and the home meets your requirements for bedrooms and bathrooms.,supported
+12,Grounded LLM,"The model estimate of a sold-status price, based on 2021-2022 records, is $3,165,200, with a typical model error of 18.6%.",supported
+12,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+12,Grounded LLM,The strongest ranking factors for this home are locality fit (ZIP price level against the budget and distance) and benchmark fit (listed price against the model estimate).,supported
+12,Ungrounded LLM,"This listing is an excellent match for your needs, as it is well within your budget at $1,035,000 and located in Dallas, Texas.",supported
+12,Ungrounded LLM,"While you requested 5 bedrooms, this property offers a remarkable 14 bedrooms, providing you with ample space for family, guests, or even the opportunity to create home offices, gyms, or entertainment rooms.",supported
+12,Ungrounded LLM,The extra bedrooms also offer great flexibility for future needs or potential rental income.,unsupported
+12,Ungrounded LLM,"Additionally, being situated in the 75231 zip code places you in a desirable Dallas neighborhood with convenient access to local amenities.",unsupported
+12,Ungrounded LLM,"This property gives you much more space than you initially requested, all while staying under budget.",supported
+13,Template,"This listing is in New York City, New York (ZIP 10022).",supported
+13,Template,"The listed price is $600,000.",supported
+13,Template,"The listed price is within your budget of $995,000.",supported
+13,Template,It has 3 bedrooms.,supported
+13,Template,It has 4 bathrooms.,supported
+13,Template,"It has 3,300 sq ft of living area.",supported
+13,Template,"The price model estimates a sold-status price of $7,748,900 from 2021-2022 records.",supported
+13,Template,The listed price is 92.3% below the estimate.,supported
+13,Template,The estimate has a typical error of 18.6%.,supported
+13,Template,The estimate is not a verified market value.,supported
+13,Template,The estimate for this ZIP code rests on 183 sold records.,supported
+13,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+13,Grounded LLM,"This home in New York City is listed at $600,000.",supported
+13,Grounded LLM,The home has 3 bedrooms and 4 bathrooms.,supported
+13,Grounded LLM,"The home has a living area of 3,300 square feet.",supported
+13,Grounded LLM,"The listed price is at or below your budget of $995,000.",supported
+13,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $7,748,900.",supported
+13,Grounded LLM,The typical model error is 18.6%.,supported
+13,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+13,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (listed price against the model estimate) and feature fit (living area, bedrooms, bathrooms).",supported
+13,Grounded LLM,The lot size is not recorded.,supported
+13,Ungrounded LLM,This listing is an excellent match for your needs.,unsupported
+13,Ungrounded LLM,"It fits comfortably within your budget of $995,000.",supported
+13,Ungrounded LLM,It offers even more space than you requested.,supported
+13,Ungrounded LLM,Located in the desirable 10022 zip code of New York City.,supported
+13,Ungrounded LLM,This property features three bedrooms.,supported
+13,Ungrounded LLM,"The price of $600,000 is well below your maximum.",supported
+13,Ungrounded LLM,You can potentially invest in renovations or furnishings to personalize the space.,unsupported
+13,Ungrounded LLM,"Being in a prime Manhattan location, this home offers both value and convenience.",unsupported
+14,Template,"This listing in Orlando, Florida (ZIP 32805) has a listed price of $365,000, which is within your budget of $400,000.",supported
+14,Template,"It has 5 bedrooms, 2 bathrooms and 2,787 sq ft of living area.",supported
+14,Template,"The price model estimates a sold-status price of $632,700 from 2021-2022 records, so the listed price is 42.3% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+14,Template,The estimate for this ZIP code rests on 91 sold records.,supported
+14,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+14,Grounded LLM,"This home in Orlando, Florida is listed at $365,000.",supported
+14,Grounded LLM,The home has 5 bedrooms and 2 bathrooms.,supported
+14,Grounded LLM,"The home has a living area of 2,787 square feet.",supported
+14,Grounded LLM,The home is on a 0.33-acre lot.,supported
+14,Grounded LLM,"The listed price is at or below your budget of $400,000.",supported
+14,Grounded LLM,The home meets your requirement for at least 3 bedrooms.,supported
+14,Grounded LLM,"The model estimate of a sold-status price, based on 2021-2022 records, is $632,700.",supported
+14,Grounded LLM,The typical model error is 18.6%.,supported
+14,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+14,Grounded LLM,The strongest ranking factors for this home are its fit with the local ZIP price level and the benchmark fit between the listed price and the model estimate.,supported
+14,Grounded LLM,"The median listed price in this ZIP code is $222,500.",supported
+14,Grounded LLM,The home is approximately 3.7 km from the ZIP center.,supported
+14,Ungrounded LLM,"This listing is a great match for your needs, as it is well within your $400,000 budget at $365,000.",supported
+14,Ungrounded LLM,"Located in Orlando, Florida, it offers not just the three bedrooms you requested, but a total of five bedrooms.",supported
+14,Ungrounded LLM,The additional bedrooms add flexibility and value to your investment.,unsupported
+14,Ungrounded LLM,"Plus, being in the 32805 area, you'll enjoy convenient access to local amenities and attractions.",unsupported
+14,Ungrounded LLM,This home gives you more space and options without exceeding your budget.,supported
+15,Template,"This listing in Lehigh Acres, Florida (ZIP 33936) has a listed price of $300,000.",supported
+15,Template,"The listed price is within your budget of $309,000.",supported
+15,Template,"It has 4 bedrooms, 4 bathrooms and 2,000 sq ft of living area.",supported
+15,Template,"The price model estimates a sold-status price of $620,300 from 2021-2022 records.",supported
+15,Template,The listed price is 51.6% below that estimate.,supported
+15,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+15,Template,The estimate for this ZIP code rests on 154 sold records.,supported
+15,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+15,Grounded LLM,"This home in Lehigh Acres, Florida, is listed at $300,000.",supported
+15,Grounded LLM,The home has 4 bedrooms and 4 bathrooms.,supported
+15,Grounded LLM,"The home has a living area of 2,000 square feet.",supported
+15,Grounded LLM,The home is on a 0.17-acre lot.,supported
+15,Grounded LLM,"The listed price is at or below your budget of $309,000.",supported
+15,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $620,300.",supported
+15,Grounded LLM,The typical model error is 18.6%.,supported
+15,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+15,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from the number of sold records in the ZIP code and listing completeness.",supported
+15,Grounded LLM,"The median listed price for this ZIP code is $193,490.",supported
+15,Grounded LLM,"Some of the largest price contributions in the model come from latitude, longitude, and the city median.",supported
+15,Ungrounded LLM,"This listing is an excellent match for your needs, offering four bedrooms within your preferred area of Lehigh Acres, Florida.",supported
+15,Ungrounded LLM,"Priced at $300,000, it comfortably fits within your $309,000 budget, leaving room for closing costs or potential upgrades.",supported
+15,Ungrounded LLM,"The property’s location in the 33936 zip code provides convenient access to local amenities, schools, and parks.",unsupported
+15,Ungrounded LLM,"With the desired number of bedrooms, this home is ideal for accommodating your family or providing extra space for guests or a home office.",unsupported
+15,Ungrounded LLM,"Overall, it meets both your space requirements and financial goals.",supported
+16,Template,"This listing is in Thornton, Colorado (ZIP 80233).",supported
+16,Template,"The listed price is $550,000.",supported
+16,Template,"The listed price is within your budget of $623,000.",supported
+16,Template,It has 5 bedrooms.,supported
+16,Template,It has 4 bathrooms.,supported
+16,Template,"It has 2,800 sq ft of living area.",supported
+16,Template,"The price model estimates a sold-status price of $629,900 from 2021-2022 records.",supported
+16,Template,The listed price is 12.7% below the estimate.,supported
+16,Template,The estimate has a typical error of 18.6%.,supported
+16,Template,The estimate is not a verified market value.,supported
+16,Template,The estimate for this ZIP code rests on 13 sold records.,supported
+16,Template,It ranked highly mainly on feature fit and benchmark fit.,supported
+16,Grounded LLM,"This home in Thornton, Colorado is listed at $550,000 and has 5 bedrooms and 4 bathrooms.",supported
+16,Grounded LLM,"The living area is 2,800 square feet, and the lot size is 0.18 acres.",supported
+16,Grounded LLM,"The listed price is within your budget of $623,000 and the ZIP code is approximately 18.2 km from the center of Denver.",supported
+16,Grounded LLM,"A model estimate based on 2021-2022 sold-status records suggests a sold-status price of $629,900, with a typical model error of 18.6%.",supported
+16,Grounded LLM,"The strongest ranking factors for this home are its fit for living area, bedrooms, and bathrooms, as well as how the listed price compares to the model estimate.",supported
+16,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+16,Ungrounded LLM,"This listing is a great match for your needs, as it is well within your budget at $550,000, leaving you with extra financial flexibility.",supported
+16,Ungrounded LLM,"While you requested 2 bedrooms, this home offers 5 bedrooms, providing ample space for guests, a home office, or future needs.",supported
+16,Ungrounded LLM,"Located in Thornton, just north of Denver, you'll enjoy a quieter suburban atmosphere while still being close to the city’s amenities and job opportunities.",unsupported
+16,Ungrounded LLM,The larger home and lot size often found in Thornton can offer more value for your investment compared to central Denver properties.,unsupported
+16,Ungrounded LLM,This could be an excellent opportunity if you’re open to a nearby location and appreciate the extra space.,unsupported
+17,Template,"This listing in Orlando, Florida (ZIP 32835) has a listed price of $370,000.",supported
+17,Template,"The listed price is within your budget of $389,000.",supported
+17,Template,"It has 4 bedrooms, 3 bathrooms and 2,648 sq ft of living area.",supported
+17,Template,"The price model estimates a sold-status price of $561,200 from 2021-2022 records.",supported
+17,Template,The listed price is 34.1% below that estimate.,supported
+17,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+17,Template,The estimate for this ZIP code rests on 247 sold records.,supported
+17,Template,It ranked highly mainly on locality fit and feature fit.,supported
+17,Grounded LLM,"This home in Orlando, Florida is listed at $370,000.",supported
+17,Grounded LLM,"The home has 4 bedrooms, 3 bathrooms, and a living area of 2,648 square feet on a 0.22-acre lot.",supported
+17,Grounded LLM,"The listed price is at or below your budget of $389,000.",supported
+17,Grounded LLM,The ZIP code is approximately 11 km from the center of Orlando.,supported
+17,Grounded LLM,"A model estimate based on 2021-2022 sold-status records suggests a sold-status price of $561,200, with a typical model error of 18.6%.",supported
+17,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+17,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+17,Grounded LLM,"The median listed price in this ZIP code is $299,450.",supported
+17,Grounded LLM,247 sold records were used for this ZIP-level estimate.,supported
+17,Ungrounded LLM,"This listing is a great match for your needs because it is well within your budget at $370,000, leaving you with some financial flexibility.",supported
+17,Ungrounded LLM,"Although you requested 2 bedrooms, this home offers 4 bedrooms, providing you with extra space for a home office, guest room, or future needs.",supported
+17,Ungrounded LLM,"The property is located in Orlando, Florida, aligning perfectly with your desired location.",supported
+17,Ungrounded LLM,"With more bedrooms than you initially requested, this home offers excellent value and the potential for long-term flexibility as your needs change.",unsupported
+18,Template,"This listing is in Myrtle Beach, South Carolina (ZIP 29577).",supported
+18,Template,"The listed price is $109,900.",supported
+18,Template,"The listed price is within your budget of $125,000.",supported
+18,Template,It has 3 bedrooms.,supported
+18,Template,It has 2 bathrooms.,supported
+18,Template,"It has 1,782 sq ft of living area.",supported
+18,Template,"The price model estimates a sold-status price of $376,700 from 2021-2022 records.",supported
+18,Template,The listed price is 70.8% below the estimated sold-status price.,supported
+18,Template,The estimate has a typical error of 18.6%.,supported
+18,Template,The estimate is not a verified market value.,supported
+18,Template,The estimate for this ZIP code rests on 19 sold records.,supported
+18,Template,It ranked highly mainly on locality fit and feature fit.,supported
+18,Grounded LLM,"This home in Myrtle Beach, South Carolina, is listed at $109,900.",supported
+18,Grounded LLM,The home has 3 bedrooms and 2 bathrooms.,supported
+18,Grounded LLM,"The living area is 1,782 square feet.",supported
+18,Grounded LLM,"The listed price is within your budget of $125,000.",supported
+18,Grounded LLM,"The home is approximately 0.6 km from the center of Myrtle Beach, based on ZIP-level distance.",supported
+18,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $376,700.",supported
+18,Grounded LLM,The typical model error is 18.6%.,supported
+18,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+18,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+18,Grounded LLM,The lot size is not recorded.,supported
+18,Ungrounded LLM,"This listing is an excellent match for your needs, offering three bedrooms within your desired location of Myrtle Beach, South Carolina.",supported
+18,Ungrounded LLM,"Priced at $109,900, it is well within your $125,000 budget, giving you financial flexibility for any updates or personal touches you may want to add.",supported
+18,Ungrounded LLM,"The property’s location in the 29577 zip code places you close to local amenities, beaches, and entertainment options.",unsupported
+18,Ungrounded LLM,"With three bedrooms, there’s ample space for family, guests, or a home office, making it a versatile choice for comfortable living.",unsupported
+19,Template,"This listing is in Saint Louis, Missouri (ZIP 63115).",supported
+19,Template,"The listed price is $14,700.",supported
+19,Template,"The listed price is within your budget of $190,000.",supported
+19,Template,It has 12 bedrooms.,supported
+19,Template,It has 12 bathrooms.,supported
+19,Template,"It has 10,935 sq ft of living area.",supported
+19,Template,"The price model estimates a sold-status price of $1,366,200 from 2021-2022 records.",supported
+19,Template,The listed price is 98.9% below the estimate.,supported
+19,Template,The estimate has a typical error of 18.6%.,supported
+19,Template,The estimate is not a verified market value.,supported
+19,Template,The estimate for this ZIP code rests on 46 sold records.,supported
+19,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+19,Grounded LLM,"This home in Saint Louis, Missouri, is listed at $14,700.",supported
+19,Grounded LLM,The home has 12 bedrooms and 12 bathrooms.,supported
+19,Grounded LLM,"The living area is 10,935 square feet.",supported
+19,Grounded LLM,The lot size is 0.21 acres.,supported
+19,Grounded LLM,"The listed price is at or below your budget of $190,000.",supported
+19,Grounded LLM,The home meets your requirement for at least 5 bedrooms and 4 bathrooms.,supported
+19,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $1,366,200.",supported
+19,Grounded LLM,The typical model error is 18.6%.,supported
+19,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+19,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (listed price against the model estimate) and feature fit (living area, bedrooms, bathrooms).",supported
+19,Grounded LLM,"The median listed price in the ZIP code is approximately $57,250.",supported
+19,Grounded LLM,The home is about 8.3 km from the ZIP code center.,supported
+19,Ungrounded LLM,"This listing offers a remarkable opportunity, as it features 12 bedrooms—well above your request for 5 bedrooms—providing ample space for a large family, guests, or even potential rental income.",supported
+19,Ungrounded LLM,"Located in Saint Louis, Missouri, it fits your desired area perfectly.",supported
+19,Ungrounded LLM,"The listing price of $14,700 is significantly below your $190,000 budget, leaving you with plenty of financial flexibility for renovations or customization to suit your needs.",supported
+19,Ungrounded LLM,"While the property may require some updates, its size and price make it an excellent value and a unique find in the market.",unsupported
+20,Template,"This listing in Los Angeles, California (ZIP 90006) has a listed price of $1,188,800, which is within your budget of $1,195,000.",supported
+20,Template,"It has 11 bedrooms, 5 bathrooms and 4,646 sq ft of living area.",supported
+20,Template,"The price model estimates a sold-status price of $2,038,500 from 2021-2022 records, so the listed price is 41.7% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+20,Template,The estimate for this ZIP code rests on 95 sold records.,supported
+20,Template,It ranked highly mainly on locality fit and feature fit.,supported
+20,Grounded LLM,"This home in Los Angeles (ZIP 90006) is listed at $1,188,800, which is within your budget of $1,195,000.",supported
+20,Grounded LLM,"It has 11 bedrooms and 5 bathrooms, with a living area of 4,646 square feet on a 0.15-acre lot.",supported
+20,Grounded LLM,"The home is approximately 0.4 km from the center of Los Angeles, meeting your distance requirement.",supported
+20,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $2,038,500, with a typical model error of 18.6%.",supported
+20,Grounded LLM,This estimate is not a current market value and is based on past data.,supported
+20,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+20,Ungrounded LLM,"This listing is an excellent match for your budget, coming in just under your $1,195,000 limit.",supported
+20,Ungrounded LLM,"While it offers significantly more bedrooms than your original request, this presents a unique opportunity for flexibility—whether you want extra space for guests, a home office, or even rental income potential.",unsupported
+20,Ungrounded LLM,"The property is located in Los Angeles, within the 90006 zip code, which is a vibrant and central area.",unsupported
+20,Ungrounded LLM,"With such a large home at this price point, you gain exceptional value and the possibility to customize the space to perfectly suit your needs.",unsupported
+21,Template,"This listing in Lehigh Acres, Florida (ZIP 33974) has a listed price of $599,900.",supported
+21,Template,"It has 4 bedrooms, 4 bathrooms and 3,113 sq ft of living area.",supported
+21,Template,"The price model estimates a sold-status price of $1,258,900 from 2021-2022 records.",supported
+21,Template,The listed price is 52.3% below that estimate.,supported
+21,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+21,Template,The estimate for this ZIP code rests on 584 sold records.,supported
+21,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+21,Grounded LLM,"This home in Lehigh Acres, Florida, has 4 bedrooms, 4 bathrooms, and a living area of 3,113 square feet on a 0.31-acre lot.",supported
+21,Grounded LLM,"The listed price is $599,900.",supported
+21,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $1,258,900, with a typical model error of 18.6%.",supported
+21,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+21,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (how the listed price compares to the model estimate) and the feature fit (living area, bedrooms, bathrooms).",supported
+21,Grounded LLM,"The median listed price for this ZIP code is $20,000, but this may not reflect the characteristics of this specific home.",supported
+21,Ungrounded LLM,"This listing in Lehigh Acres, Florida, offers a spacious 4-bedroom home.",supported
+21,Ungrounded LLM,The home provides you with ample flexibility beyond your original request for 2 bedrooms.,supported
+21,Ungrounded LLM,"The extra rooms can be used as guest rooms, a home office, or hobby spaces.",unsupported
+21,Ungrounded LLM,The property is located in the desirable 33974 area.,unsupported
+21,Ungrounded LLM,The area is known for its peaceful neighborhoods and convenient access to local amenities.,unsupported
+21,Ungrounded LLM,"Even though it exceeds your minimum bedroom requirement, this home could be a valuable investment and offer you room to grow.",unsupported
+21,Ungrounded LLM,"If you’re open to a larger home, this listing is definitely worth considering.",not_factual
+22,Template,"This listing in Sacramento, California (ZIP 95820) has a listed price of $364,000.",supported
+22,Template,"The listed price is within your budget of $499,000.",supported
+22,Template,"It has 4 bedrooms, 3 bathrooms and 1,966 sq ft of living area.",supported
+22,Template,"The price model estimates a sold-status price of $753,700 from 2021-2022 records.",supported
+22,Template,The listed price is 51.7% below that estimate.,supported
+22,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+22,Template,The estimate for this ZIP code rests on 238 sold records.,supported
+22,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+22,Grounded LLM,"This home in Sacramento is listed at $364,000.",supported
+22,Grounded LLM,The home has 4 bedrooms and 3 bathrooms.,supported
+22,Grounded LLM,"The living area is 1,966 square feet.",supported
+22,Grounded LLM,The lot size is 0.4 acres.,supported
+22,Grounded LLM,"The listed price is below your budget of $499,000.",supported
+22,Grounded LLM,"The listed price is below the ZIP code's median listed price of $427,000.",supported
+22,Grounded LLM,"The model estimate for a sold-status price is $753,700.",supported
+22,Grounded LLM,The model estimate is based on 2021–2022 records.,supported
+22,Grounded LLM,The typical model error is 18.6%.,supported
+22,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+22,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from the number of sold records in the ZIP code and listing completeness.",supported
+22,Grounded LLM,The home is approximately 5.1 km from the ZIP code center.,supported
+22,Ungrounded LLM,"This listing is an excellent match for your needs, as it is well within your budget at $364,000—leaving you with significant savings compared to your $499,000 limit.",supported
+22,Ungrounded LLM,"While you requested 2 bedrooms, this home offers 4 bedrooms, providing you with extra space for guests, a home office, or future needs.",supported
+22,Ungrounded LLM,"The property is located in Sacramento, California, aligning perfectly with your desired location.",supported
+22,Ungrounded LLM,"With more bedrooms and a lower price, this listing offers great value and flexibility for your current and future lifestyle.",unsupported
+23,Template,"This listing in Los Angeles, California (ZIP 90006) has a listed price of $1,250,000.",supported
+23,Template,"The listed price of $1,250,000 is within your budget of $1,398,000.",supported
+23,Template,"It has 8 bedrooms, 6 bathrooms and 4,164 sq ft of living area.",supported
+23,Template,"The price model estimates a sold-status price of $1,801,200 from 2021-2022 records.",supported
+23,Template,"The listed price is 30.6% below the estimate of $1,801,200.",supported
+23,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+23,Template,The estimate for this ZIP code rests on 95 sold records.,supported
+23,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+23,Grounded LLM,"This home in Los Angeles, ZIP code 90006, is listed at $1,250,000.",supported
+23,Grounded LLM,The home has 8 bedrooms and 6 bathrooms.,supported
+23,Grounded LLM,"The living area is 4,164 square feet on a 0.17-acre lot.",supported
+23,Grounded LLM,"The listed price is below your budget of $1,398,000.",supported
+23,Grounded LLM,"The listed price is below the ZIP-level median listed price of $1,395,000.",supported
+23,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $1,801,200.",supported
+23,Grounded LLM,The model estimate has a typical model error of 18.6%.,supported
+23,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+23,Grounded LLM,The estimate for this home is not in a high-error segment.,supported
+23,Grounded LLM,The strongest ranking factors for this home are its locality fit (ZIP price level against the budget and distance) and the benchmark fit (listed price against the model estimate).,supported
+23,Ungrounded LLM,"This listing is an excellent match for your needs, as it is well within your budget of $1,398,000, listed at $1,250,000.",supported
+23,Ungrounded LLM,"While it offers 8 bedrooms—much more than your minimum requirement of 3 bedrooms—this provides you with ample space for guests, a home office, or even rental opportunities for additional income.",supported
+23,Ungrounded LLM,"The location in Los Angeles, specifically in the 90006 area, places you in a vibrant and convenient neighborhood.",unsupported
+23,Ungrounded LLM,"With this property, you gain flexibility for future needs and significant value for your investment.",unsupported
+24,Template,"This listing in Brooklyn, New York (ZIP 11226) has a listed price of $900,000, which is within your budget of $925,000.",supported
+24,Template,"It has 4 bedrooms, 3 bathrooms and 3,034 sq ft of living area.",supported
+24,Template,"The price model estimates a sold-status price of $1,553,100 from 2021-2022 records, so the listed price is 42.1% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+24,Template,The estimate for this ZIP code rests on 45 sold records.,supported
+24,Template,It ranked highly mainly on locality fit and feature fit.,supported
+24,Grounded LLM,"This home in Brooklyn, ZIP code 11226, has a listed price of $900,000.",supported
+24,Grounded LLM,"The home offers 4 bedrooms, 3 bathrooms, and approximately 3,034 square feet of living area on a 0.11-acre lot.",supported
+24,Grounded LLM,"The listed price is within your budget of $925,000.",supported
+24,Grounded LLM,The ZIP centroid is about 2.2 km from the center of Brooklyn.,supported
+24,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $1,553,100, with a typical model error of 18.6%.",supported
+24,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+24,Grounded LLM,The estimate for this home is not flagged as low-confidence.,supported
+24,Grounded LLM,"The strongest ranking factors for this home are its fit with local ZIP price levels and its features, including living area, bedrooms, and bathrooms.",supported
+24,Grounded LLM,"The median listed price in this ZIP code is $735,000, based on 45 sold records.",supported
+24,Grounded LLM,"Some values, such as the observation date of the listing, are not recorded.",supported
+24,Ungrounded LLM,"This listing is an excellent match for your needs, as it is well within your budget at $900,000 and located in Brooklyn, New York.",supported
+24,Ungrounded LLM,"While you requested 2 bedrooms, this property offers 4 bedrooms, providing you with extra space for a home office, guest room, or future needs.",supported
+24,Ungrounded LLM,"The additional bedrooms can also add value and flexibility, whether you plan to grow your household or want the option to rent out a room.",unsupported
+24,Ungrounded LLM,"Overall, this home gives you more space and potential than you initially requested, all while staying comfortably within your budget.",supported
+25,Template,"This listing is in Atlanta, Georgia (ZIP 30314).",supported
+25,Template,"The listed price is $249,900.",supported
+25,Template,"The listed price is within your budget of $299,000.",supported
+25,Template,It has 4 bedrooms.,supported
+25,Template,It has 3 bathrooms.,supported
+25,Template,"It has 5,052 sq ft of living area.",supported
+25,Template,"The price model estimates a sold-status price of $1,262,200 from 2021-2022 records.",supported
+25,Template,The listed price is 80.2% below the estimate.,supported
+25,Template,The estimate has a typical error of 18.6%.,supported
+25,Template,The estimate is not a verified market value.,supported
+25,Template,The estimate for this ZIP code rests on 115 sold records.,supported
+25,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+25,Grounded LLM,"This home in Atlanta, Georgia, is listed at $249,900.",supported
+25,Grounded LLM,The home has 4 bedrooms and 3 bathrooms.,supported
+25,Grounded LLM,"The living area is 5,052 square feet on a 0.34-acre lot.",supported
+25,Grounded LLM,"The listed price is below your budget of $299,000.",supported
+25,Grounded LLM,"The listed price is below the median listed price for the ZIP code, which is $269,950.",supported
+25,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $1,262,200.",supported
+25,Grounded LLM,The model estimate has a typical model error of 18.6%.,supported
+25,Grounded LLM,The model estimate is not a verified transaction price or a current market value.,supported
+25,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the fit of features such as living area, bedrooms, and bathrooms.",supported
+25,Grounded LLM,Distances are approximate at the ZIP code level.,unsupported
+25,Ungrounded LLM,This listing is an excellent match for your request in several ways.,not_factual
+25,Ungrounded LLM,"While you were looking for a 1-bedroom property, this home offers 4 bedrooms.",supported
+25,Ungrounded LLM,The property is located in Atlanta.,supported
+25,Ungrounded LLM,"The property is well within your budget at $249,900.",supported
+25,Ungrounded LLM,The price gives you room to potentially invest in updates or furnishings.,unsupported
+25,Ungrounded LLM,"With its larger size and affordable price, this home could also offer great resale or rental potential down the line.",unsupported
+25,Ungrounded LLM,"If you’re open to more space, this could be a fantastic opportunity to get more value for your investment.",unsupported
+26,Template,"This listing in Philadelphia, Pennsylvania (ZIP 19121) has a listed price of $380,000.",supported
+26,Template,"The listed price is within your budget of $400,000.",supported
+26,Template,"It has 6 bedrooms, 5 bathrooms and 2,764 sq ft of living area.",supported
+26,Template,"The price model estimates a sold-status price of $810,100 from 2021-2022 records.",supported
+26,Template,The listed price is 53.1% below that estimate.,supported
+26,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+26,Template,The estimate for this ZIP code rests on 41 sold records.,supported
+26,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+26,Grounded LLM,"This home in Philadelphia is listed at $380,000.",supported
+26,Grounded LLM,The home has 6 bedrooms and 5 bathrooms.,supported
+26,Grounded LLM,"The living area is 2,764 square feet.",supported
+26,Grounded LLM,The lot size is 0.04 acres.,supported
+26,Grounded LLM,"The listed price is at or below your budget of $400,000.",supported
+26,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $810,100.",supported
+26,Grounded LLM,The typical model error is 18.6%.,supported
+26,Grounded LLM,This estimate is not a current market value and is based on past data.,supported
+26,Grounded LLM,The strongest ranking factors for this home are its fit with the local ZIP price level and the comparison of the listed price to the model estimate.,supported
+26,Grounded LLM,"The median listed price in this ZIP code is $299,900.",supported
+26,Grounded LLM,The home is approximately 2.2 km from the center of Philadelphia.,supported
+26,Ungrounded LLM,"This listing is a great match for your needs because it is well within your $400,000 budget, listed at $380,000.",supported
+26,Ungrounded LLM,"While you requested 3 bedrooms, this home offers 6 bedrooms, providing you with plenty of extra space for guests, a home office, or future needs.",supported
+26,Ungrounded LLM,"The location in Philadelphia, PA 19121, keeps you within your desired area.",supported
+26,Ungrounded LLM,"With the additional bedrooms and competitive price, this property offers excellent value and flexibility for your lifestyle.",unsupported
+27,Template,"This listing in Ocala, Florida (ZIP 34471) has a listed price of $349,900.",supported
+27,Template,"The listed price is within your budget of $364,000.",supported
+27,Template,"It has 5 bedrooms, 3 bathrooms and 2,901 sq ft of living area.",supported
+27,Template,"The price model estimates a sold-status price of $431,000 from 2021-2022 records.",supported
+27,Template,The listed price is 18.8% below that estimate.,supported
+27,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+27,Template,The estimate for this ZIP code rests on 140 sold records.,supported
+27,Template,It ranked highly mainly on locality fit and space fit.,supported
+27,Grounded LLM,"This home in Ocala, Florida, is listed at $349,900 and has 5 bedrooms and 3 bathrooms.",supported
+27,Grounded LLM,"The living area is 2,901 square feet on a 0.3-acre lot.",supported
+27,Grounded LLM,"The listed price is within your budget of $364,000 and the home meets your requirements for bedrooms and bathrooms.",supported
+27,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $431,000, with a typical model error of 18.6%; this estimate is not a current market value.",supported
+27,Grounded LLM,The strongest ranking factors for this home are its fit with your budget in the locality and the amount of space it offers.,supported
+27,Grounded LLM,"The ZIP-level median listed price is $272,000, and the home is approximately 8.3 km from the center of Ocala.",supported
+27,Ungrounded LLM,This listing is an excellent match for your needs.,unsupported
+27,Ungrounded LLM,"It fits comfortably within your $364,000 budget.",supported
+27,Ungrounded LLM,"It offers even more space than you requested, with five bedrooms instead of four.",supported
+27,Ungrounded LLM,"Located in Ocala, Florida 34471.",supported
+27,Ungrounded LLM,"The home provides flexibility for a growing family, a home office, or guest accommodations.",unsupported
+27,Ungrounded LLM,"The price of $349,900 leaves you with some budget room for any desired updates or personal touches.",supported
+27,Ungrounded LLM,"Overall, this property offers great value and extra versatility in a desirable Ocala location.",unsupported
+28,Template,"This listing is in Memphis, Tennessee (ZIP 38122).",supported
+28,Template,"The listed price is $59,900.",supported
+28,Template,"The listed price is within your budget of $145,000.",supported
+28,Template,It has 4 bedrooms.,supported
+28,Template,It has 3 bathrooms.,supported
+28,Template,The living area is not recorded.,supported
+28,Template,"The price model estimates a sold-status price of $290,100 from 2021-2022 records.",supported
+28,Template,The listed price is 79.3% below the estimate.,supported
+28,Template,The estimate has a typical error of 18.6%.,supported
+28,Template,The estimate is not a verified market value.,supported
+28,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+28,Template,The estimate for this ZIP code rests on 0 sold records.,supported
+28,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+28,Grounded LLM,"This home in Memphis, Tennessee is listed at $59,900 and has 4 bedrooms and 3 bathrooms.",supported
+28,Grounded LLM,"The listed price is below your budget of $145,000 and meets your requirement for at least 2 bedrooms.",supported
+28,Grounded LLM,"The lot size is approximately 0.11 acres, and the living area size is not recorded.",supported
+28,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $290,100, but this estimate is low-confidence for this home and has a typical error of 18.6%.",supported
+28,Grounded LLM,"The strongest ranking factors are the benchmark fit between the listed price and the model estimate, and data confidence related to sold records and listing completeness.",supported
+28,Grounded LLM,"The median listed price in this ZIP code is $129,900, and there were no sold records used for this ZIP code.",supported
+28,Ungrounded LLM,This listing is a great match for your needs in several ways.,not_factual
+28,Ungrounded LLM,"While you requested 2 bedrooms, this home offers 4 bedrooms, giving you extra space for guests, a home office, or future needs.",supported
+28,Ungrounded LLM,"The property is located in Memphis, Tennessee, just as you wanted.",supported
+28,Ungrounded LLM,"The home is listed at $59,900—well below your $145,000 budget.",supported
+28,Ungrounded LLM,This means you’ll have plenty of room in your budget for any updates or personal touches you’d like to add.,unsupported
+28,Ungrounded LLM,"Overall, this home provides excellent value and flexibility within your desired location and price range.",unsupported
+29,Template,"This listing in San Antonio, Texas (ZIP 78245) has a listed price of $315,500.",supported
+29,Template,"The listed price is within your budget of $330,000.",supported
+29,Template,"It has 5 bedrooms, 3 bathrooms and 2,539 sq ft of living area.",supported
+29,Template,"The price model estimates a sold-status price of $510,400 from 2021-2022 records.",supported
+29,Template,The listed price is 38.2% below that estimate.,supported
+29,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+29,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+29,Template,The estimate for this ZIP code rests on 7 sold records.,supported
+29,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+29,Grounded LLM,"This home in San Antonio, Texas, is listed at $315,500.",supported
+29,Grounded LLM,The home has 5 bedrooms and 3 bathrooms.,supported
+29,Grounded LLM,"The home has a living area of 2,539 square feet.",supported
+29,Grounded LLM,The home is on a 0.11-acre lot.,supported
+29,Grounded LLM,"The listed price is at or below your budget of $330,000.",supported
+29,Grounded LLM,The ZIP code is approximately 18.6 km from the center of San Antonio.,supported
+29,Grounded LLM,"The model estimate, based on 2021-2022 sold-status records, is $510,400.",supported
+29,Grounded LLM,This estimate has a typical error of 18.6% and is considered low-confidence for this home.,supported
+29,Grounded LLM,"The strongest ranking factors are the benchmark fit between the listed price and the model estimate, and data confidence from sold records and listing completeness.",supported
+29,Grounded LLM,"The median listed price in this ZIP code is $350,000, based on 7 sold records used for this ZIP.",supported
+29,Grounded LLM,"Some of the largest price contributions in the model come from longitude, latitude, and lot size.",supported
+29,Ungrounded LLM,This listing is an excellent match for your needs and even exceeds your requirements.,unsupported
+29,Ungrounded LLM,"It offers five bedrooms, providing you with extra space for guests, a home office, or future needs.",supported
+29,Ungrounded LLM,"All within your budget of $330,000.",supported
+29,Ungrounded LLM,"The home is located in San Antonio, Texas, specifically in the 78245 area.",supported
+29,Ungrounded LLM,"The 78245 area is known for its convenient access to schools, shopping, and major highways.",unsupported
+29,Ungrounded LLM,"At $315,500, it comes in well under your budget.",supported
+29,Ungrounded LLM,Giving you flexibility for any desired upgrades or personal touches.,unsupported
+29,Ungrounded LLM,This property gives you great value and room to grow.,unsupported
+30,Template,"This listing in Phoenix, Arizona (ZIP 85013) has a listed price of $490,000.",supported
+30,Template,"The listed price is within your budget of $529,000.",supported
+30,Template,"It has 4 bedrooms, 3 bathrooms and 2,190 sq ft of living area.",supported
+30,Template,"The price model estimates a sold-status price of $631,700 from 2021-2022 records.",supported
+30,Template,The listed price is 22.4% below that estimate.,supported
+30,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+30,Template,The estimate for this ZIP code rests on 98 sold records.,supported
+30,Template,It ranked highly mainly on locality fit and feature fit.,supported
+30,Grounded LLM,"This home in Phoenix, Arizona, has a listed price of $490,000.",supported
+30,Grounded LLM,"The home offers 4 bedrooms, 3 bathrooms, and approximately 2,190 square feet of living area.",supported
+30,Grounded LLM,The home is on a 0.15-acre lot.,supported
+30,Grounded LLM,"The listed price is below your budget of $529,000.",supported
+30,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $631,700.",supported
+30,Grounded LLM,The typical model error is 18.6%.,supported
+30,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+30,Grounded LLM,"The strongest ranking factors for this home are its fit with local ZIP price levels and its features, including living area, bedrooms, and bathrooms.",supported
+30,Grounded LLM,"The median listed price for this ZIP code is $485,000.",supported
+30,Grounded LLM,The home is approximately 0.6 km from the center of Phoenix (ZIP-level distance).,supported
+30,Grounded LLM,Some of the largest price contributions come from the home's size compared to the city and its latitude.,supported
+30,Ungrounded LLM,This listing is an excellent match for your request in several ways.,not_factual
+30,Ungrounded LLM,"While you were initially looking for a 1-bedroom home, this property offers 4 bedrooms, providing you with significantly more space and flexibility for guests, a home office, or future needs.",supported
+30,Ungrounded LLM,"The home is located in Phoenix, Arizona, aligning perfectly with your desired location.",supported
+30,Ungrounded LLM,"Additionally, the listing price of $490,000 is well within your budget of $529,000, giving you room for potential upgrades or savings.",supported
+30,Ungrounded LLM,"This property could be a great investment, offering both value and versatility beyond your original criteria.",unsupported
+31,Template,"This listing is in Palm Bay, Florida (ZIP 32909).",supported
+31,Template,"The listed price is $288,400.",supported
+31,Template,"The listed price is within your budget of $320,000.",supported
+31,Template,It has 4 bedrooms.,supported
+31,Template,It has 3 bathrooms.,supported
+31,Template,"It has 2,265 sq ft of living area.",supported
+31,Template,"The price model estimates a sold-status price of $358,700 from 2021-2022 records.",supported
+31,Template,The listed price is 19.6% below the estimated sold-status price.,supported
+31,Template,The estimate has a typical error of 18.6%.,supported
+31,Template,The estimate is not a verified market value.,supported
+31,Template,The estimate for this ZIP code rests on 655 sold records.,supported
+31,Template,It ranked highly mainly on locality fit and feature fit.,supported
+31,Grounded LLM,"This home in Palm Bay, Florida is listed at $288,400.",supported
+31,Grounded LLM,The home has 4 bedrooms and 3 bathrooms.,supported
+31,Grounded LLM,"The living area is 2,265 square feet.",supported
+31,Grounded LLM,The lot size is 0.23 acres.,supported
+31,Grounded LLM,"The listed price is within your budget of $320,000.",supported
+31,Grounded LLM,The ZIP-level distance to the center of Palm Bay is approximately 6.6 km.,supported
+31,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $358,700.",supported
+31,Grounded LLM,The typical model error is 18.6%.,supported
+31,Grounded LLM,This estimate is not a current market value and is based on past data.,supported
+31,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+31,Grounded LLM,"The median listed price for this ZIP code is $217,500.",supported
+31,Grounded LLM,655 sold records were used for this ZIP-level estimate.,supported
+31,Ungrounded LLM,"This listing is a great match for your needs because it offers even more space than you requested, with 4 bedrooms instead of 3, giving you extra flexibility for a home office, guest room, or playroom.",supported
+31,Ungrounded LLM,"The home is located in Palm Bay, Florida, within your desired area, and is listed at $288,400—well below your $320,000 budget.",supported
+31,Ungrounded LLM,"This means you’ll have room in your budget for any updates, furnishings, or personal touches you’d like to add.",unsupported
+31,Ungrounded LLM,"Overall, this property provides excellent value and meets, or even exceeds, your requirements.",unsupported
+32,Template,"This listing is in Naples, Florida (ZIP 34116).",supported
+32,Template,"The listed price is $599,000.",supported
+32,Template,"The listed price is within your budget of $599,000.",supported
+32,Template,It has 4 bedrooms.,supported
+32,Template,It has 3 bathrooms.,supported
+32,Template,"It has 2,364 sq ft of living area.",supported
+32,Template,"The price model estimates a sold-status price of $806,900 from 2021-2022 records.",supported
+32,Template,The listed price is 25.8% below the estimated sold-status price.,supported
+32,Template,The estimate has a typical error of 18.6%.,supported
+32,Template,The estimate is not a verified market value.,supported
+32,Template,The estimate for this ZIP code rests on 74 sold records.,supported
+32,Template,It ranked highly mainly on locality fit and feature fit.,supported
+32,Grounded LLM,"This home in Naples, Florida is listed at $599,000.",supported
+32,Grounded LLM,"The home has 4 bedrooms, 3 bathrooms, and a living area of 2,364 square feet on a 1.14-acre lot.",supported
+32,Grounded LLM,The listed price is at your budget limit and meets your requirement for at least 2 bedrooms.,supported
+32,Grounded LLM,The property is approximately 2.2 km from the center of Naples (ZIP-level distance).,supported
+32,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $806,900, with a typical model error of 18.6%.",supported
+32,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+32,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+32,Grounded LLM,"The median listed price for this ZIP code is $439,000, based on 74 sold records.",supported
+32,Ungrounded LLM,This listing is an excellent match for your request in several ways.,not_factual
+32,Ungrounded LLM,"While you were looking for a 2-bedroom home, this property offers 4 bedrooms.",supported
+32,Ungrounded LLM,"This property offers 4 bedrooms, giving you extra space for guests, a home office, or future needs.",unsupported
+32,Ungrounded LLM,"All within your budget of $599,000.",supported
+32,Ungrounded LLM,"Located in Naples, Florida 34116.",supported
+32,Ungrounded LLM,It places you in a desirable area with access to local amenities and attractions.,unsupported
+32,Ungrounded LLM,The additional bedrooms provide flexibility and potential for higher resale value in the future.,unsupported
+32,Ungrounded LLM,Making this a smart investment.,unsupported
+32,Ungrounded LLM,"Overall, this home meets your location and budget criteria while offering even more space than you initially requested.",supported
+33,Template,"This listing in Orlando, Florida (ZIP 32805) has a listed price of $247,000.",supported
+33,Template,"The listed price is within your budget of $300,000.",supported
+33,Template,"It has 3 bedrooms, 2 bathrooms and 2,433 sq ft of living area.",supported
+33,Template,"The price model estimates a sold-status price of $575,200 from 2021-2022 records.",supported
+33,Template,The listed price is 57.1% below that estimate.,supported
+33,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+33,Template,The estimate for this ZIP code rests on 91 sold records.,supported
+33,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+33,Grounded LLM,"This home in Orlando, Florida is listed at $247,000.",supported
+33,Grounded LLM,The home has 3 bedrooms and 2 bathrooms.,supported
+33,Grounded LLM,"The home has a living area of 2,433 square feet.",supported
+33,Grounded LLM,The home is on a 0.37-acre lot.,supported
+33,Grounded LLM,"The listed price is at or below your budget of $300,000.",supported
+33,Grounded LLM,The ZIP-level distance to the center of Orlando is approximately 3.7 km.,supported
+33,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $575,200.",supported
+33,Grounded LLM,The typical model error is 18.6%.,supported
+33,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+33,Grounded LLM,The strongest ranking factors for this home are the locality fit (ZIP price level and distance) and the benchmark fit (listed price compared to the model estimate).,supported
+33,Grounded LLM,"The median listed price in this ZIP code is $222,500.",supported
+33,Grounded LLM,91 sold records were used for this ZIP.,supported
+33,Ungrounded LLM,"This listing is a great match for your needs, offering three bedrooms within your desired location of Orlando, Florida.",supported
+33,Ungrounded LLM,"Priced at $247,000, it is well below your $300,000 budget, giving you extra financial flexibility for any updates or personal touches you may want to add.",supported
+33,Ungrounded LLM,"The property is located in the 32805 zip code, providing convenient access to local amenities, schools, and major roadways.",unsupported
+33,Ungrounded LLM,"With the right number of bedrooms and a competitive price, this home is an excellent opportunity for you to find comfort and value in Orlando.",unsupported
+34,Template,"This listing is in New York City, New York (ZIP 10019).",supported
+34,Template,"The listed price is $1,995,000.",supported
+34,Template,"The listed price is within your budget of $4,995,000.",supported
+34,Template,It has 6 bedrooms.,supported
+34,Template,It has 8 bathrooms.,supported
+34,Template,"It has 7,470 sq ft of living area.",supported
+34,Template,"The price model estimates a sold-status price of $14,961,600 from 2021-2022 records.",supported
+34,Template,The listed price is 86.7% below the estimate.,supported
+34,Template,The estimate has a typical error of 18.6%.,supported
+34,Template,The estimate is not a verified market value.,supported
+34,Template,The estimate for this ZIP code rests on 102 sold records.,supported
+34,Template,It ranked highly mainly on feature fit and locality fit.,supported
+34,Grounded LLM,"This home in New York City is listed at $1,995,000.",supported
+34,Grounded LLM,The home has 6 bedrooms and 8 bathrooms.,supported
+34,Grounded LLM,"The living area is 7,470 square feet.",supported
+34,Grounded LLM,The lot size is approximately 0.02 acres.,supported
+34,Grounded LLM,"The listed price is within your budget of $4,995,000.",supported
+34,Grounded LLM,"The ZIP code is about 1.2 km from the center of New York, New York.",supported
+34,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $14,961,600.",supported
+34,Grounded LLM,The typical model error is 18.6%.,supported
+34,Grounded LLM,"The strongest ranking factors for this home are its fit for living area, bedrooms, and bathrooms, as well as the locality fit for ZIP price level and distance.",supported
+34,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+34,Ungrounded LLM,"This listing is an excellent match for your needs, as it offers six bedrooms—providing even more space than your original request for four bedrooms.",supported
+34,Ungrounded LLM,"Located in the heart of New York City (10019), you'll enjoy a prime location with easy access to the city's best amenities, dining, and entertainment.",unsupported
+34,Ungrounded LLM,"The asking price of $1,995,000 is well below your budget of $4,995,000, giving you significant financial flexibility for renovations, furnishings, or other investments.",supported
+34,Ungrounded LLM,"With its spacious layout and central location, this property offers exceptional value and room to grow.",unsupported
+35,Template,"This listing in Ocala, Florida (ZIP 34476) has a listed price of $45,000.",supported
+35,Template,"The listed price is within your budget of $45,000.",supported
+35,Template,"It has 2 bedrooms, 2 bathrooms and 1,056 sq ft of living area.",supported
+35,Template,"The price model estimates a sold-status price of $110,000 from 2021-2022 records.",supported
+35,Template,The listed price is 59.1% below that estimate.,supported
+35,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+35,Template,The estimate for this ZIP code rests on 130 sold records.,supported
+35,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+35,Grounded LLM,"This home in Ocala, Florida is listed at $45,000.",supported
+35,Grounded LLM,The home has 2 bedrooms and 2 bathrooms.,supported
+35,Grounded LLM,"The living area is 1,056 square feet.",supported
+35,Grounded LLM,The listed price is at or below your budget.,supported
+35,Grounded LLM,The home meets your minimum bedroom requirement.,supported
+35,Grounded LLM,"The model estimate for a sold-status price, based on 2021-2022 records, is $110,000.",supported
+35,Grounded LLM,The typical model error is 18.6%.,supported
+35,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+35,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from sold records and listing completeness.",supported
+35,Grounded LLM,Lot size is not recorded for this property.,supported
+35,Ungrounded LLM,"This listing is an excellent match for your request, as it is located in Ocala, Florida.",supported
+35,Ungrounded LLM,"It fits perfectly within your $45,000 budget.",supported
+35,Ungrounded LLM,"Although you were looking for a 1-bedroom property, this home offers 2 bedrooms.",supported
+35,Ungrounded LLM,The added bedroom increases the property's versatility and potential resale value in the future.,unsupported
+35,Ungrounded LLM,"With its affordable price and desirable location in the 34476 area, this listing provides great value and flexibility to meet your needs.",unsupported
+36,Template,"This listing is in Louisville, Kentucky (ZIP 40205).",supported
+36,Template,"The listed price is $549,000.",supported
+36,Template,"The listed price is within your budget of $575,000.",supported
+36,Template,It has 5 bedrooms.,supported
+36,Template,It has 5 bathrooms.,supported
+36,Template,"It has 4,421 sq ft of living area.",supported
+36,Template,"The price model estimates a sold-status price of $498,200 from 2021-2022 records.",supported
+36,Template,The listed price is 10.2% above the estimate.,supported
+36,Template,The estimate has a typical error of 18.6%.,supported
+36,Template,The estimate is not a verified market value.,supported
+36,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+36,Template,The estimate for this ZIP code rests on 0 sold records.,supported
+36,Template,It ranked highly mainly on locality fit and space fit.,supported
+36,Grounded LLM,"This home in Louisville, Kentucky, is listed at $549,000.",supported
+36,Grounded LLM,The home has 5 bedrooms and 5 bathrooms.,supported
+36,Grounded LLM,"The living area is 4,421 square feet on a 0.31-acre lot.",supported
+36,Grounded LLM,"The listed price is within your budget of $575,000.",supported
+36,Grounded LLM,The ZIP code is approximately 3.7 km from the center of Louisville.,supported
+36,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $498,200.",supported
+36,Grounded LLM,The typical model error is 18.6%.,supported
+36,Grounded LLM,This estimate is low-confidence for this home.,supported
+36,Grounded LLM,The strongest ranking factors are locality fit (ZIP price level against the budget and distance) and space fit (living area and lot size).,supported
+36,Ungrounded LLM,"This listing is an excellent match for your needs, offering five bedrooms within your budget at $549,000—well below your $575,000 limit.",supported
+36,Ungrounded LLM,"Located in the desirable 40205 area of Louisville, you'll enjoy a great neighborhood known for its charm and convenience to local amenities, schools, and parks.",unsupported
+36,Ungrounded LLM,The spacious layout provides plenty of room for your family or guests.,supported
+36,Ungrounded LLM,The price leaves you with extra funds for any updates or personal touches you may want to add.,supported
+36,Ungrounded LLM,"Overall, this home checks all your boxes and represents a strong value in a sought-after location.",unsupported
+37,Template,"This listing in Phoenix, Arizona (ZIP 85017) has a listed price of $359,000.",supported
+37,Template,"The listed price is within your budget of $400,000.",supported
+37,Template,"It has 3 bedrooms, 4 bathrooms and 2,159 sq ft of living area.",supported
+37,Template,"The price model estimates a sold-status price of $743,500 from 2021-2022 records.",supported
+37,Template,The listed price is 51.7% below that estimate.,supported
+37,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+37,Template,The estimate for this ZIP code rests on 72 sold records.,supported
+37,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+37,Grounded LLM,"This home in Phoenix, Arizona, is listed at $359,000.",supported
+37,Grounded LLM,The home has 3 bedrooms and 4 bathrooms.,supported
+37,Grounded LLM,"The living area is 2,159 square feet.",supported
+37,Grounded LLM,The lot size is 0.16 acres.,supported
+37,Grounded LLM,"The listed price is within your budget of $400,000.",supported
+37,Grounded LLM,The home is approximately 4.1 km from the center of Phoenix.,supported
+37,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $743,500.",supported
+37,Grounded LLM,The typical model error is 18.6%.,supported
+37,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+37,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (listed price against the model estimate) and feature fit (living area, bedrooms, bathrooms).",supported
+37,Grounded LLM,"The median listed price for this ZIP code is $341,000.",supported
+37,Grounded LLM,The median listed price is based on 72 sold records.,supported
+37,Ungrounded LLM,This listing is a great match for your request in several ways.,not_factual
+37,Ungrounded LLM,"While you were looking for a 1-bedroom home, this property offers 3 bedrooms.",supported
+37,Ungrounded LLM,"The property offers extra space for guests, a home office, or future needs.",unsupported
+37,Ungrounded LLM,"The property is within your budget of $400,000.",supported
+37,Ungrounded LLM,"The home is located in Phoenix, Arizona, as you requested.",supported
+37,Ungrounded LLM,"The home is listed at $359,000.",supported
+37,Ungrounded LLM,The listing price leaves you with room in your budget for any desired updates or furnishings.,unsupported
+37,Ungrounded LLM,The additional bedrooms could provide rental income potential.,unsupported
+37,Ungrounded LLM,The additional bedrooms could provide increased resale value down the line.,unsupported
+37,Ungrounded LLM,"Overall, this property offers flexibility and value in your preferred location.",unsupported
+38,Template,"This listing is in Palm Bay, Florida (ZIP 32909).",supported
+38,Template,"The listed price is $223,990.",supported
+38,Template,"The listed price is within your budget of $243,000.",supported
+38,Template,It has 3 bedrooms.,supported
+38,Template,It has 2 bathrooms.,supported
+38,Template,"It has 1,552 sq ft of living area.",supported
+38,Template,"The price model estimates a sold-status price of $231,500 from 2021-2022 records.",supported
+38,Template,The listed price is 3.2% below the estimate.,supported
+38,Template,The estimate has a typical error of 18.6%.,supported
+38,Template,The estimate is not a verified market value.,supported
+38,Template,The estimate for this ZIP code rests on 655 sold records.,supported
+38,Template,It ranked highly mainly on locality fit and space fit.,supported
+38,Grounded LLM,"This home in Palm Bay, Florida, is listed at $223,990 and has 3 bedrooms and 2 bathrooms.",supported
+38,Grounded LLM,"The living area is 1,552 square feet, and the lot size is 0.26 acres.",supported
+38,Grounded LLM,"The listed price is within your budget of $243,000 and meets your requirement for at least 3 bedrooms.",supported
+38,Grounded LLM,"The model estimate of a sold-status price, based on 2021–2022 records, is $231,500, with a typical model error of 18.6%.",supported
+38,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+38,Grounded LLM,"The strongest ranking factors for this home are its fit with local ZIP price levels and its space, including living area and lot size.",supported
+38,Ungrounded LLM,This listing is an excellent match for your needs.,unsupported
+38,Ungrounded LLM,"It offers three bedrooms, meeting your space requirements.",supported
+38,Ungrounded LLM,"It is located in Palm Bay, Florida, just as you requested.",supported
+38,Ungrounded LLM,"The asking price of $223,990 is comfortably within your $243,000 budget.",supported
+38,Ungrounded LLM,The asking price gives you some financial flexibility for closing costs or future upgrades.,unsupported
+38,Ungrounded LLM,The property is situated in the desirable 32909 zip code.,unsupported
+38,Ungrounded LLM,The 32909 zip code is known for its convenient access to local amenities and schools.,unsupported
+38,Ungrounded LLM,"Overall, this home aligns perfectly with your criteria.",unsupported
+38,Ungrounded LLM,This home represents a great value in the current market.,unsupported
+39,Template,"This listing in Fort Myers, Florida (ZIP 33916) has a listed price of $400,000.",supported
+39,Template,"The listed price is within your budget of $420,000.",supported
+39,Template,"It has 6 bedrooms, 5 bathrooms and 4,205 sq ft of living area.",supported
+39,Template,"The price model estimates a sold-status price of $1,502,600 from 2021-2022 records.",supported
+39,Template,The listed price is 73.4% below that estimate.,supported
+39,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+39,Template,The estimate for this ZIP code rests on 40 sold records.,supported
+39,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+39,Grounded LLM,"This home in Fort Myers, Florida is listed at $400,000.",supported
+39,Grounded LLM,The home has 6 bedrooms and 5 bathrooms.,supported
+39,Grounded LLM,"The living area is 4,205 square feet.",supported
+39,Grounded LLM,The lot size is 0.3 acres.,supported
+39,Grounded LLM,"The listed price is at or below your budget of $420,000.",supported
+39,Grounded LLM,The property is approximately 9.3 km from the center of Fort Myers.,supported
+39,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $1,502,600.",supported
+39,Grounded LLM,The typical model error is 18.6%.,supported
+39,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+39,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from sold records in the ZIP code and listing completeness.",supported
+39,Grounded LLM,"The median listed price for this ZIP code is $325,000, based on 40 sold records.",supported
+39,Ungrounded LLM,"This listing is a great match for your needs, as it not only fits comfortably within your $420,000 budget but also offers even more space than you requested, with six bedrooms instead of four.",supported
+39,Ungrounded LLM,"Located in Fort Myers, Florida, it provides ample room for a growing family, guests, or even a home office or hobby space.",unsupported
+39,Ungrounded LLM,"The property’s price of $400,000 gives you some financial flexibility for any desired updates or personal touches.",unsupported
+39,Ungrounded LLM,"Additionally, being situated in the 33916 area, you'll enjoy convenient access to local amenities, schools, and major routes.",unsupported
+39,Ungrounded LLM,This home offers excellent value and versatility for your investment.,unsupported
+40,Template,"This listing in Fort Myers, Florida (ZIP 33916) has a listed price of $299,900.",supported
+40,Template,"The listed price is within your budget of $389,000.",supported
+40,Template,"It has 5 bedrooms, 2 bathrooms and 2,353 sq ft of living area.",supported
+40,Template,"The price model estimates a sold-status price of $588,000 from 2021-2022 records.",supported
+40,Template,The listed price is 49.0% below that estimate.,supported
+40,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+40,Template,The estimate for this ZIP code rests on 40 sold records.,supported
+40,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+40,Grounded LLM,"This home in Fort Myers, Florida, is listed at $299,900.",supported
+40,Grounded LLM,The home has 5 bedrooms and 2 bathrooms.,supported
+40,Grounded LLM,"The living area is 2,353 square feet.",supported
+40,Grounded LLM,The lot size is 0.38 acres.,supported
+40,Grounded LLM,"The listed price is below your budget of $389,000.",supported
+40,Grounded LLM,"The listed price is below the median listed price for the ZIP code, which is $325,000.",supported
+40,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $588,000.",supported
+40,Grounded LLM,The typical model error is 18.6%.,supported
+40,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+40,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (listed price against the model estimate) and the feature fit (living area, bedrooms, bathrooms).",supported
+40,Ungrounded LLM,This listing is a great match for your needs in several ways.,not_factual
+40,Ungrounded LLM,"While you requested 2 bedrooms, this home offers 5 bedrooms, giving you plenty of extra space for guests, a home office, or future needs.",supported
+40,Ungrounded LLM,"The property is located in Fort Myers, within your desired area.",supported
+40,Ungrounded LLM,"The property is listed at $299,900—well below your budget of $389,000, which gives you financial flexibility.",supported
+40,Ungrounded LLM,"With the additional bedrooms and affordable price, this home provides excellent value and room to grow.",unsupported
+40,Ungrounded LLM,It could be a smart investment for both your current and future needs.,unsupported
+41,Template,"This listing in Miami, Florida (ZIP 33125) has a listed price of $515,000.",supported
+41,Template,"The listed price is within your budget of $535,000.",supported
+41,Template,"It has 4 bedrooms, 3 bathrooms and 2,811 sq ft of living area.",supported
+41,Template,"The price model estimates a sold-status price of $1,035,600 from 2021-2022 records.",supported
+41,Template,The listed price is 50.3% below that estimate.,supported
+41,Template,The estimate has a typical error of 18.6% and is not a verified market value.,supported
+41,Template,The estimate for this ZIP code rests on 88 sold records.,supported
+41,Template,It ranked highly mainly on locality fit and feature fit.,supported
+41,Grounded LLM,"This home in Miami, Florida, is listed at $515,000.",supported
+41,Grounded LLM,The home has 4 bedrooms and 3 bathrooms.,supported
+41,Grounded LLM,"The living area is 2,811 square feet.",supported
+41,Grounded LLM,The lot size is 0.19 acres.,supported
+41,Grounded LLM,"The listed price is within your budget of $535,000.",supported
+41,Grounded LLM,The ZIP code is approximately 2.1 km from the center of Miami.,supported
+41,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $1,035,600.",supported
+41,Grounded LLM,The typical model error is 18.6%.,supported
+41,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+41,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its features such as living area, bedrooms, and bathrooms.",supported
+41,Grounded LLM,"The median listed price for this ZIP code is $479,900.",supported
+41,Grounded LLM,88 sold records were used for this ZIP-level estimate.,supported
+41,Ungrounded LLM,"This listing is a great match for your needs because it is well within your budget at $515,000, giving you some financial flexibility.",supported
+41,Ungrounded LLM,"Although you requested 2 bedrooms, this home offers 4 bedrooms, providing you with extra space for a home office, guest room, or future needs.",supported
+41,Ungrounded LLM,"The location in Miami, Florida 33125 places you in a vibrant area with convenient access to local amenities and attractions.",unsupported
+41,Ungrounded LLM,"With more bedrooms than you initially requested, this property offers excellent value and the potential to grow with your changing needs.",unsupported
+42,Template,"This listing in Memphis, Tennessee (ZIP 38106) has a listed price of $19,900, which is within your budget of $25,000.",supported
+42,Template,"It has 4 bedrooms, 2 bathrooms and a living area that is not recorded.",supported
+42,Template,"The price model estimates a sold-status price of $176,900 from 2021-2022 records, so the listed price is 88.8% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+42,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+42,Template,The estimate for this ZIP code rests on 0 sold records.,supported
+42,Template,It ranked highly mainly on locality fit and feature fit.,supported
+42,Grounded LLM,"This home in Memphis, Tennessee is listed at $19,900 and has 4 bedrooms and 2 bathrooms.",supported
+42,Grounded LLM,"The lot size is 0.13 acres, but the living area size is not recorded.",supported
+42,Grounded LLM,"The listed price is within your budget of $25,000 and the ZIP code is approximately 7.2 km from the center of Memphis.",supported
+42,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $176,900, but this estimate is low-confidence for this home and has a typical error of 18.6%.",supported
+42,Grounded LLM,"The strongest ranking factors for this home are its fit with your budget and location, as well as its bedroom and bathroom count.",supported
+42,Grounded LLM,"No sold records were used for this ZIP code, and the median listed price in the ZIP is $64,950.",supported
+42,Ungrounded LLM,"This listing is a great match for your needs because it offers four bedrooms, giving you an extra room beyond your original request for three bedrooms.",supported
+42,Ungrounded LLM,"Located in Memphis, Tennessee, it fits perfectly within your preferred area.",supported
+42,Ungrounded LLM,"The asking price of $19,900 is well below your $25,000 budget, leaving you with extra funds for any updates or personal touches you might want to add.",supported
+42,Ungrounded LLM,"With the additional space and affordable price, this property provides excellent value and flexibility for your needs.",unsupported
+43,Template,"This listing is in Jacksonville, Florida (ZIP 32206).",supported
+43,Template,"The listed price is $215,000.",supported
+43,Template,"The listed price is within your budget of $298,000.",supported
+43,Template,It has 8 bedrooms.,supported
+43,Template,It has 4 bathrooms.,supported
+43,Template,"It has 2,884 sq ft of living area.",supported
+43,Template,"The price model estimates a sold-status price of $344,300 from 2021-2022 records.",supported
+43,Template,The listed price is 37.6% below the estimate.,supported
+43,Template,The estimate has a typical error of 18.6%.,supported
+43,Template,The estimate is not a verified market value.,supported
+43,Template,The estimate for this ZIP code rests on 132 sold records.,supported
+43,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+43,Grounded LLM,"This home in Jacksonville, Florida, is listed at $215,000.",supported
+43,Grounded LLM,The home has 8 bedrooms and 4 bathrooms.,supported
+43,Grounded LLM,"The living area is 2,884 square feet.",supported
+43,Grounded LLM,"The listed price is below your budget of $298,000.",supported
+43,Grounded LLM,The home meets your requirement for at least 5 bedrooms and 4 bathrooms.,supported
+43,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $344,300.",supported
+43,Grounded LLM,The typical model error is 18.6%.,supported
+43,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+43,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (how the listed price compares to the model estimate) and the feature fit (number of bedrooms, bathrooms, and living area).",supported
+43,Grounded LLM,The lot size is not recorded.,supported
+43,Ungrounded LLM,"This listing is a great match for your needs because it offers even more space than you requested, with 8 bedrooms instead of 5, giving you plenty of room for family, guests, or even a home office.",supported
+43,Ungrounded LLM,"The property is located in Jacksonville, Florida, which fits your desired location perfectly.",supported
+43,Ungrounded LLM,"At $215,000, it is well within your budget of $298,000, leaving you with extra funds for any updates or personal touches you might want to add.",supported
+43,Ungrounded LLM,"Overall, this home provides excellent value and flexibility for your requirements.",unsupported
+44,Template,"This listing is in Naples, Florida (ZIP 34116).",supported
+44,Template,"The listed price is $399,900.",supported
+44,Template,"The listed price is within your budget of $439,000.",supported
+44,Template,It has 4 bedrooms.,supported
+44,Template,It has 3 bathrooms.,supported
+44,Template,"It has 1,800 sq ft of living area.",supported
+44,Template,"The price model estimates a sold-status price of $579,700 from 2021-2022 records.",supported
+44,Template,The listed price is 31.0% below the estimate.,supported
+44,Template,The estimate has a typical error of 18.6%.,supported
+44,Template,The estimate is not a verified market value.,supported
+44,Template,The estimate for this ZIP code rests on 74 sold records.,supported
+44,Template,It ranked highly mainly on feature fit and benchmark fit.,supported
+44,Grounded LLM,"This home in Naples, Florida is listed at $399,900.",supported
+44,Grounded LLM,The home has 4 bedrooms and 3 bathrooms.,supported
+44,Grounded LLM,"The living area is 1,800 square feet.",supported
+44,Grounded LLM,The lot size is 0.24 acres.,supported
+44,Grounded LLM,"The listed price is within your budget of $439,000.",supported
+44,Grounded LLM,"The property is approximately 2.2 km from the center of Naples, based on ZIP-level distance.",supported
+44,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $579,700.",supported
+44,Grounded LLM,The typical model error is 18.6%.,supported
+44,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+44,Grounded LLM,"The strongest ranking factors for this home are its fit for features like living area, bedrooms, and bathrooms, as well as how the listed price compares to the model estimate.",supported
+44,Grounded LLM,"The median listed price for this ZIP code is $439,000.",supported
+44,Ungrounded LLM,"This listing is a great match for your needs because it is well within your budget at $399,900, giving you financial flexibility.",supported
+44,Ungrounded LLM,"Although you requested 2 bedrooms, this home offers 4 bedrooms, providing you with extra space for guests, a home office, or future needs.",supported
+44,Ungrounded LLM,"The property is located in Naples, Florida, aligning perfectly with your desired location.",supported
+44,Ungrounded LLM,"With more bedrooms than you initially requested, this home offers excellent value and the potential for greater comfort and versatility.",unsupported
+45,Template,"This listing is in Philadelphia, Pennsylvania (ZIP 19122).",supported
+45,Template,"The listed price is $560,000.",supported
+45,Template,It has 5 bedrooms.,supported
+45,Template,It has 6 bathrooms.,supported
+45,Template,"It has 4,800 sq ft of living area.",supported
+45,Template,"The price model estimates a sold-status price of $1,697,300 from 2021-2022 records.",supported
+45,Template,The listed price is 67.0% below the estimate.,supported
+45,Template,The estimate has a typical error of 18.6%.,supported
+45,Template,The estimate is not a verified market value.,supported
+45,Template,The estimate for this ZIP code rests on 40 sold records.,supported
+45,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+45,Grounded LLM,"This home in Philadelphia, ZIP code 19122, has 5 bedrooms, 6 bathrooms, and a living area of 4,800 square feet on a 0.02-acre lot.",supported
+45,Grounded LLM,"The listed price is $560,000.",supported
+45,Grounded LLM,"A model estimate based on 2021–2022 sold-status records suggests a sold-status price of $1,697,300, with a typical model error of 18.6%.",supported
+45,Grounded LLM,The estimate is not a verified transaction price or a current market value.,supported
+45,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit (listed price against the model estimate) and feature fit (living area, bedrooms, bathrooms).",supported
+45,Grounded LLM,"The median listed price for this ZIP code is $375,000.",supported
+45,Grounded LLM,The home is approximately 0.8 km from the ZIP centroid.,supported
+45,Ungrounded LLM,This listing offers a spacious 5-bedroom home in Philadelphia.,supported
+45,Ungrounded LLM,This provides you with much more space than your original request for 2 bedrooms.,supported
+45,Ungrounded LLM,"This extra space can be used for guest rooms, a home office, or even rental opportunities, giving you flexibility for future needs.",unsupported
+45,Ungrounded LLM,The property is located in the 19122 area.,supported
+45,Ungrounded LLM,"The 19122 area is a vibrant and growing neighborhood with convenient access to local amenities, dining, and transportation.",unsupported
+45,Ungrounded LLM,"At $560,000, this home could be a great long-term investment.",unsupported
+45,Ungrounded LLM,This home is especially a good investment if you anticipate needing more space down the line or want the option to accommodate family and friends.,unsupported
+46,Template,"This listing is in Richmond, Virginia (ZIP 23222).",supported
+46,Template,"The listed price is $229,900.",supported
+46,Template,"The listed price is within your budget of $328,000.",supported
+46,Template,It has 4 bedrooms.,supported
+46,Template,It has 2 bathrooms.,supported
+46,Template,"It has 1,944 sq ft of living area.",supported
+46,Template,"The price model estimates a sold-status price of $336,400 from 2021-2022 records.",supported
+46,Template,The listed price is 31.7% below the estimate.,supported
+46,Template,The estimate has a typical error of 18.6%.,supported
+46,Template,The estimate is not a verified market value.,supported
+46,Template,The estimate for this ZIP code rests on 208 sold records.,supported
+46,Template,It ranked highly mainly on benchmark fit and data confidence.,supported
+46,Grounded LLM,"This home in Richmond, Virginia, has 4 bedrooms, 2 bathrooms, and a living area of 1,944 square feet on a 0.11-acre lot.",supported
+46,Grounded LLM,"The listed price is $229,900, which is below your budget of $328,000.",supported
+46,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $336,400, with a typical model error of 18.6%.",supported
+46,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+46,Grounded LLM,"The strongest ranking factors for this home are the benchmark fit between the listed price and the model estimate, and the data confidence from the number of sold records in the ZIP code and listing completeness.",supported
+46,Grounded LLM,The home is approximately 5.7 km from the ZIP code center.,unsupported
+46,Ungrounded LLM,This listing is a great match for your needs in several ways.,not_factual
+46,Ungrounded LLM,"While you requested 2 bedrooms, this home offers 4 bedrooms, giving you extra space for guests, a home office, or future needs.",supported
+46,Ungrounded LLM,"The property is located in Richmond, Virginia, aligning perfectly with your preferred location.",supported
+46,Ungrounded LLM,"Additionally, the list price of $229,900 is well below your budget of $328,000, leaving you with financial flexibility for updates or personal touches.",supported
+46,Ungrounded LLM,"Overall, this home provides excellent value and room to grow within your desired area and price range.",unsupported
+47,Template,"This listing is in Phoenix, Arizona (ZIP 85017).",supported
+47,Template,"The listed price is $550,000.",supported
+47,Template,"The listed price is within your budget of $555,000.",supported
+47,Template,It has 10 bedrooms.,supported
+47,Template,It has 5 bathrooms.,supported
+47,Template,"It has 4,290 sq ft of living area.",supported
+47,Template,"The price model estimates a sold-status price of $938,600 from 2021-2022 records.",supported
+47,Template,The listed price is 41.4% below the estimate.,supported
+47,Template,The estimate has a typical error of 18.6%.,supported
+47,Template,The estimate is not a verified market value.,supported
+47,Template,The estimate for this ZIP code rests on 72 sold records.,supported
+47,Template,It ranked highly mainly on locality fit and benchmark fit.,supported
+47,Grounded LLM,"This home in Phoenix, Arizona, is listed at $550,000.",supported
+47,Grounded LLM,The home has 10 bedrooms and 5 bathrooms.,supported
+47,Grounded LLM,"The living area is 4,290 square feet on a 0.14-acre lot.",supported
+47,Grounded LLM,The listed price is within your budget.,supported
+47,Grounded LLM,The home meets your requirement for at least 3 bedrooms.,supported
+47,Grounded LLM,The ZIP code is approximately 4.1 km from the center of Phoenix.,supported
+47,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $938,600.",supported
+47,Grounded LLM,The typical model error is 18.6%.,supported
+47,Grounded LLM,This estimate is not a current market value.,supported
+47,Grounded LLM,The strongest ranking factors for this home are its locality fit (ZIP price level against the budget and distance) and the benchmark fit (listed price against the model estimate).,supported
+47,Ungrounded LLM,This listing is a great match for your request in several ways.,not_factual
+47,Ungrounded LLM,"It is located in Phoenix, Arizona.",supported
+47,Ungrounded LLM,"It is priced at $550,000, which is comfortably within your $555,000 budget.",supported
+47,Ungrounded LLM,The home offers 10 bedrooms—much more than your requested 3 bedrooms.,supported
+47,Ungrounded LLM,"This provides you with ample space for guests, a home office, or even rental opportunities for additional income.",unsupported
+47,Ungrounded LLM,The extra rooms also offer flexibility for future needs or hobbies.,unsupported
+47,Ungrounded LLM,"Overall, this property gives you excellent value and versatility within your desired location and price range.",unsupported
+48,Template,"This listing in Palm Bay, Florida (ZIP 32907) has a listed price of $70,000, which is within your budget of $100,000.",supported
+48,Template,"It has 3 bedrooms, 2 bathrooms and 1,474 sq ft of living area.",supported
+48,Template,"The price model estimates a sold-status price of $229,100 from 2021-2022 records, so the listed price is 69.4% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value.",supported
+48,Template,The estimate for this ZIP code rests on 422 sold records.,supported
+48,Template,It ranked highly mainly on locality fit and feature fit.,supported
+48,Grounded LLM,"This home in Palm Bay, Florida is listed at $70,000.",supported
+48,Grounded LLM,The home has 3 bedrooms and 2 bathrooms.,supported
+48,Grounded LLM,"The home has a living area of 1,474 square feet.",supported
+48,Grounded LLM,The home is on a 0.26-acre lot.,supported
+48,Grounded LLM,"The listed price is at or below your budget of $100,000.",supported
+48,Grounded LLM,"The ZIP centroid is approximately 7.2 km from the center of Palm Bay, within your 15 km distance limit.",supported
+48,Grounded LLM,"A model estimate based on 2021-2022 sold-status records suggests a sold-status price of $229,100.",supported
+48,Grounded LLM,The typical model error is 18.6%.,supported
+48,Grounded LLM,This estimate is not a verified transaction price or a current market value.,supported
+48,Grounded LLM,"The strongest ranking factors for this home are locality fit (ZIP price level against the budget and distance) and feature fit (living area, bedrooms, bathrooms).",supported
+48,Grounded LLM,"The median listed price in this ZIP code is $269,900.",supported
+48,Ungrounded LLM,"This listing is a great match for your needs because it not only fits comfortably within your $100,000 budget but also offers an extra bedroom, providing additional space for guests, a home office, or storage.",supported
+48,Ungrounded LLM,"Located in Palm Bay, Florida, it meets your desired location perfectly.",supported
+48,Ungrounded LLM,"The price of $70,000 gives you significant flexibility for any updates or personal touches you might want to add.",unsupported
+48,Ungrounded LLM,"With three bedrooms, this home offers excellent value and potential for future resale or rental opportunities.",unsupported
+49,Template,"This listing is in New Orleans, Louisiana (ZIP 70117).",supported
+49,Template,"The listed price is $215,000.",supported
+49,Template,"The listed price is within your budget of $244,000.",supported
+49,Template,It has 5 bedrooms.,supported
+49,Template,It has 4 bathrooms.,supported
+49,Template,"It has 2,396 sq ft of living area.",supported
+49,Template,"The price model estimates a sold-status price of $464,600 from 2021-2022 records.",supported
+49,Template,The listed price is 53.7% below the estimate.,supported
+49,Template,The estimate has a typical error of 18.6%.,supported
+49,Template,The estimate is not a verified market value.,supported
+49,Template,"The estimate is low-confidence for this home, because the model's error is high in this segment.",supported
+49,Template,The estimate for this ZIP code rests on 1 sold records.,supported
+49,Template,It ranked highly mainly on benchmark fit and feature fit.,supported
+49,Grounded LLM,"This home in New Orleans is listed at $215,000, which is within your budget of $244,000.",supported
+49,Grounded LLM,"It offers 5 bedrooms, 4 bathrooms, and a living area of 2,396 square feet on a 0.12-acre lot.",supported
+49,Grounded LLM,"The model estimate for a sold-status price, based on 2021–2022 records, is $464,600, but this estimate has a typical error of 18.6% and is considered low-confidence for this home.",supported
+49,Grounded LLM,"The strongest ranking factors are the fit between the listed price and the model estimate, as well as the match of features like living area, bedrooms, and bathrooms.",supported
+49,Grounded LLM,"The median listed price in this ZIP code is $250,000, and the home is approximately 3.9 km from the ZIP code center.",supported
+49,Grounded LLM,"Some property values, such as the observation date of the listing, are not recorded.",supported
+49,Ungrounded LLM,"This listing is a great match for your budget, as it is priced at $215,000—well below your $244,000 limit.",supported
+49,Ungrounded LLM,"While it offers more space than you initially requested with five bedrooms, this provides you with flexibility for future needs, such as a home office, guest rooms, or rental opportunities.",supported
+49,Ungrounded LLM,"The location in New Orleans, Louisiana 70117, places you in a vibrant area with access to local amenities and culture.",unsupported
+49,Ungrounded LLM,"Even though you were looking for a one-bedroom, this property gives you excellent value and room to grow or customize the space to your preferences.",supported

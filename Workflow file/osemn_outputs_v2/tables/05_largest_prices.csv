@@ -1,0 +1,9 @@
+status,price,bed,bath,house_size,city,state,known_sentinel
+for_sale,2147483600.0,2.0,2.0,885.0,International,California,True
+for_sale,1000000000.0,,,,Eureka,Kansas,True
+for_sale,875000000.0,9.0,2.0,2440.0,Bronx,New York,False
+for_sale,515000000.0,2.0,2.0,1048.0,San Diego,California,False
+sold,295000000.0,21.0,49.0,,Los Angeles,California,False
+for_sale,281500000.0,3.0,3.0,,Atlanta,Georgia,False
+for_sale,250000000.0,19.0,33.0,,Beverly Hills,California,False
+for_sale,212500000.0,,,,Kosse,Texas,False

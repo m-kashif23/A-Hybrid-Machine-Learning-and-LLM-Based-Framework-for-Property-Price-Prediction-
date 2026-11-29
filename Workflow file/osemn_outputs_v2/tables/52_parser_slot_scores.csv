@@ -1,0 +1,41 @@
+parser,slot,gold_values,precision,recall,F1
+Rules (regular expressions),city,215,1.0,0.8976744186046511,0.946078431372549
+Rules (regular expressions),state,215,1.0,0.8976744186046511,0.946078431372549
+Rules (regular expressions),zip_code,25,1.0,1.0,1.0
+Rules (regular expressions),budget_min,85,1.0,1.0,1.0
+Rules (regular expressions),budget_max,300,1.0,1.0,1.0
+Rules (regular expressions),bed_min,300,1.0,0.9166666666666666,0.9565217391304348
+Rules (regular expressions),bath_min,155,1.0,1.0,1.0
+Rules (regular expressions),property_type,190,1.0,1.0,1.0
+Rules (regular expressions),distance_km,106,1.0,1.0,1.0
+Rules (regular expressions),purchase_intent,200,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",city,215,0.9953703703703703,1.0,0.9976798143851509
+"LLM gpt-4.1-2025-04-14, strict schema",state,215,0.9862385321100917,1.0,0.9930715935334873
+"LLM gpt-4.1-2025-04-14, strict schema",zip_code,25,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",budget_min,85,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",budget_max,300,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",bed_min,300,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",bath_min,155,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",property_type,190,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",distance_km,106,1.0,1.0,1.0
+"LLM gpt-4.1-2025-04-14, strict schema",purchase_intent,200,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",city,215,0.8352941176470589,0.9906976744186047,0.9063829787234043
+"LLM gpt-4.1-mini-2025-04-14, strict schema",state,215,0.8269230769230769,1.0,0.9052631578947368
+"LLM gpt-4.1-mini-2025-04-14, strict schema",zip_code,25,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",budget_min,85,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",budget_max,300,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",bed_min,300,0.970873786407767,1.0,0.9852216748768473
+"LLM gpt-4.1-mini-2025-04-14, strict schema",bath_min,155,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, strict schema",property_type,190,0.9178743961352657,1.0,0.9571788413098236
+"LLM gpt-4.1-mini-2025-04-14, strict schema",distance_km,106,0.9811320754716981,0.9811320754716981,0.9811320754716981
+"LLM gpt-4.1-mini-2025-04-14, strict schema",purchase_intent,200,0.9900990099009901,1.0,0.9950248756218906
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",city,215,0.8958333333333334,1.0,0.945054945054945
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",state,215,0.8669354838709677,1.0,0.9287257019438445
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",zip_code,25,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",budget_min,85,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",budget_max,300,0.9933774834437086,1.0,0.9966777408637874
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",bed_min,300,0.970873786407767,1.0,0.9852216748768473
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",bath_min,155,1.0,1.0,1.0
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",property_type,190,0.8260869565217391,1.0,0.9047619047619047
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",distance_km,106,0.9811320754716981,0.9811320754716981,0.9811320754716981
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",purchase_intent,200,0.8620689655172413,1.0,0.9259259259259259

@@ -1,0 +1,11 @@
+features,group,definition,fold-safe treatment
+"bed, bath, house_size, acre_lot",structural,recorded value,median imputation fitted on the training fold
+"total_rooms, bath_per_bed",structural (derived),row-wise arithmetic,none needed; imputed like the base fields
+"rooms_per_1000sqft, lot_to_house_ratio",structural (derived),row-wise arithmetic,none needed; imputed like the base fields
+"loc_state_med, loc_zip3_med, loc_city_med",locality aggregate,"median sold price of the state, ZIP3 and city",computed from training rows only; cross-fitted for the training rows themselves; fallback below 20 records
+"loc_city_n, loc_zip3_n",locality aggregate,log1p of the number of training records,same as above
+"loc_city_size, size_vs_city",locality aggregate,"median living area of the city, and the home's size relative to it",same as above
+"latitude, longitude",coordinates (approximate),centroid of the record's ZIP area from the Census gazetteer,a fixed lookup with no price; missing when the ZIP code does not resolve
+"cbd_distance_km, city_centre_distance_km",distance (approximate),haversine distance from the ZIP centroid to the state's metro centre and to the record's own city centre,centres computed from training rows only and cross-fitted for the training rows
+miss_* flags,data quality,1 when the field was missing before imputation,flag set fixed by the training fold
+state (one-hot),geographic,linear model only,vocabulary fitted on the training fold

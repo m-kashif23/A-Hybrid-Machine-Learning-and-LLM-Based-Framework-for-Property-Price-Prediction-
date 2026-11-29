@@ -1,0 +1,13 @@
+finding,evidence,modelling_decision
+Asking and sold medians differ by -11.6%,3.1,Train and test on sold-status records only; never pool the two prices
+"Target skew 8.80 in USD, -0.44 after log1p",3.2,Fit every model on raw price and on log1p(price) with identical folds; score in USD
+"3,093 sold prices lie outside the plausible band",2.6,Exclude them from the modelling population by a rule fixed before fitting; alter no target
+ZIP means explain 57% of log-price variance (adjusted),3.7,Group every split by ZIP code; use a locality median as the benchmark to beat
+"289,891.0 records belong to relisted properties",2.4,Keep each property_group_id on one side of every split (guaranteed by ZIP grouping)
+"13,184 sold-status ZIP codes have under 30 records",3.6,Locality aggregates fall back city -> ZIP3 -> state -> global below a minimum support
+"City, ZIP and broker have thousands of rare levels",3.8,Cross-fitted locality aggregates in place of one-hot encoding; broker excluded
+Structural missingness varies by state by up to 38 points,3.5,"Median imputation fitted per training fold, with a missing-value flag per field"
+house_size: Spearman 0.48 against Pearson 0.19; all VIF below 5,3.9,Tree ensembles as main candidates; all four fields kept; ratio features added
+Sold-record dates span 2021-2022 only and mean something else on for-sale rows,3.4,prev_sold_date excluded from model inputs; no temporal claim is made
+ZIP centroids resolve 99.98% of modelling records; prices form regional clusters,3.11,"Latitude, longitude and distances to the state metro centre and the city centre are model inputs; centres are fitted on training rows"
+"Luxury homes (7.5%), thin ZIP codes (19.0%) and missing living area (12.5%)",3.10,Report held-out error separately for each of these segments

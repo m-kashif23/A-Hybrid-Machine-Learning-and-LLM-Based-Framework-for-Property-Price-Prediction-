@@ -1,0 +1,25 @@
+check,passed
+all retained prices are present and positive,True
+only for_sale and sold records remain,True
+the modelling population contains sold-status records only,True
+no for-sale record entered the development or test set,True
+every modelling price is inside the plausible band,True
+every retained ZIP code has five digits,True
+no exact duplicate rows remain,True
+no ZIP code is shared by development and test,True
+no property group is shared by development and test,True
+no property group spans two outer folds,True
+no target-derived column is a model input,True
+no log-price column is stored on any frame,True
+all out-of-fold predictions are finite,True
+coordinates are ZIP-level only (one pair per ZIP code),True
+SHAP contributions add up to the prediction,True
+the time-ordered training set holds no sale after the cut-off,True
+every benchmark query has gold slots,True
+proposed recommendations always satisfy the request,True
+the ranking core in the notebook is the module the app imports,True
+no report figure is missing,True
+the labelling sheets do not reveal the variant or the ranking method,True
+the prototype returns the same top ten as the notebook pipeline,True
+"the API key appears in no result, cached response or prototype file",True
+every configuration was scored on every development record,True

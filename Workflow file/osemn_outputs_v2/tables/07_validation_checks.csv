@@ -1,0 +1,7 @@
+check,records_affected,pct_of_raw,note
+zip_code normalised to five digits,300,0.0135,"missing, unparseable or all-zero ZIP codes are treated as missing"
+state missing after normalisation,8,0.0004,
+city missing after normalisation,1407,0.0632,
+prev_sold_date missing or unparseable,734297,32.9816,"a previous-sale field, not the listing date"
+prev_sold_date after 2026-11-11,1,0.0,"impossible date, set to missing"
+status outside the known vocabulary,0,0.0,

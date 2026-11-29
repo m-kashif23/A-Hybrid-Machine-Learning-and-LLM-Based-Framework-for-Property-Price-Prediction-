@@ -1,0 +1,5 @@
+field,hard_bound,missing_before,impossible_set_to_missing,missing_after,soft_bound,kept_but_flagged
+bed,"[0, 100]",479708,18,479726,"[1, 12]",2039
+bath,"[0, 100]",485125,15,485140,"[1, 10]",2284
+house_size,"[100, 1,000,000]",566693,13,566706,"[300, 15,000]",2224
+acre_lot,"[0.0001, 100,000]",300328,2223,302551,"[0.01, 50]",35423

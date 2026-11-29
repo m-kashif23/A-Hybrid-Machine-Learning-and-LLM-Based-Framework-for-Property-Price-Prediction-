@@ -1,0 +1,43 @@
+"""Labelling app for the human-label items of the house price and recommendation project.
+
+Run it from this folder with:  streamlit run streamlit_app.py --server.port 8502
+
+Every label shown here is entered by a person. The app reads the blinded sheets that the notebook
+writes to ../osemn_outputs/labelling/ and saves the labels to DataSet/human_labels/, where the
+notebook picks them up on its next run. It never shows which method or variant produced an item.
+"""
+import streamlit as st
+
+st.set_page_config(page_title="Labelling", page_icon=":material/fact_check:", layout="wide")
+
+page = st.navigation(
+    {
+        "": [
+            st.Page("app_pages/overview.py", title="Start here", icon=":material/home:", default=True,
+                    help="What to label, how far each task has got, and where the labels are saved."),
+        ],
+        "Ranking (RO3)": [
+            st.Page("app_pages/relevance.py", title="Listing relevance", icon=":material/format_list_numbered:",
+                    help="Score how well each listing suits a request, 0 to 3. The ranking method is hidden."),
+        ],
+        "Explanations (RO4)": [
+            st.Page("app_pages/claims_author.py", title="Claims: author", icon=":material/rule:",
+                    help="Label each claim as supported, unsupported or not factual against its evidence object."),
+            st.Page("app_pages/claims_second.py", title="Claims: second rater", icon=":material/group:",
+                    help="For a second person: the same task on a fixed 20% sample, without the author's labels."),
+            st.Page("app_pages/ratings.py", title="Explanation ratings", icon=":material/star_rate:",
+                    help="Rate each explanation for clarity, usefulness, factual grounding and uncertainty, "
+                         "1 to 5."),
+        ],
+        "Parser (RO2)": [
+            st.Page("app_pages/freeform_check.py", title="Check free-form labels", icon=":material/spellcheck:",
+                    help="Read the 96 assistant-drafted queries, correct any gold value, and mark each as checked."),
+            st.Page("app_pages/own_queries.py", title="Write your own queries", icon=":material/edit_note:",
+                    help="Write home-buying requests in your own words, with the correct value of every field."),
+        ],
+    },
+    position="sidebar",
+)
+
+st.title(page.title, anchor=False)
+page.run()

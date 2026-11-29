@@ -1,0 +1,5 @@
+variable,distinct_values,missing_pct,top_10_share_pct,levels_under_25_records,rare_level_share_pct
+state,52,0.0,63.7,3,5.77
+city (within state),17839,0.0,7.22,13374,74.97
+zip_code,19695,0.0,0.83,12604,64.0
+brokered_by,62174,0.372,8.24,56249,90.47

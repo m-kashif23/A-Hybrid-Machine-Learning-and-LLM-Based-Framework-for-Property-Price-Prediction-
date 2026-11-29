@@ -1,0 +1,3 @@
+population,states,cities,low_support_cities,zip_codes,low_support_zips,records_in_low_support_zips_pct
+sold (RO1 modelling population),52,17839,14998,19695,13184,11.4
+for_sale (inventory),55,29364,23627,29520,17622,11.2

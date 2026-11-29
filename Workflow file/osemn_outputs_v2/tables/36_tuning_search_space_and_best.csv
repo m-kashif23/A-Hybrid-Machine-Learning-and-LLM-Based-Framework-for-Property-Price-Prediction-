@@ -1,0 +1,11 @@
+model,parameter,search_range,best_setting (final search),best per outer fold
+CatBoost,iterations,"integer 300 to 800, step 100",800,"800, 800, 800, 700, 700"
+CatBoost,learning_rate,0.03 to 0.3 (log scale),0.08239,"0.07746, 0.08585, 0.134, 0.09763, 0.1072"
+CatBoost,depth,integer 4 to 8,6,"8, 6, 8, 6, 8"
+CatBoost,l2_leaf_reg,1 to 20 (log scale),9.307,"7.491, 1.405, 4.092, 1.026, 4.644"
+CatBoost,subsample,0.6 to 1,0.6028,"0.8515, 0.6872, 0.8473, 0.7263, 0.671"
+Random Forest,n_estimators,"integer 100 to 150, step 50",100,"100, 100, 100, 150, 150"
+Random Forest,max_depth,integer 12 to 40,27,"33, 23, 40, 23, 20"
+Random Forest,min_samples_leaf,integer 3 to 20,3,"3, 3, 3, 3, 3"
+Random Forest,max_features,0.2 to 0.7,0.6908,"0.3689, 0.2022, 0.6628, 0.44, 0.6419"
+Random Forest,max_samples,0.3 to 0.7,0.6958,"0.5187, 0.528, 0.6894, 0.6464, 0.5626"

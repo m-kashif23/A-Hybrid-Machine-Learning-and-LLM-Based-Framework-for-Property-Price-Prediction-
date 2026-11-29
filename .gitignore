@@ -1,0 +1,45 @@
+# Allow-list: only the files named below are published. Everything else in this folder
+# (reports, literature, chat history, raw data, generated databases, keys) stays local.
+/*
+!/.gitignore
+!/README.md
+!/requirements-notebook.txt
+
+# Small public inputs (the Kaggle listings file is NOT included; see README)
+!/DataSet/
+/DataSet/*
+!/DataSet/2023_Gaz_zcta_national.txt
+!/DataSet/freeform_queries_assistant_drafted.csv
+
+# Code and notebook
+!/Workflow file/
+/Workflow file/*
+!/Workflow file/House_Price_OSEMN_Workflow_v2.ipynb
+!/Workflow file/app_v2/
+!/Workflow file/web_app/
+!/Workflow file/labelling_app/
+
+# Results written by the notebook (text results and figures only)
+!/Workflow file/osemn_outputs_v2/
+/Workflow file/osemn_outputs_v2/*
+!/Workflow file/osemn_outputs_v2/results_manifest.json
+!/Workflow file/osemn_outputs_v2/tables/
+!/Workflow file/osemn_outputs_v2/figures/
+!/Workflow file/osemn_outputs_v2/prototype/
+/Workflow file/osemn_outputs_v2/prototype/*
+!/Workflow file/osemn_outputs_v2/prototype/bundle.json
+!/Workflow file/osemn_outputs_v2/prototype/latency_measurement.json
+
+# Report figures (used in the README)
+!/Workflow file/figures/
+/Workflow file/figures/*
+!/Workflow file/figures/final_report/
+
+# Never publish, wherever they appear
+.env
+secrets.toml
+*.db
+*.log
+__pycache__/
+.pytest_cache/
+/Workflow file/web_app/data/

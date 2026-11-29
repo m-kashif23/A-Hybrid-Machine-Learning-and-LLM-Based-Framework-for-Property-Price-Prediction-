@@ -1,0 +1,131 @@
+/* Design tokens. Everything else is written against these roles, so the two themes differ here only.
+   Chart colours are the validated data-viz palette (checked against --panel in both themes). */
+
+@font-face {
+  font-family: "Inter Tight";
+  src: url("/fonts/InterTight-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* surfaces and ink */
+  --bg: #ffffff;
+  --bg-soft: #f5f5f7;
+  --panel: #f5f5f7;            /* filled panels and chart surfaces */
+  --panel-raised: #ffffff;     /* a surface sitting on a panel */
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --hairline: #d2d2d7;
+  --hairline-soft: #e8e8ed;
+  --accent: #256abf;           /* links, focus, selected state */
+  --accent-wash: rgba(37, 106, 191, 0.10);
+  --inverse-bg: #1d1d1f;       /* primary buttons and the dark band */
+  --inverse-ink: #f5f5f7;
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --scrim: rgba(0, 0, 0, 0.48);
+
+  /* data: categorical slots in fixed order, sequential ramp, diverging pair, status */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-muted: #b9b9c0;     /* de-emphasised marks beside one highlighted mark */
+  --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #184f95; --seq-7: #0d366b;
+  --diverge-pos: #2a78d6;
+  --diverge-neg: #e34948;
+  --grid: #e1e0e4;
+  --axis: #c3c2c9;
+  --good: #0ca30c;
+  --good-text: #006300;
+  --warning: #fab219;
+  --critical: #d03b3b;
+
+  /* type */
+  --font: "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;      /* 17px body */
+  --text-lg: 1.3125rem;
+  --display-1: clamp(2.75rem, 1.2rem + 5.4vw, 5.25rem);
+  --display-2: clamp(2.1rem, 1.2rem + 3.6vw, 4rem);
+  --display-3: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
+
+  /* space: 4 / 8 / 16 / 24 / 40 / 64 / 96 / 160 */
+  --s-1: 4px; --s-2: 8px; --s-3: 16px; --s-4: 24px; --s-5: 40px; --s-6: 64px; --s-7: 96px; --s-8: 160px;
+  --section: clamp(72px, 12vw, 160px);
+  --gutter: clamp(16px, 4vw, 40px);
+  --measure: 1120px;
+
+  /* shape and motion */
+  --r-sm: 12px; --r-md: 18px; --r-lg: 22px; --r-pill: 980px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);       /* expo-out, never bouncy */
+  --fast: 180ms;
+  --slow: 560ms;
+  --nav-h: 52px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --bg-soft: #101011;
+    --panel: #1d1d1f;
+    --panel-raised: #2a2a2d;
+    --ink: #f5f5f7;
+    --ink-2: #d1d1d6;
+    --muted: #98989d;
+    --hairline: #424245;
+    --hairline-soft: #2c2c2e;
+    --accent: #6da7ec;
+    --accent-wash: rgba(109, 167, 236, 0.16);
+    --inverse-bg: #f5f5f7;
+    --inverse-ink: #1d1d1f;
+    --nav-bg: rgba(0, 0, 0, 0.72);
+    --scrim: rgba(0, 0, 0, 0.66);
+    --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+    --series-muted: #5a5a60;
+    --seq-1: #0d366b; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #6da7ec; --seq-6: #9ec5f4; --seq-7: #cde2fb;
+    --diverge-pos: #3987e5;
+    --diverge-neg: #e66767;
+    --grid: #2c2c2e;
+    --axis: #48484a;
+    --good-text: #0ca30c;
+    --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-soft: #101011;
+  --panel: #1d1d1f;
+  --panel-raised: #2a2a2d;
+  --ink: #f5f5f7;
+  --ink-2: #d1d1d6;
+  --muted: #98989d;
+  --hairline: #424245;
+  --hairline-soft: #2c2c2e;
+  --accent: #6da7ec;
+  --accent-wash: rgba(109, 167, 236, 0.16);
+  --inverse-bg: #f5f5f7;
+  --inverse-ink: #1d1d1f;
+  --nav-bg: rgba(0, 0, 0, 0.72);
+  --scrim: rgba(0, 0, 0, 0.66);
+  --series-1: #3987e5; --series-2: #d95926; --series-3: #199e70; --series-4: #c98500;
+  --series-muted: #5a5a60;
+  --seq-1: #0d366b; --seq-2: #184f95; --seq-3: #256abf; --seq-4: #3987e5; --seq-5: #6da7ec; --seq-6: #9ec5f4; --seq-7: #cde2fb;
+  --diverge-pos: #3987e5;
+  --diverge-neg: #e66767;
+  --grid: #2c2c2e;
+  --axis: #48484a;
+  --good-text: #0ca30c;
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}

@@ -1,0 +1,6 @@
+population,records,pct_of_raw
+raw download,2226382,100.0
+cleaned analysis set (both statuses),2198510,98.75
+for-sale inventory (asking price),1386856,62.29
+sold-status records (sold price),811654,36.46
+"RO1 modelling population (sold, plausible band)",808561,36.32

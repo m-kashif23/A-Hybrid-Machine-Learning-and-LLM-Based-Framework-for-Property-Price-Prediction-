@@ -1,0 +1,5352 @@
+{
+  "environment": {
+    "python": "3.14.3",
+    "pandas": "3.0.1",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "optuna": "4.9.0",
+    "matplotlib": "3.10.8",
+    "cpu_threads_used": 16
+  },
+  "obtain": {
+    "raw_records": 2226382,
+    "raw_columns": 12,
+    "file_name": "realtor-data.zip.csv",
+    "sha256": "2678a7d0a1054861464d0dbdf938c133ffd3e5c5f22c8065255bab87e9af0de4"
+  },
+  "raw_missing_pct": {
+    "prev_sold_date": 32.982,
+    "house_size": 25.534,
+    "bath": 22.987,
+    "bed": 21.619,
+    "acre_lot": 14.624,
+    "street": 0.488,
+    "brokered_by": 0.204,
+    "price": 0.069,
+    "city": 0.063,
+    "zip_code": 0.013,
+    "status": 0.0,
+    "state": 0.0
+  },
+  "raw_status_counts": {
+    "for_sale": 1389306,
+    "sold": 812009,
+    "ready_to_build": 25067
+  },
+  "gazetteer": {
+    "available": true,
+    "file": "2023_Gaz_zcta_national.txt",
+    "sha256": "dd7e3573594f3898e503482a7538f1b9682be31ad095abe9bdcb427453a036eb",
+    "zip_areas": 33791,
+    "records_resolved_pct": {
+      "for_sale": 99.92,
+      "sold": 99.98
+    },
+    "records_unresolved": {
+      "for_sale": 1082,
+      "sold": 144
+    },
+    "zip_codes_resolved": {
+      "for_sale": 28910,
+      "sold": 19648
+    },
+    "zip_codes": {
+      "for_sale": 29520,
+      "sold": 19731
+    }
+  },
+  "invalid_values": {
+    "bed": {
+      "set_to_missing": 18,
+      "flagged": 2039
+    },
+    "bath": {
+      "set_to_missing": 15,
+      "flagged": 2284
+    },
+    "house_size": {
+      "set_to_missing": 13,
+      "flagged": 2224
+    },
+    "acre_lot": {
+      "set_to_missing": 2223,
+      "flagged": 35423
+    }
+  },
+  "relisting": {
+    "records with a complete street + ZIP key": 2188648.0,
+    "incomplete-key records kept as single-record groups": 9862.0,
+    "distinct property groups": 2049606.0,
+    "groups with more than one record (relisted properties)": 140987.0,
+    "records inside a relisted group": 289891.0,
+    "relisted groups containing both for_sale and sold records": 125155.0,
+    "relisted groups among sold-status records only": 1126.0,
+    "sold-status records inside those groups": 2564.0,
+    "largest group (records)": 31.0,
+    "relisted groups whose records all show the same price (%)": 89.0,
+    "90th percentile of the max/min price ratio inside a relisted group": 1.0189
+  },
+  "exact_duplicates_removed": 2,
+  "any_field_missing_pct": {
+    "for_sale": 65.58,
+    "sold": 25.33
+  },
+  "missing_pct_after_cleaning": {
+    "for_sale": {
+      "bed": 29.554,
+      "bath": 29.371,
+      "house_size": 33.395,
+      "acre_lot": 13.987,
+      "prev_sold_date": 51.0,
+      "brokered_by": 0.106,
+      "street": 0.547
+    },
+    "sold": {
+      "bed": 8.606,
+      "bath": 9.586,
+      "house_size": 12.759,
+      "acre_lot": 13.377,
+      "prev_sold_date": 0.0,
+      "brokered_by": 0.372,
+      "street": 0.28
+    }
+  },
+  "extreme_prices": {
+    "band": [
+      10000,
+      20000000
+    ],
+    "sold": {
+      "below_band": 3006,
+      "above_band": 87,
+      "sentinel": 0,
+      "flagged_extreme": 3093
+    },
+    "for_sale": {
+      "below_band": 15929,
+      "above_band": 990,
+      "sentinel": 1,
+      "flagged_extreme": 16919
+    },
+    "sold_skew_as_cleaned": 81.31482756713416,
+    "sold_skew_within_band": 8.803999346177008,
+    "sold_std_as_cleaned": 787971.5820202421,
+    "sold_std_within_band": 619532.453459859
+  },
+  "scrub": {
+    "raw_records": 2226382,
+    "cleaned_records": 2198510,
+    "excluded_records": 27872,
+    "retained_pct": 98.75,
+    "for_sale_records": 1386856,
+    "sold_records": 811654,
+    "modelling_records": 808561,
+    "sold_excluded_extreme": 3093,
+    "data_flow": [
+      {
+        "step": "0. raw download",
+        "population": "all statuses",
+        "records_before": 2226382,
+        "records_after": 2226382,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "starting point"
+      },
+      {
+        "step": "1a. price present",
+        "population": "all statuses",
+        "records_before": 2226382,
+        "records_after": 2224841,
+        "removed": 1541,
+        "removed_pct": 0.069,
+        "reason": "a missing target cannot be imputed"
+      },
+      {
+        "step": "1b. price positive",
+        "population": "all statuses",
+        "records_before": 2224841,
+        "records_after": 2224561,
+        "removed": 280,
+        "removed_pct": 0.013,
+        "reason": "zero and negative values are not valid prices"
+      },
+      {
+        "step": "1c. status is for_sale or sold",
+        "population": "all statuses",
+        "records_before": 2224561,
+        "records_after": 2200109,
+        "removed": 24452,
+        "removed_pct": 1.099,
+        "reason": "ready_to_build records have no concrete price for an existing home"
+      },
+      {
+        "step": "2. city, state and five-digit ZIP present",
+        "population": "all statuses",
+        "records_before": 2200109,
+        "records_after": 2198512,
+        "removed": 1597,
+        "removed_pct": 0.073,
+        "reason": "the locality aggregates and the recommendation layer are keyed on them"
+      },
+      {
+        "step": "3. impossible structural values set to missing",
+        "population": "all statuses",
+        "records_before": 2198512,
+        "records_after": 2198512,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "2,269 values blanked; the row keeps its valid price and location"
+      },
+      {
+        "step": "4a. exact duplicate rows removed",
+        "population": "all statuses",
+        "records_before": 2198512,
+        "records_after": 2198510,
+        "removed": 2,
+        "removed_pct": 0.0,
+        "reason": "byte-identical records are scraping artefacts"
+      },
+      {
+        "step": "4b. relisted properties grouped, not removed",
+        "population": "all statuses",
+        "records_before": 2198510,
+        "records_after": 2198510,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "289,891 records in 140,987 street + ZIP groups share a property_group_id"
+      },
+      {
+        "step": "5. records with missing non-target fields kept",
+        "population": "all statuses",
+        "records_before": 2198510,
+        "records_after": 2198510,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "nothing is imputed here; imputers are fitted on training folds only"
+      },
+      {
+        "step": "5b. ZIP centroid attached where the gazetteer resolves it",
+        "population": "all statuses",
+        "records_before": 2198510,
+        "records_after": 2198510,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "2,197,284 records receive approximate coordinates; the others keep missing coordinates and stay in the data"
+      },
+      {
+        "step": "6a. for-sale inventory (asking price)",
+        "population": "for_sale",
+        "records_before": 2198510,
+        "records_after": 1386856,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "kept with flags for filtering and ranking; never used to train the price model"
+      },
+      {
+        "step": "6b. sold-status records (sold price)",
+        "population": "sold",
+        "records_before": 2198510,
+        "records_after": 811654,
+        "removed": 0,
+        "removed_pct": 0.0,
+        "reason": "the only population that defines the RO1 target"
+      },
+      {
+        "step": "7. sold price inside the plausible band",
+        "population": "sold",
+        "records_before": 811654,
+        "records_after": 808561,
+        "removed": 3093,
+        "removed_pct": 0.381,
+        "reason": "extreme-price rule: below $10,000, above $20,000,000 or a placeholder value"
+      }
+    ]
+  },
+  "price_distribution": {
+    "for_sale: asking price": {
+      "count": 1386856.0,
+      "mean": 546323.0096940057,
+      "std": 1909503.2632690116,
+      "min": 1.0,
+      "1%": 9134.700000000037,
+      "25%": 135000.0,
+      "median": 305000.0,
+      "75%": 549900.0,
+      "95%": 1600000.0,
+      "99%": 4576764.999999921,
+      "max": 1000000000.0,
+      "skew": 203.4313250292964,
+      "kurtosis": 90822.83409143823
+    },
+    "sold: as cleaned": {
+      "count": 811654.0,
+      "mean": 484185.71590603876,
+      "std": 787971.5820202421,
+      "min": 1.0,
+      "1%": 17400.0,
+      "25%": 202006.25,
+      "median": 344900.0,
+      "75%": 550000.0,
+      "95%": 1298000.0,
+      "99%": 2820000.0,
+      "max": 295000000.0,
+      "skew": 81.31482756713416,
+      "kurtosis": 25044.27813492581
+    },
+    "sold: RO1 modelling population": {
+      "count": 808561.0,
+      "mean": 482176.19096023677,
+      "std": 619532.453459859,
+      "min": 10000.0,
+      "1%": 20000.0,
+      "25%": 205000.0,
+      "median": 345000.0,
+      "75%": 550000.0,
+      "95%": 1298000.0,
+      "99%": 2800000.0,
+      "max": 20000000.0,
+      "skew": 8.803999346177008,
+      "kurtosis": 148.2155368772337
+    }
+  },
+  "asking_vs_sold_median_gap_pct": -11.57,
+  "target_scale": {
+    "raw_skew": 8.803999346177008,
+    "log1p_skew": -0.4356206339509731
+  },
+  "sold_date_span_months_p01_p99": 6.0,
+  "prev_sold_date": {
+    "for_sale": {
+      "with_date_pct": 49.0,
+      "p01": "1981-06-01",
+      "p99": "2022-05-31",
+      "dated_2021_or_2022_pct": 17.38,
+      "earliest": "1901-01-01",
+      "latest": "2026-04-08"
+    },
+    "sold": {
+      "with_date_pct": 100.0,
+      "p01": "2021-10-29",
+      "p99": "2022-04-29",
+      "dated_2021_or_2022_pct": 100.0,
+      "earliest": "2021-10-18",
+      "latest": "2022-05-06"
+    }
+  },
+  "missingness_by_state": {
+    "for_sale_any_structural_missing_pct": 45.95,
+    "sold_model_any_structural_missing_pct": 24.73,
+    "for_sale_worst_state_house_size": [
+      "North Carolina",
+      56.8
+    ],
+    "spread": {
+      "for_sale: max - min across states (pct points)": {
+        "bed": 37.5,
+        "bath": 37.1,
+        "house_size": 37.4,
+        "acre_lot": 28.6
+      },
+      "sold: max - min across states (pct points)": {
+        "bed": 17.9,
+        "bath": 49.1,
+        "house_size": 53.1,
+        "acre_lot": 50.9
+      }
+    }
+  },
+  "geography": {
+    "support": [
+      {
+        "population": "sold (RO1 modelling population)",
+        "states": 52,
+        "cities": 17839,
+        "low_support_cities": 14998,
+        "zip_codes": 19695,
+        "low_support_zips": 13184,
+        "records_in_low_support_zips_pct": 11.4
+      },
+      {
+        "population": "for_sale (inventory)",
+        "states": 55,
+        "cities": 29364,
+        "low_support_cities": 23627,
+        "zip_codes": 29520,
+        "low_support_zips": 17622,
+        "records_in_low_support_zips_pct": 11.2
+      }
+    ],
+    "state_median_min": [
+      "Kansas",
+      140000.0
+    ],
+    "state_median_max": [
+      "California",
+      699000.0
+    ],
+    "state_median_ratio": 4.99,
+    "zip_median_p10": 159900.0,
+    "zip_median_p90": 789000.0,
+    "supported_zips": 6511
+  },
+  "geographic_variance_share": [
+    {
+      "level": "state",
+      "groups": 52,
+      "variance_explained_price_pct": 13.7,
+      "adjusted_price_pct": 13.7,
+      "variance_explained_log1p(price)_pct": 23.9,
+      "adjusted_log1p(price)_pct": 23.9
+    },
+    {
+      "level": "ZIP3 (first three ZIP digits)",
+      "groups": 820,
+      "variance_explained_price_pct": 28.0,
+      "adjusted_price_pct": 28.0,
+      "variance_explained_log1p(price)_pct": 40.7,
+      "adjusted_log1p(price)_pct": 40.6
+    },
+    {
+      "level": "city (within state)",
+      "groups": 17839,
+      "variance_explained_price_pct": 42.1,
+      "adjusted_price_pct": 40.8,
+      "variance_explained_log1p(price)_pct": 53.6,
+      "adjusted_log1p(price)_pct": 52.5
+    },
+    {
+      "level": "ZIP code",
+      "groups": 19695,
+      "variance_explained_price_pct": 46.7,
+      "adjusted_price_pct": 45.4,
+      "variance_explained_log1p(price)_pct": 57.8,
+      "adjusted_log1p(price)_pct": 56.8
+    }
+  ],
+  "categorical_concentration": [
+    {
+      "variable": "state",
+      "distinct_values": 52,
+      "missing_pct": 0.0,
+      "top_10_share_pct": 63.7,
+      "levels_under_25_records": 3,
+      "rare_level_share_pct": 5.77
+    },
+    {
+      "variable": "city (within state)",
+      "distinct_values": 17839,
+      "missing_pct": 0.0,
+      "top_10_share_pct": 7.22,
+      "levels_under_25_records": 13374,
+      "rare_level_share_pct": 74.97
+    },
+    {
+      "variable": "zip_code",
+      "distinct_values": 19695,
+      "missing_pct": 0.0,
+      "top_10_share_pct": 0.83,
+      "levels_under_25_records": 12604,
+      "rare_level_share_pct": 64.0
+    },
+    {
+      "variable": "brokered_by",
+      "distinct_values": 62174,
+      "missing_pct": 0.372,
+      "top_10_share_pct": 8.24,
+      "levels_under_25_records": 56249,
+      "rare_level_share_pct": 90.47
+    }
+  ],
+  "correlation": {
+    "with_price": [
+      {
+        "feature": "bed",
+        "n_complete": 741464,
+        "pearson_vs_price": 0.2739,
+        "spearman_vs_price": 0.3325,
+        "spearman_minus_pearson": 0.0586
+      },
+      {
+        "feature": "bath",
+        "n_complete": 733517,
+        "pearson_vs_price": 0.4445,
+        "spearman_vs_price": 0.4966,
+        "spearman_minus_pearson": 0.0522
+      },
+      {
+        "feature": "house_size",
+        "n_complete": 707798,
+        "pearson_vs_price": 0.1906,
+        "spearman_vs_price": 0.4837,
+        "spearman_minus_pearson": 0.2931
+      },
+      {
+        "feature": "acre_lot",
+        "n_complete": 700165,
+        "pearson_vs_price": 0.0039,
+        "spearman_vs_price": -0.0396,
+        "spearman_minus_pearson": -0.0435
+      }
+    ],
+    "vif": {
+      "bed": 1.693,
+      "bath": 1.774,
+      "house_size": 1.217,
+      "acre_lot": 1.0
+    },
+    "bed_bath_pearson": 0.631
+  },
+  "risk_segments": {
+    "price_band": [
+      {
+        "price_band": "<100k",
+        "records": 71844,
+        "median_price": 59900.0,
+        "pct_missing_house_size": 51.104,
+        "price_cv": 0.464,
+        "share_pct": 8.89
+      },
+      {
+        "price_band": "100-250k",
+        "records": 203158,
+        "median_price": 185200.0,
+        "pct_missing_house_size": 13.513,
+        "price_cv": 0.228,
+        "share_pct": 25.13
+      },
+      {
+        "price_band": "250-500k",
+        "records": 300719,
+        "median_price": 359900.0,
+        "pct_missing_house_size": 7.503,
+        "price_cv": 0.194,
+        "share_pct": 37.19
+      },
+      {
+        "price_band": "500k-1M",
+        "records": 172242,
+        "median_price": 665000.0,
+        "pct_missing_house_size": 5.728,
+        "price_cv": 0.197,
+        "share_pct": 21.3
+      },
+      {
+        "price_band": "1-2M",
+        "records": 45352,
+        "median_price": 1340000.0,
+        "pct_missing_house_size": 6.399,
+        "price_cv": 0.193,
+        "share_pct": 5.61
+      },
+      {
+        "price_band": ">2M",
+        "records": 15246,
+        "median_price": 2895000.0,
+        "pct_missing_house_size": 8.291,
+        "price_cv": 0.6,
+        "share_pct": 1.89
+      }
+    ],
+    "zip_volume_tier": [
+      {
+        "zip_volume_tier": "very low (<10)",
+        "records": 34973,
+        "zip_codes": 10082,
+        "median_price": 199000.0,
+        "price_cv": 1.717,
+        "share_pct": 4.33
+      },
+      {
+        "zip_volume_tier": "low (10-50)",
+        "records": 118615,
+        "zip_codes": 4668,
+        "median_price": 285000.0,
+        "price_cv": 1.466,
+        "share_pct": 14.67
+      },
+      {
+        "zip_volume_tier": "medium (50-200)",
+        "records": 444953,
+        "zip_codes": 4190,
+        "median_price": 359900.0,
+        "price_cv": 1.284,
+        "share_pct": 55.03
+      },
+      {
+        "zip_volume_tier": "high (200-1k)",
+        "records": 210020,
+        "zip_codes": 755,
+        "median_price": 365000.0,
+        "price_cv": 1.097,
+        "share_pct": 25.97
+      }
+    ],
+    "luxury_records": 60598,
+    "luxury_pct": 7.49,
+    "thin_zip_records": 153588,
+    "thin_zip_pct": 19.0,
+    "missing_house_size_records": 100763,
+    "missing_house_size_pct": 12.46,
+    "bedroom_step_by_state": {
+      "California": 299000.0,
+      "Florida": 180000.0,
+      "Texas": 163000.0,
+      "Washington": 249950.0
+    }
+  },
+  "spatial": {
+    "located_records": 808419,
+    "located_pct": 99.98,
+    "map_zip_codes": 9916,
+    "price_by_distance_band": [
+      {
+        "cbd_band": "<10",
+        "records": 73176,
+        "median_price": 368000.0,
+        "share_pct": 9.05
+      },
+      {
+        "cbd_band": "10-25",
+        "records": 101267,
+        "median_price": 339900.0,
+        "share_pct": 12.53
+      },
+      {
+        "cbd_band": "25-50",
+        "records": 104124,
+        "median_price": 360000.0,
+        "share_pct": 12.88
+      },
+      {
+        "cbd_band": "50-100",
+        "records": 99331,
+        "median_price": 325000.0,
+        "share_pct": 12.29
+      },
+      {
+        "cbd_band": "100-200",
+        "records": 172775,
+        "median_price": 355000.0,
+        "share_pct": 21.37
+      },
+      {
+        "cbd_band": ">200",
+        "records": 257746,
+        "median_price": 330000.0,
+        "share_pct": 31.88
+      }
+    ],
+    "spearman": {
+      "latitude": 0.015,
+      "longitude": -0.253,
+      "cbd_distance_km": -0.006,
+      "city_centre_distance_km": 0.05
+    },
+    "median_city_centre_distance_km": 0.0
+  },
+  "validation": {
+    "group_column": "zip_code",
+    "test_size": 0.2,
+    "dev_records": 641922,
+    "dev_zips": 15756,
+    "test_records": 166639,
+    "test_zips": 3939,
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "zip_overlap_dev_test": 0,
+    "property_groups_crossing_any_boundary": 0,
+    "n_features": 32,
+    "feature_names": [
+      "bed",
+      "bath",
+      "house_size",
+      "acre_lot",
+      "total_rooms",
+      "bath_per_bed",
+      "rooms_per_1000sqft",
+      "lot_to_house_ratio",
+      "loc_state_med",
+      "loc_zip3_med",
+      "loc_city_med",
+      "loc_city_n",
+      "loc_zip3_n",
+      "loc_city_size",
+      "latitude",
+      "longitude",
+      "cbd_distance_km",
+      "city_centre_distance_km",
+      "size_vs_city",
+      "miss_bed",
+      "miss_bath",
+      "miss_house_size",
+      "miss_acre_lot",
+      "miss_total_rooms",
+      "miss_bath_per_bed",
+      "miss_rooms_per_1000sqft",
+      "miss_lot_to_house_ratio",
+      "miss_latitude",
+      "miss_longitude",
+      "miss_cbd_distance_km",
+      "miss_city_centre_distance_km",
+      "miss_size_vs_city"
+    ],
+    "fold_table": [
+      {
+        "partition": "development (model comparison and tuning)",
+        "records": 641922,
+        "zip_codes": 15756,
+        "property_groups": 640805,
+        "median_price": 349000.0,
+        "locality_from_city_pct": null,
+        "locality_from_zip3_pct": null,
+        "locality_from_state_or_global_pct": null
+      },
+      {
+        "partition": "held-out test (opened after selection)",
+        "records": 166639,
+        "zip_codes": 3939,
+        "property_groups": 166380,
+        "median_price": 330000.0,
+        "locality_from_city_pct": null,
+        "locality_from_zip3_pct": null,
+        "locality_from_state_or_global_pct": null
+      },
+      {
+        "partition": "outer fold 1 (held-out part)",
+        "records": 128385,
+        "zip_codes": 3151,
+        "property_groups": 128181,
+        "median_price": 349900.0,
+        "locality_from_city_pct": 54.3,
+        "locality_from_zip3_pct": 45.2,
+        "locality_from_state_or_global_pct": 0.6
+      },
+      {
+        "partition": "outer fold 2 (held-out part)",
+        "records": 128385,
+        "zip_codes": 3152,
+        "property_groups": 128182,
+        "median_price": 340000.0,
+        "locality_from_city_pct": 51.8,
+        "locality_from_zip3_pct": 47.6,
+        "locality_from_state_or_global_pct": 0.6
+      },
+      {
+        "partition": "outer fold 3 (held-out part)",
+        "records": 128384,
+        "zip_codes": 3151,
+        "property_groups": 128199,
+        "median_price": 359500.0,
+        "locality_from_city_pct": 51.8,
+        "locality_from_zip3_pct": 47.5,
+        "locality_from_state_or_global_pct": 0.8
+      },
+      {
+        "partition": "outer fold 4 (held-out part)",
+        "records": 128384,
+        "zip_codes": 3151,
+        "property_groups": 128070,
+        "median_price": 345000.0,
+        "locality_from_city_pct": 52.8,
+        "locality_from_zip3_pct": 46.8,
+        "locality_from_state_or_global_pct": 0.4
+      },
+      {
+        "partition": "outer fold 5 (held-out part)",
+        "records": 128384,
+        "zip_codes": 3151,
+        "property_groups": 128173,
+        "median_price": 340000.0,
+        "locality_from_city_pct": 50.1,
+        "locality_from_zip3_pct": 49.4,
+        "locality_from_state_or_global_pct": 0.5
+      }
+    ]
+  },
+  "baselines": {
+    "chosen_baseline": "Training-fold global median",
+    "global_median": {
+      "MAE": 287944.4819993706,
+      "RMSE": 638951.0632683061,
+      "R2": -0.050242030220614575,
+      "MdAE": 164900.0,
+      "MdAPE": 46.169230769230765
+    },
+    "locality_median": {
+      "MAE": 219614.49750047515,
+      "RMSE": 548413.4718753087,
+      "R2": 0.22630386070376107,
+      "MdAE": 109999.0,
+      "MdAPE": 32.769920662297345
+    },
+    "locality_vs_global_rmse_diff": {
+      "diff": -90537.59139299719,
+      "ci_low": -97288.56977152143,
+      "ci_high": -83674.22873960495
+    }
+  },
+  "untuned": {
+    "ranking": [
+      {
+        "model": "CatBoost",
+        "best_treatment": "raw",
+        "RMSE": 331726.6389,
+        "MAE": 131136.7269,
+        "R2": 0.7169,
+        "RMSE_minus_locality_median": -216686.833,
+        "ci_low": -238697.2312,
+        "ci_high": -195667.8682,
+        "beats_locality_median": true
+      },
+      {
+        "model": "Random Forest",
+        "best_treatment": "raw",
+        "RMSE": 336262.5559,
+        "MAE": 127032.7317,
+        "R2": 0.7091,
+        "RMSE_minus_locality_median": -212150.916,
+        "ci_low": -231154.3665,
+        "ci_high": -193721.8055,
+        "beats_locality_median": true
+      },
+      {
+        "model": "XGBoost",
+        "best_treatment": "raw",
+        "RMSE": 343815.1807,
+        "MAE": 135497.841,
+        "R2": 0.6959,
+        "RMSE_minus_locality_median": -204598.2912,
+        "ci_low": -225173.8487,
+        "ci_high": -185047.212,
+        "beats_locality_median": true
+      },
+      {
+        "model": "Ridge regression",
+        "best_treatment": "log1p + smearing",
+        "RMSE": 405250.4836,
+        "MAE": 159624.1249,
+        "R2": 0.5775,
+        "RMSE_minus_locality_median": -143162.9882,
+        "ci_low": -155984.4696,
+        "ci_high": -129385.6165,
+        "beats_locality_median": true
+      }
+    ],
+    "models_to_tune": [
+      "CatBoost",
+      "Random Forest"
+    ],
+    "log_lower_rmse_models": [
+      "Ridge regression"
+    ],
+    "log_lower_mae_models": [
+      "Ridge regression",
+      "Random Forest",
+      "XGBoost",
+      "CatBoost"
+    ],
+    "smearing_factor_mean": {
+      "Ridge regression": 1.1332386031035686,
+      "Random Forest": 1.0493228395603207,
+      "XGBoost": 1.0729007809574829,
+      "CatBoost": 1.0701395203992026
+    },
+    "n_beat_locality": 4,
+    "ridge_gap_pct": 22.2,
+    "tree_spread_pct": 3.6,
+    "smearing_lowers_rmse_models": [
+      "Ridge regression",
+      "Random Forest",
+      "XGBoost",
+      "CatBoost"
+    ],
+    "smearing_raises_mae_models": [
+      "Ridge regression",
+      "Random Forest",
+      "XGBoost",
+      "CatBoost"
+    ]
+  },
+  "tuning": {
+    "CatBoost": {
+      "treatment": "raw",
+      "trials": 12,
+      "rows_per_search": 80000,
+      "final_params": {
+        "iterations": 800,
+        "learning_rate": 0.08239173767264518,
+        "depth": 6,
+        "l2_leaf_reg": 9.307352594320825,
+        "subsample": 0.6028490459729081
+      },
+      "final_inner_rmse": 350692.00730452314,
+      "fold_params": [
+        {
+          "iterations": 800,
+          "learning_rate": 0.07745941952742327,
+          "depth": 8,
+          "l2_leaf_reg": 7.490706880738228,
+          "subsample": 0.8515143183528644
+        },
+        {
+          "iterations": 800,
+          "learning_rate": 0.08585040803811103,
+          "depth": 6,
+          "l2_leaf_reg": 1.4048167557441278,
+          "subsample": 0.6871595477386097
+        },
+        {
+          "iterations": 800,
+          "learning_rate": 0.13403668422766246,
+          "depth": 8,
+          "l2_leaf_reg": 4.092045293756184,
+          "subsample": 0.8473177934269432
+        },
+        {
+          "iterations": 700,
+          "learning_rate": 0.09763004213736033,
+          "depth": 6,
+          "l2_leaf_reg": 1.0259903175707097,
+          "subsample": 0.7262946725938685
+        },
+        {
+          "iterations": 700,
+          "learning_rate": 0.10718819531844631,
+          "depth": 8,
+          "l2_leaf_reg": 4.644495951811303,
+          "subsample": 0.6710448262383161
+        }
+      ],
+      "fold_inner_rmse": [
+        378291.7813468219,
+        341615.79809786746,
+        335413.47830106283,
+        357337.28974090324,
+        384418.073844269
+      ],
+      "search_space": {
+        "iterations": "integer 300 to 800, step 100",
+        "learning_rate": "0.03 to 0.3 (log scale)",
+        "depth": "integer 4 to 8",
+        "l2_leaf_reg": "1 to 20 (log scale)",
+        "subsample": "0.6 to 1"
+      }
+    },
+    "Random Forest": {
+      "treatment": "raw",
+      "trials": 12,
+      "rows_per_search": 80000,
+      "final_params": {
+        "n_estimators": 100,
+        "max_depth": 27,
+        "min_samples_leaf": 3,
+        "max_features": 0.6907796453307645,
+        "max_samples": 0.6957506540254275
+      },
+      "final_inner_rmse": 353896.0090735522,
+      "fold_params": [
+        {
+          "n_estimators": 100,
+          "max_depth": 33,
+          "min_samples_leaf": 3,
+          "max_features": 0.36886573786933585,
+          "max_samples": 0.5186980955465463
+        },
+        {
+          "n_estimators": 100,
+          "max_depth": 23,
+          "min_samples_leaf": 3,
+          "max_features": 0.2021979344288069,
+          "max_samples": 0.5279566936141544
+        },
+        {
+          "n_estimators": 100,
+          "max_depth": 40,
+          "min_samples_leaf": 3,
+          "max_features": 0.6628365502760488,
+          "max_samples": 0.6894065878937651
+        },
+        {
+          "n_estimators": 150,
+          "max_depth": 23,
+          "min_samples_leaf": 3,
+          "max_features": 0.44002526975740625,
+          "max_samples": 0.6464272533406854
+        },
+        {
+          "n_estimators": 150,
+          "max_depth": 20,
+          "min_samples_leaf": 3,
+          "max_features": 0.641900358896123,
+          "max_samples": 0.5625642592493785
+        }
+      ],
+      "fold_inner_rmse": [
+        385038.9232225129,
+        355105.39531063946,
+        344419.60296743416,
+        365882.7281944707,
+        394310.98174056807
+      ],
+      "search_space": {
+        "n_estimators": "integer 100 to 150, step 50",
+        "max_depth": "integer 12 to 40",
+        "min_samples_leaf": "integer 3 to 20",
+        "max_features": "0.2 to 0.7",
+        "max_samples": "0.3 to 0.7"
+      }
+    }
+  },
+  "tuning_protocol": {
+    "method": "Bayesian optimisation (Optuna TPE sampler)",
+    "inner_folds": 3,
+    "outer_folds": 5,
+    "rows_per_search": 80000
+  },
+  "results_table": [
+    {
+      "configuration": "Global median",
+      "stage": "baseline",
+      "model": "Global median",
+      "target_treatment": "raw USD (a median is unchanged by log1p)",
+      "MAE": 287944.482,
+      "RMSE": 638951.0633,
+      "R2": -0.0502,
+      "MdAE": 164900.0,
+      "MdAPE": 46.1692,
+      "RMSE_fold_sd": 55530.6741,
+      "MAE_fold_sd": 15750.4728,
+      "fit_seconds_per_fold": null,
+      "complexity": 0,
+      "rank_by_RMSE": 20
+    },
+    {
+      "configuration": "Locality median",
+      "stage": "baseline (locality reference)",
+      "model": "Locality median",
+      "target_treatment": "raw USD (a median is unchanged by log1p)",
+      "MAE": 219614.4975,
+      "RMSE": 548413.4719,
+      "R2": 0.2263,
+      "MdAE": 109999.0,
+      "MdAPE": 32.7699,
+      "RMSE_fold_sd": 55050.6034,
+      "MAE_fold_sd": 12556.604,
+      "fit_seconds_per_fold": null,
+      "complexity": 1,
+      "rank_by_RMSE": 19
+    },
+    {
+      "configuration": "Ridge regression | raw",
+      "stage": "untuned candidate",
+      "model": "Ridge regression",
+      "target_treatment": "raw",
+      "MAE": 188000.716,
+      "RMSE": 442076.0864,
+      "R2": 0.4973,
+      "MdAE": 103662.3627,
+      "MdAPE": 32.1356,
+      "RMSE_fold_sd": 46651.4893,
+      "MAE_fold_sd": 7891.5135,
+      "fit_seconds_per_fold": 1.0117,
+      "complexity": 2,
+      "rank_by_RMSE": 18
+    },
+    {
+      "configuration": "Ridge regression | log1p",
+      "stage": "untuned candidate",
+      "model": "Ridge regression",
+      "target_treatment": "log1p",
+      "MAE": 148714.8901,
+      "RMSE": 407217.4101,
+      "R2": 0.5734,
+      "MdAE": 67331.7902,
+      "MdAPE": 21.4499,
+      "RMSE_fold_sd": 42489.3743,
+      "MAE_fold_sd": 8995.2397,
+      "fit_seconds_per_fold": 1.1299,
+      "complexity": 2,
+      "rank_by_RMSE": 17
+    },
+    {
+      "configuration": "Ridge regression | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "Ridge regression",
+      "target_treatment": "log1p + smearing",
+      "MAE": 159624.1249,
+      "RMSE": 405250.4836,
+      "R2": 0.5775,
+      "MdAE": 76940.3826,
+      "MdAPE": 23.9213,
+      "RMSE_fold_sd": 38783.7905,
+      "MAE_fold_sd": 8144.389,
+      "fit_seconds_per_fold": 1.1299,
+      "complexity": 2,
+      "rank_by_RMSE": 16
+    },
+    {
+      "configuration": "Random Forest | raw",
+      "stage": "untuned candidate",
+      "model": "Random Forest",
+      "target_treatment": "raw",
+      "MAE": 127032.7317,
+      "RMSE": 336262.5559,
+      "R2": 0.7091,
+      "MdAE": 60934.5997,
+      "MdAPE": 18.269,
+      "RMSE_fold_sd": 30616.2322,
+      "MAE_fold_sd": 6238.3524,
+      "fit_seconds_per_fold": 24.4621,
+      "complexity": 3,
+      "rank_by_RMSE": 6
+    },
+    {
+      "configuration": "Random Forest | log1p",
+      "stage": "untuned candidate",
+      "model": "Random Forest",
+      "target_treatment": "log1p",
+      "MAE": 122465.1666,
+      "RMSE": 354548.6941,
+      "R2": 0.6766,
+      "MdAE": 55115.3421,
+      "MdAPE": 17.5518,
+      "RMSE_fold_sd": 34357.7633,
+      "MAE_fold_sd": 6808.1038,
+      "fit_seconds_per_fold": 23.4762,
+      "complexity": 3,
+      "rank_by_RMSE": 15
+    },
+    {
+      "configuration": "Random Forest | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "Random Forest",
+      "target_treatment": "log1p + smearing",
+      "MAE": 123603.682,
+      "RMSE": 348350.4715,
+      "R2": 0.6878,
+      "MdAE": 57679.2476,
+      "MdAPE": 18.1007,
+      "RMSE_fold_sd": 33072.5625,
+      "MAE_fold_sd": 6608.0651,
+      "fit_seconds_per_fold": 23.4762,
+      "complexity": 3,
+      "rank_by_RMSE": 12
+    },
+    {
+      "configuration": "XGBoost | raw",
+      "stage": "untuned candidate",
+      "model": "XGBoost",
+      "target_treatment": "raw",
+      "MAE": 135497.841,
+      "RMSE": 343815.1807,
+      "R2": 0.6959,
+      "MdAE": 66680.4062,
+      "MdAPE": 20.0903,
+      "RMSE_fold_sd": 27845.9284,
+      "MAE_fold_sd": 5696.156,
+      "fit_seconds_per_fold": 1.7312,
+      "complexity": 3,
+      "rank_by_RMSE": 9
+    },
+    {
+      "configuration": "XGBoost | log1p",
+      "stage": "untuned candidate",
+      "model": "XGBoost",
+      "target_treatment": "log1p",
+      "MAE": 127910.3824,
+      "RMSE": 350512.5029,
+      "R2": 0.6839,
+      "MdAE": 59408.6108,
+      "MdAPE": 18.9431,
+      "RMSE_fold_sd": 31009.564,
+      "MAE_fold_sd": 7074.5471,
+      "fit_seconds_per_fold": 1.8801,
+      "complexity": 3,
+      "rank_by_RMSE": 14
+    },
+    {
+      "configuration": "XGBoost | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "XGBoost",
+      "target_treatment": "log1p + smearing",
+      "MAE": 131647.7037,
+      "RMSE": 346118.0836,
+      "R2": 0.6918,
+      "MdAE": 63575.8135,
+      "MdAPE": 19.9188,
+      "RMSE_fold_sd": 30271.4022,
+      "MAE_fold_sd": 7377.6049,
+      "fit_seconds_per_fold": 1.8801,
+      "complexity": 3,
+      "rank_by_RMSE": 11
+    },
+    {
+      "configuration": "CatBoost | raw",
+      "stage": "untuned candidate",
+      "model": "CatBoost",
+      "target_treatment": "raw",
+      "MAE": 131136.7269,
+      "RMSE": 331726.6389,
+      "R2": 0.7169,
+      "MdAE": 65035.9508,
+      "MdAPE": 19.4082,
+      "RMSE_fold_sd": 25516.417,
+      "MAE_fold_sd": 5196.476,
+      "fit_seconds_per_fold": 27.9808,
+      "complexity": 3,
+      "rank_by_RMSE": 1
+    },
+    {
+      "configuration": "CatBoost | log1p",
+      "stage": "untuned candidate",
+      "model": "CatBoost",
+      "target_treatment": "log1p",
+      "MAE": 123000.0216,
+      "RMSE": 340510.3329,
+      "R2": 0.7017,
+      "MdAE": 56644.8307,
+      "MdAPE": 18.0806,
+      "RMSE_fold_sd": 30394.6458,
+      "MAE_fold_sd": 6831.2752,
+      "fit_seconds_per_fold": 30.4945,
+      "complexity": 3,
+      "rank_by_RMSE": 7
+    },
+    {
+      "configuration": "CatBoost | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "CatBoost",
+      "target_treatment": "log1p + smearing",
+      "MAE": 125862.118,
+      "RMSE": 334165.5271,
+      "R2": 0.7127,
+      "MdAE": 60577.445,
+      "MdAPE": 19.0348,
+      "RMSE_fold_sd": 28962.5599,
+      "MAE_fold_sd": 6518.7947,
+      "fit_seconds_per_fold": 30.4945,
+      "complexity": 3,
+      "rank_by_RMSE": 4
+    },
+    {
+      "configuration": "CatBoost (tuned) | raw",
+      "stage": "tuned (nested CV)",
+      "model": "CatBoost",
+      "target_treatment": "raw",
+      "MAE": 131350.1518,
+      "RMSE": 332281.8485,
+      "R2": 0.716,
+      "MdAE": 65431.7215,
+      "MdAPE": 19.5162,
+      "RMSE_fold_sd": 26589.2661,
+      "MAE_fold_sd": 5870.9715,
+      "fit_seconds_per_fold": 22.0761,
+      "complexity": 4,
+      "rank_by_RMSE": 2
+    },
+    {
+      "configuration": "CatBoost (tuned) | log1p",
+      "stage": "tuned (nested CV)",
+      "model": "CatBoost",
+      "target_treatment": "log1p",
+      "MAE": 123050.0121,
+      "RMSE": 341502.3634,
+      "R2": 0.7,
+      "MdAE": 56678.8904,
+      "MdAPE": 18.0692,
+      "RMSE_fold_sd": 30233.3799,
+      "MAE_fold_sd": 7074.1012,
+      "fit_seconds_per_fold": 24.9463,
+      "complexity": 4,
+      "rank_by_RMSE": 8
+    },
+    {
+      "configuration": "CatBoost (tuned) | log1p + smearing",
+      "stage": "tuned (nested CV)",
+      "model": "CatBoost",
+      "target_treatment": "log1p + smearing",
+      "MAE": 125858.9345,
+      "RMSE": 335020.1026,
+      "R2": 0.7113,
+      "MdAE": 60668.5186,
+      "MdAPE": 19.0079,
+      "RMSE_fold_sd": 29211.1669,
+      "MAE_fold_sd": 7340.2775,
+      "fit_seconds_per_fold": 24.9463,
+      "complexity": 4,
+      "rank_by_RMSE": 5
+    },
+    {
+      "configuration": "Random Forest (tuned) | raw",
+      "stage": "tuned (nested CV)",
+      "model": "Random Forest",
+      "target_treatment": "raw",
+      "MAE": 127179.2023,
+      "RMSE": 333747.1823,
+      "R2": 0.7135,
+      "MdAE": 61332.4165,
+      "MdAPE": 18.3825,
+      "RMSE_fold_sd": 30232.8638,
+      "MAE_fold_sd": 6161.5465,
+      "fit_seconds_per_fold": 49.5665,
+      "complexity": 4,
+      "rank_by_RMSE": 3
+    },
+    {
+      "configuration": "Random Forest (tuned) | log1p",
+      "stage": "tuned (nested CV)",
+      "model": "Random Forest",
+      "target_treatment": "log1p",
+      "MAE": 122086.6552,
+      "RMSE": 349605.2832,
+      "R2": 0.6856,
+      "MdAE": 55438.6781,
+      "MdAPE": 17.5905,
+      "RMSE_fold_sd": 33353.5431,
+      "MAE_fold_sd": 6448.3312,
+      "fit_seconds_per_fold": 47.4321,
+      "complexity": 4,
+      "rank_by_RMSE": 13
+    },
+    {
+      "configuration": "Random Forest (tuned) | log1p + smearing",
+      "stage": "tuned (nested CV)",
+      "model": "Random Forest",
+      "target_treatment": "log1p + smearing",
+      "MAE": 122848.5397,
+      "RMSE": 344548.1749,
+      "R2": 0.6946,
+      "MdAE": 57343.0786,
+      "MdAPE": 17.962,
+      "RMSE_fold_sd": 32394.0364,
+      "MAE_fold_sd": 6159.3875,
+      "fit_seconds_per_fold": 47.4321,
+      "complexity": 4,
+      "rank_by_RMSE": 10
+    }
+  ],
+  "tuning_effect": [
+    {
+      "model": "CatBoost",
+      "untuned_best": "raw",
+      "untuned_RMSE": 331726.6389,
+      "untuned_MAE": 131136.7269,
+      "tuned_best": "raw",
+      "tuned_RMSE": 332281.8485,
+      "tuned_MAE": 131350.1518,
+      "RMSE_change": 555.2096,
+      "RMSE_change_pct": 0.1674,
+      "ci_low": -1492.719,
+      "ci_high": 2662.6569,
+      "improvement_confirmed": false
+    },
+    {
+      "model": "Random Forest",
+      "untuned_best": "raw",
+      "untuned_RMSE": 336262.5559,
+      "untuned_MAE": 127032.7317,
+      "tuned_best": "raw",
+      "tuned_RMSE": 333747.1823,
+      "tuned_MAE": 127179.2023,
+      "RMSE_change": -2515.3736,
+      "RMSE_change_pct": -0.748,
+      "ci_low": -4042.3564,
+      "ci_high": -1093.6127,
+      "improvement_confirmed": true
+    }
+  ],
+  "final": {
+    "configuration": "CatBoost | raw",
+    "model": "CatBoost",
+    "tuned": false,
+    "target_treatment": "raw",
+    "settings": "library defaults (iterations=1000, automatic learning rate, depth=6)",
+    "params": null,
+    "selection_reason": "every simpler configuration has a significantly higher grouped-fold RMSE, so the added complexity is retained",
+    "smearing_factor": 1.0711867550009373,
+    "cv": {
+      "MAE": 131136.72687946924,
+      "RMSE": 331726.6389162227,
+      "R2": 0.7169162780204409,
+      "MdAE": 65035.9507881625,
+      "MdAPE": 19.40824090891876,
+      "RMSE_fold_sd": 25516.41698033209
+    },
+    "test": {
+      "MAE": 119958.03667035817,
+      "RMSE": 311465.68972990726,
+      "R2": 0.7336473340177223,
+      "MdAE": 59359.0624490545,
+      "MdAPE": 18.58936380450703
+    },
+    "test_ci": {
+      "RMSE_ci": [
+        279593.50426730484,
+        348580.3639708444
+      ],
+      "MAE_ci": [
+        112899.72085250786,
+        127748.86154240939
+      ]
+    },
+    "test_rank_by_RMSE": 1,
+    "test_vs_locality_rmse": {
+      "diff": -215594.8774771635,
+      "ci_low": -253973.1717396322,
+      "ci_high": -177747.8985537436
+    },
+    "test_vs_global_rmse": {
+      "diff": -301930.4689465651,
+      "ci_low": -348299.35855172185,
+      "ci_high": -257953.6652053949
+    },
+    "test_global_median": {
+      "MAE": 266908.3199911185,
+      "RMSE": 613396.1586764724,
+      "R2": -0.033043777894291804,
+      "MdAPE": 45.416666666666664
+    },
+    "test_locality_median": {
+      "MAE": 200426.33533566573,
+      "RMSE": 527060.5672070708,
+      "R2": 0.2372931049721032,
+      "MdAPE": 31.14688524590164
+    },
+    "cv_test_rank_correlation": 0.9383458646616539
+  },
+  "test_results_table": [
+    {
+      "configuration": "Global median",
+      "stage": "baseline",
+      "model": "Global median",
+      "target_treatment": "raw USD (a median is unchanged by log1p)",
+      "MAE": 266908.32,
+      "RMSE": 613396.1587,
+      "R2": -0.033,
+      "MdAE": 154000.0,
+      "MdAPE": 45.4167,
+      "rank_by_RMSE": 20,
+      "CV_RMSE": 638951.0633,
+      "CV_rank": 20,
+      "selected": false
+    },
+    {
+      "configuration": "Locality median",
+      "stage": "baseline (locality reference)",
+      "model": "Locality median",
+      "target_treatment": "raw USD (a median is unchanged by log1p)",
+      "MAE": 200426.3353,
+      "RMSE": 527060.5672,
+      "R2": 0.2373,
+      "MdAE": 100000.0,
+      "MdAPE": 31.1469,
+      "rank_by_RMSE": 19,
+      "CV_RMSE": 548413.4719,
+      "CV_rank": 19,
+      "selected": false
+    },
+    {
+      "configuration": "Ridge regression | raw",
+      "stage": "untuned candidate",
+      "model": "Ridge regression",
+      "target_treatment": "raw",
+      "MAE": 177329.1873,
+      "RMSE": 433387.3217,
+      "R2": 0.4843,
+      "MdAE": 98295.1996,
+      "MdAPE": 31.9142,
+      "rank_by_RMSE": 18,
+      "CV_RMSE": 442076.0864,
+      "CV_rank": 18,
+      "selected": false
+    },
+    {
+      "configuration": "Ridge regression | log1p",
+      "stage": "untuned candidate",
+      "model": "Ridge regression",
+      "target_treatment": "log1p",
+      "MAE": 138416.3151,
+      "RMSE": 405502.6589,
+      "R2": 0.5485,
+      "MdAE": 61695.1751,
+      "MdAPE": 20.8314,
+      "rank_by_RMSE": 16,
+      "CV_RMSE": 407217.4101,
+      "CV_rank": 17,
+      "selected": false
+    },
+    {
+      "configuration": "Ridge regression | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "Ridge regression",
+      "target_treatment": "log1p + smearing",
+      "MAE": 149944.3167,
+      "RMSE": 407857.4051,
+      "R2": 0.5433,
+      "MdAE": 70656.5522,
+      "MdAPE": 23.5395,
+      "rank_by_RMSE": 17,
+      "CV_RMSE": 405250.4836,
+      "CV_rank": 16,
+      "selected": false
+    },
+    {
+      "configuration": "Random Forest | raw",
+      "stage": "untuned candidate",
+      "model": "Random Forest",
+      "target_treatment": "raw",
+      "MAE": 114510.4371,
+      "RMSE": 320164.4935,
+      "R2": 0.7186,
+      "MdAE": 54378.3734,
+      "MdAPE": 17.3572,
+      "rank_by_RMSE": 5,
+      "CV_RMSE": 336262.5559,
+      "CV_rank": 6,
+      "selected": false
+    },
+    {
+      "configuration": "Random Forest | log1p",
+      "stage": "untuned candidate",
+      "model": "Random Forest",
+      "target_treatment": "log1p",
+      "MAE": 110048.212,
+      "RMSE": 338356.088,
+      "R2": 0.6857,
+      "MdAE": 49581.5302,
+      "MdAPE": 16.5478,
+      "rank_by_RMSE": 14,
+      "CV_RMSE": 354548.6941,
+      "CV_rank": 15,
+      "selected": false
+    },
+    {
+      "configuration": "Random Forest | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "Random Forest",
+      "target_treatment": "log1p + smearing",
+      "MAE": 111645.5366,
+      "RMSE": 332187.911,
+      "R2": 0.697,
+      "MdAE": 52104.4745,
+      "MdAPE": 17.1473,
+      "rank_by_RMSE": 13,
+      "CV_RMSE": 348350.4715,
+      "CV_rank": 12,
+      "selected": false
+    },
+    {
+      "configuration": "XGBoost | raw",
+      "stage": "untuned candidate",
+      "model": "XGBoost",
+      "target_treatment": "raw",
+      "MAE": 134787.7365,
+      "RMSE": 339357.8066,
+      "R2": 0.6838,
+      "MdAE": 62949.2812,
+      "MdAPE": 19.4565,
+      "rank_by_RMSE": 15,
+      "CV_RMSE": 343815.1807,
+      "CV_rank": 9,
+      "selected": false
+    },
+    {
+      "configuration": "XGBoost | log1p",
+      "stage": "untuned candidate",
+      "model": "XGBoost",
+      "target_treatment": "log1p",
+      "MAE": 114680.791,
+      "RMSE": 331579.2234,
+      "R2": 0.6981,
+      "MdAE": 53032.0077,
+      "MdAPE": 17.7978,
+      "rank_by_RMSE": 12,
+      "CV_RMSE": 350512.5029,
+      "CV_rank": 14,
+      "selected": false
+    },
+    {
+      "configuration": "XGBoost | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "XGBoost",
+      "target_treatment": "log1p + smearing",
+      "MAE": 119106.0578,
+      "RMSE": 326520.6008,
+      "R2": 0.7073,
+      "MdAE": 57416.3727,
+      "MdAPE": 18.8922,
+      "rank_by_RMSE": 9,
+      "CV_RMSE": 346118.0836,
+      "CV_rank": 11,
+      "selected": false
+    },
+    {
+      "configuration": "CatBoost | raw",
+      "stage": "untuned candidate",
+      "model": "CatBoost",
+      "target_treatment": "raw",
+      "MAE": 119958.0367,
+      "RMSE": 311465.6897,
+      "R2": 0.7336,
+      "MdAE": 59359.0624,
+      "MdAPE": 18.5894,
+      "rank_by_RMSE": 1,
+      "CV_RMSE": 331726.6389,
+      "CV_rank": 1,
+      "selected": true
+    },
+    {
+      "configuration": "CatBoost | log1p",
+      "stage": "untuned candidate",
+      "model": "CatBoost",
+      "target_treatment": "log1p",
+      "MAE": 110888.1816,
+      "RMSE": 322011.7159,
+      "R2": 0.7153,
+      "MdAE": 51918.5175,
+      "MdAPE": 17.2332,
+      "rank_by_RMSE": 6,
+      "CV_RMSE": 340510.3329,
+      "CV_rank": 7,
+      "selected": false
+    },
+    {
+      "configuration": "CatBoost | log1p + smearing",
+      "stage": "untuned candidate",
+      "model": "CatBoost",
+      "target_treatment": "log1p + smearing",
+      "MAE": 114962.3117,
+      "RMSE": 316601.5004,
+      "R2": 0.7248,
+      "MdAE": 56012.5027,
+      "MdAPE": 18.3363,
+      "rank_by_RMSE": 3,
+      "CV_RMSE": 334165.5271,
+      "CV_rank": 4,
+      "selected": false
+    },
+    {
+      "configuration": "CatBoost (tuned) | raw",
+      "stage": "tuned (final search)",
+      "model": "CatBoost",
+      "target_treatment": "raw",
+      "MAE": 121142.8496,
+      "RMSE": 318851.6449,
+      "R2": 0.7209,
+      "MdAE": 61166.728,
+      "MdAPE": 19.0742,
+      "rank_by_RMSE": 4,
+      "CV_RMSE": 332281.8485,
+      "CV_rank": 2,
+      "selected": false
+    },
+    {
+      "configuration": "CatBoost (tuned) | log1p",
+      "stage": "tuned (final search)",
+      "model": "CatBoost",
+      "target_treatment": "log1p",
+      "MAE": 113189.7637,
+      "RMSE": 331130.6212,
+      "R2": 0.699,
+      "MdAE": 52536.5245,
+      "MdAPE": 17.486,
+      "rank_by_RMSE": 11,
+      "CV_RMSE": 341502.3634,
+      "CV_rank": 8,
+      "selected": false
+    },
+    {
+      "configuration": "CatBoost (tuned) | log1p + smearing",
+      "stage": "tuned (final search)",
+      "model": "CatBoost",
+      "target_treatment": "log1p + smearing",
+      "MAE": 118127.8258,
+      "RMSE": 325041.2017,
+      "R2": 0.7099,
+      "MdAE": 57348.484,
+      "MdAPE": 18.8238,
+      "rank_by_RMSE": 7,
+      "CV_RMSE": 335020.1026,
+      "CV_rank": 5,
+      "selected": false
+    },
+    {
+      "configuration": "Random Forest (tuned) | raw",
+      "stage": "tuned (final search)",
+      "model": "Random Forest",
+      "target_treatment": "raw",
+      "MAE": 114460.5315,
+      "RMSE": 315864.8878,
+      "R2": 0.7261,
+      "MdAE": 54349.5431,
+      "MdAPE": 17.3039,
+      "rank_by_RMSE": 2,
+      "CV_RMSE": 333747.1823,
+      "CV_rank": 3,
+      "selected": false
+    },
+    {
+      "configuration": "Random Forest (tuned) | log1p",
+      "stage": "tuned (final search)",
+      "model": "Random Forest",
+      "target_treatment": "log1p",
+      "MAE": 109373.9149,
+      "RMSE": 329372.8714,
+      "R2": 0.7021,
+      "MdAE": 49704.9627,
+      "MdAPE": 16.583,
+      "rank_by_RMSE": 10,
+      "CV_RMSE": 349605.2832,
+      "CV_rank": 13,
+      "selected": false
+    },
+    {
+      "configuration": "Random Forest (tuned) | log1p + smearing",
+      "stage": "tuned (final search)",
+      "model": "Random Forest",
+      "target_treatment": "log1p + smearing",
+      "MAE": 110173.4739,
+      "RMSE": 325310.2572,
+      "R2": 0.7094,
+      "MdAE": 51232.5803,
+      "MdAPE": 16.892,
+      "rank_by_RMSE": 8,
+      "CV_RMSE": 344548.1749,
+      "CV_rank": 10,
+      "selected": false
+    }
+  ],
+  "selection_rule_checks": [
+    {
+      "simpler_configuration": "Ridge regression | log1p + smearing",
+      "complexity": 2,
+      "RMSE": 405250.4836,
+      "RMSE_minus_leader": 73523.8447,
+      "ci_low": 63458.1727,
+      "ci_high": 84428.8319,
+      "indistinguishable_from_leader": false
+    },
+    {
+      "simpler_configuration": "Ridge regression | log1p",
+      "complexity": 2,
+      "RMSE": 407217.4101,
+      "RMSE_minus_leader": 75490.7712,
+      "ci_low": 63237.5551,
+      "ci_high": 89194.0883,
+      "indistinguishable_from_leader": false
+    },
+    {
+      "simpler_configuration": "Ridge regression | raw",
+      "complexity": 2,
+      "RMSE": 442076.0864,
+      "RMSE_minus_leader": 110349.4475,
+      "ci_low": 94529.0486,
+      "ci_high": 127748.8001,
+      "indistinguishable_from_leader": false
+    },
+    {
+      "simpler_configuration": "Locality median",
+      "complexity": 1,
+      "RMSE": 548413.4719,
+      "RMSE_minus_leader": 216686.833,
+      "ci_low": 195667.8682,
+      "ci_high": 238697.2312,
+      "indistinguishable_from_leader": false
+    },
+    {
+      "simpler_configuration": "Global median",
+      "complexity": 0,
+      "RMSE": 638951.0633,
+      "RMSE_minus_leader": 307224.4244,
+      "ci_low": 283709.7669,
+      "ci_high": 331819.3446,
+      "indistinguishable_from_leader": false
+    }
+  ],
+  "state_grouped_check": [
+    {
+      "configuration": "CatBoost | raw",
+      "grouping": "ZIP code (unseen ZIP codes)",
+      "MAE": 131136.7269,
+      "RMSE": 331726.6389,
+      "R2": 0.7169,
+      "MdAE": 65035.9508,
+      "MdAPE": 19.4082
+    },
+    {
+      "configuration": "Locality median",
+      "grouping": "ZIP code (unseen ZIP codes)",
+      "MAE": 219614.4975,
+      "RMSE": 548413.4719,
+      "R2": 0.2263,
+      "MdAE": 109999.0,
+      "MdAPE": 32.7699
+    },
+    {
+      "configuration": "Global median",
+      "grouping": "ZIP code (unseen ZIP codes)",
+      "MAE": 287944.482,
+      "RMSE": 638951.0633,
+      "R2": -0.0502,
+      "MdAE": 164900.0,
+      "MdAPE": 46.1692
+    },
+    {
+      "configuration": "CatBoost | raw",
+      "grouping": "state (unseen states)",
+      "MAE": 233868.2216,
+      "RMSE": 530729.7199,
+      "R2": 0.2754,
+      "MdAE": 112019.3704,
+      "MdAPE": 36.0028
+    },
+    {
+      "configuration": "Global median",
+      "grouping": "state (unseen states)",
+      "MAE": 295252.3519,
+      "RMSE": 645382.8016,
+      "R2": -0.0715,
+      "MdAE": 170000.0,
+      "MdAPE": 48.5441
+    },
+    {
+      "configuration": "Locality median",
+      "grouping": "state (unseen states)",
+      "MAE": 295252.1714,
+      "RMSE": 645383.0997,
+      "R2": -0.0715,
+      "MdAE": 170000.0,
+      "MdAPE": 48.5441
+    }
+  ],
+  "state_grouped_global_fallback_pct": 100.0,
+  "time_check": {
+    "cutoff": "2022-04-06",
+    "first_date": "2021-10-18",
+    "last_date": "2022-05-06",
+    "early_dev_records": 514793,
+    "dev_records": 641922,
+    "rows": [
+      {
+        "training data": "sales up to the cut-off",
+        "test period": "up to the cut-off",
+        "records": 133228,
+        "MAE": 118148.18475878448,
+        "RMSE": 318709.3580669329,
+        "R2": 0.7168445099453554,
+        "MdAE": 58447.82396667861,
+        "MdAPE": 18.651230738442624,
+        "median_signed_error_pct": 4.9940765504066
+      },
+      {
+        "training data": "sales up to the cut-off",
+        "test period": "after the cut-off",
+        "records": 33411,
+        "MAE": 128596.13209469465,
+        "RMSE": 319168.79369409336,
+        "R2": 0.7351074795043226,
+        "MdAE": 61961.28953437117,
+        "MdAPE": 18.459815464332372,
+        "median_signed_error_pct": 0.01861784280503745
+      },
+      {
+        "training data": "all development sales",
+        "test period": "up to the cut-off",
+        "records": 133228,
+        "MAE": 118151.6369767473,
+        "RMSE": 311800.9011552637,
+        "R2": 0.7289870226366483,
+        "MdAE": 58672.7966174052,
+        "MdAPE": 18.700325037375748,
+        "median_signed_error_pct": 5.7339764224872045
+      },
+      {
+        "training data": "all development sales",
+        "test period": "after the cut-off",
+        "records": 33411,
+        "MAE": 127161.14398173439,
+        "RMSE": 310125.4147697179,
+        "R2": 0.7499058301848891,
+        "MdAE": 62323.64535262366,
+        "MdAPE": 18.19693765739386,
+        "median_signed_error_pct": 1.1377590951730587
+      }
+    ],
+    "rows_shown": [
+      {
+        "training data": "sales up to the cut-off",
+        "test period": "up to the cut-off",
+        "records": 133228,
+        "MAE": 118148.0,
+        "RMSE": 318709.0,
+        "R2": 0.717,
+        "MdAE": 58448.0,
+        "MdAPE": 18.7,
+        "median_signed_error_pct": 5.0
+      },
+      {
+        "training data": "sales up to the cut-off",
+        "test period": "after the cut-off",
+        "records": 33411,
+        "MAE": 128596.0,
+        "RMSE": 319169.0,
+        "R2": 0.735,
+        "MdAE": 61961.0,
+        "MdAPE": 18.5,
+        "median_signed_error_pct": 0.0
+      },
+      {
+        "training data": "all development sales",
+        "test period": "up to the cut-off",
+        "records": 133228,
+        "MAE": 118152.0,
+        "RMSE": 311801.0,
+        "R2": 0.729,
+        "MdAE": 58673.0,
+        "MdAPE": 18.7,
+        "median_signed_error_pct": 5.7
+      },
+      {
+        "training data": "all development sales",
+        "test period": "after the cut-off",
+        "records": 33411,
+        "MAE": 127161.0,
+        "RMSE": 310125.0,
+        "R2": 0.75,
+        "MdAE": 62324.0,
+        "MdAPE": 18.2,
+        "median_signed_error_pct": 1.1
+      }
+    ],
+    "forward_gap_mdape_pct": -1.0262876310661904
+  },
+  "comparison": {
+    "cv_rmse_reduction_vs_global_pct": 48.1,
+    "cv_rmse_reduction_vs_locality_pct": 39.5,
+    "cv_mae_reduction_vs_global_pct": 54.5,
+    "cv_mae_reduction_vs_locality_pct": 40.3,
+    "ensemble_rmse_spread_pct": 6.9,
+    "three_levels_cv": true,
+    "three_levels_test": true
+  },
+  "error_analysis": {
+    "price band": [
+      {
+        "price_band": "<100k",
+        "records": 16156,
+        "share_of_records_pct": 9.695,
+        "median_price": 56000.0,
+        "MAE": 86458.464,
+        "RMSE": 142504.972,
+        "MdAPE": 114.978,
+        "mean_error": 81432.835,
+        "share_of_squared_error_pct": 2.03
+      },
+      {
+        "price_band": "100-250k",
+        "records": 42565,
+        "share_of_records_pct": 25.543,
+        "median_price": 189500.0,
+        "MAE": 61284.961,
+        "RMSE": 99557.844,
+        "MdAPE": 21.821,
+        "mean_error": 39003.444,
+        "share_of_squared_error_pct": 2.61
+      },
+      {
+        "price_band": "250-500k",
+        "records": 64117,
+        "share_of_records_pct": 38.477,
+        "median_price": 359000.0,
+        "MAE": 74749.95,
+        "RMSE": 115338.493,
+        "MdAPE": 14.6,
+        "mean_error": 17322.383,
+        "share_of_squared_error_pct": 5.276
+      },
+      {
+        "price_band": "500k-1M",
+        "records": 33128,
+        "share_of_records_pct": 19.88,
+        "median_price": 659900.0,
+        "MAE": 144303.503,
+        "RMSE": 216431.606,
+        "MdAPE": 14.979,
+        "mean_error": 3879.369,
+        "share_of_squared_error_pct": 9.599
+      },
+      {
+        "price_band": "1-2M",
+        "records": 7946,
+        "share_of_records_pct": 4.768,
+        "median_price": 1325000.0,
+        "MAE": 350140.58,
+        "RMSE": 482122.645,
+        "MdAPE": 18.949,
+        "mean_error": -105511.148,
+        "share_of_squared_error_pct": 11.425
+      },
+      {
+        "price_band": ">2M",
+        "records": 2727,
+        "share_of_records_pct": 1.636,
+        "median_price": 2995000.0,
+        "MAE": 1330701.851,
+        "RMSE": 2023339.7,
+        "MdAPE": 29.362,
+        "mean_error": -994333.324,
+        "share_of_squared_error_pct": 69.06
+      }
+    ],
+    "ZIP-volume tier": [
+      {
+        "zip_volume_tier": "very low (<10)",
+        "records": 6884,
+        "share_of_records_pct": 4.131,
+        "median_price": 189000.0,
+        "MAE": 126504.284,
+        "RMSE": 327365.839,
+        "MdAPE": 34.29,
+        "mean_error": 21530.483,
+        "share_of_squared_error_pct": 4.564
+      },
+      {
+        "zip_volume_tier": "low (10-50)",
+        "records": 23974,
+        "share_of_records_pct": 14.387,
+        "median_price": 274900.0,
+        "MAE": 122613.564,
+        "RMSE": 322752.066,
+        "MdAPE": 23.298,
+        "mean_error": 6615.703,
+        "share_of_squared_error_pct": 15.448
+      },
+      {
+        "zip_volume_tier": "medium (50-200)",
+        "records": 88187,
+        "share_of_records_pct": 52.921,
+        "median_price": 350000.0,
+        "MAE": 126005.299,
+        "RMSE": 325295.304,
+        "MdAPE": 18.006,
+        "mean_error": -1794.577,
+        "share_of_squared_error_pct": 57.725
+      },
+      {
+        "zip_volume_tier": "high (200-1k)",
+        "records": 47594,
+        "share_of_records_pct": 28.561,
+        "median_price": 349000.0,
+        "MAE": 106468.565,
+        "RMSE": 274989.3,
+        "MdAPE": 16.572,
+        "mean_error": 10851.884,
+        "share_of_squared_error_pct": 22.263
+      }
+    ],
+    "locality evidence available": [
+      {
+        "locality_evidence": "ZIP3",
+        "records": 71147,
+        "share_of_records_pct": 42.695,
+        "median_price": 299900.0,
+        "MAE": 128187.684,
+        "RMSE": 349427.808,
+        "MdAPE": 21.255,
+        "mean_error": -2730.204,
+        "share_of_squared_error_pct": 53.737
+      },
+      {
+        "locality_evidence": "city",
+        "records": 95139,
+        "share_of_records_pct": 57.093,
+        "median_price": 355900.0,
+        "MAE": 113780.274,
+        "RMSE": 279609.975,
+        "MdAPE": 16.846,
+        "mean_error": 9082.547,
+        "share_of_squared_error_pct": 46.012
+      },
+      {
+        "locality_evidence": "state",
+        "records": 353,
+        "share_of_records_pct": 0.212,
+        "median_price": 189000.0,
+        "MAE": 126279.25,
+        "RMSE": 339258.427,
+        "MdAPE": 37.623,
+        "mean_error": -13630.795,
+        "share_of_squared_error_pct": 0.251
+      }
+    ],
+    "living area": [
+      {
+        "living_area": "missing",
+        "records": 20793,
+        "share_of_records_pct": 12.478,
+        "median_price": 149900.0,
+        "MAE": 153957.382,
+        "RMSE": 435533.822,
+        "MdAPE": 50.427,
+        "mean_error": 11687.026,
+        "share_of_squared_error_pct": 24.399
+      },
+      {
+        "living_area": "recorded",
+        "records": 145846,
+        "share_of_records_pct": 87.522,
+        "median_price": 350000.0,
+        "MAE": 115110.812,
+        "RMSE": 289478.535,
+        "MdAPE": 16.859,
+        "mean_error": 2893.727,
+        "share_of_squared_error_pct": 75.601
+      }
+    ],
+    "relisting": [
+      {
+        "relisted": "relisted property",
+        "records": 26146,
+        "share_of_records_pct": 15.69,
+        "median_price": 349935.0,
+        "MAE": 127046.679,
+        "RMSE": 315749.362,
+        "MdAPE": 18.809,
+        "mean_error": -11039.344,
+        "share_of_squared_error_pct": 16.125
+      },
+      {
+        "relisted": "single record",
+        "records": 140493,
+        "share_of_records_pct": 84.31,
+        "median_price": 329900.0,
+        "MAE": 118638.828,
+        "RMSE": 310661.972,
+        "MdAPE": 18.55,
+        "mean_error": 6788.107,
+        "share_of_squared_error_pct": 83.875
+      }
+    ],
+    "state_highest_mdape": [
+      {
+        "state": "Michigan",
+        "records": 1134,
+        "share_of_records_pct": 0.681,
+        "median_price": 177950.0,
+        "MAE": 99995.241,
+        "RMSE": 228442.519,
+        "MdAPE": 31.731,
+        "mean_error": -14183.194,
+        "share_of_squared_error_pct": 0.366
+      },
+      {
+        "state": "Montana",
+        "records": 678,
+        "share_of_records_pct": 0.407,
+        "median_price": 384500.0,
+        "MAE": 213761.007,
+        "RMSE": 664693.712,
+        "MdAPE": 29.57,
+        "mean_error": 10294.964,
+        "share_of_squared_error_pct": 1.853
+      },
+      {
+        "state": "Wisconsin",
+        "records": 3167,
+        "share_of_records_pct": 1.901,
+        "median_price": 239900.0,
+        "MAE": 97231.567,
+        "RMSE": 172518.456,
+        "MdAPE": 28.37,
+        "mean_error": 4086.514,
+        "share_of_squared_error_pct": 0.583
+      },
+      {
+        "state": "Florida",
+        "records": 18227,
+        "share_of_records_pct": 10.938,
+        "median_price": 260065.0,
+        "MAE": 139124.532,
+        "RMSE": 392301.698,
+        "MdAPE": 27.668,
+        "mean_error": 17669.306,
+        "share_of_squared_error_pct": 17.352
+      },
+      {
+        "state": "Kansas",
+        "records": 997,
+        "share_of_records_pct": 0.598,
+        "median_price": 139500.0,
+        "MAE": 54044.645,
+        "RMSE": 83123.179,
+        "MdAPE": 26.7,
+        "mean_error": 9522.143,
+        "share_of_squared_error_pct": 0.043
+      }
+    ],
+    "state_lowest_mdape": [
+      {
+        "state": "Oregon",
+        "records": 2243,
+        "share_of_records_pct": 1.346,
+        "median_price": 470000.0,
+        "MAE": 112792.762,
+        "RMSE": 215031.764,
+        "MdAPE": 15.125,
+        "mean_error": 20325.914,
+        "share_of_squared_error_pct": 0.642
+      },
+      {
+        "state": "Virginia",
+        "records": 6582,
+        "share_of_records_pct": 3.95,
+        "median_price": 379999.0,
+        "MAE": 89864.316,
+        "RMSE": 195169.307,
+        "MdAPE": 13.854,
+        "mean_error": 7491.679,
+        "share_of_squared_error_pct": 1.551
+      },
+      {
+        "state": "Colorado",
+        "records": 1330,
+        "share_of_records_pct": 0.798,
+        "median_price": 475000.0,
+        "MAE": 103915.544,
+        "RMSE": 362962.007,
+        "MdAPE": 13.727,
+        "mean_error": -680.43,
+        "share_of_squared_error_pct": 1.084
+      },
+      {
+        "state": "Maryland",
+        "records": 5410,
+        "share_of_records_pct": 3.247,
+        "median_price": 370000.0,
+        "MAE": 79825.015,
+        "RMSE": 172788.93,
+        "MdAPE": 13.69,
+        "mean_error": 6560.338,
+        "share_of_squared_error_pct": 0.999
+      },
+      {
+        "state": "Arizona",
+        "records": 7741,
+        "share_of_records_pct": 4.645,
+        "median_price": 397000.0,
+        "MAE": 89177.658,
+        "RMSE": 201466.698,
+        "MdAPE": 13.451,
+        "mean_error": -5165.712,
+        "share_of_squared_error_pct": 1.944
+      }
+    ]
+  },
+  "feature_importance": {
+    "sample_rows": 40000,
+    "base_rmse": 313058.2444702285,
+    "permutation": [
+      {
+        "feature": "longitude",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 177225.3996,
+        "rmse_increase_sd": 5563.26,
+        "rmse_increase_pct": 56.611,
+        "mean_abs_shap_usd": 118510.9273
+      },
+      {
+        "feature": "latitude",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 150549.6499,
+        "rmse_increase_sd": 2542.4153,
+        "rmse_increase_pct": 48.09,
+        "mean_abs_shap_usd": 93755.152
+      },
+      {
+        "feature": "loc_city_med",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 136527.924,
+        "rmse_increase_sd": 1604.2267,
+        "rmse_increase_pct": 43.611,
+        "mean_abs_shap_usd": 146483.0104
+      },
+      {
+        "feature": "size_vs_city",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 102252.5546,
+        "rmse_increase_sd": 789.9236,
+        "rmse_increase_pct": 32.6625,
+        "mean_abs_shap_usd": 105047.1121
+      },
+      {
+        "feature": "acre_lot",
+        "group": "structure",
+        "rmse_increase_usd": 85804.6973,
+        "rmse_increase_sd": 5066.1704,
+        "rmse_increase_pct": 27.4085,
+        "mean_abs_shap_usd": 56859.3333
+      },
+      {
+        "feature": "bath",
+        "group": "structure",
+        "rmse_increase_usd": 55513.0504,
+        "rmse_increase_sd": 1932.8452,
+        "rmse_increase_pct": 17.7325,
+        "mean_abs_shap_usd": 56885.2908
+      },
+      {
+        "feature": "loc_zip3_med",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 51517.9896,
+        "rmse_increase_sd": 881.53,
+        "rmse_increase_pct": 16.4564,
+        "mean_abs_shap_usd": 56146.3693
+      },
+      {
+        "feature": "cbd_distance_km",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 45359.4974,
+        "rmse_increase_sd": 1148.3798,
+        "rmse_increase_pct": 14.4892,
+        "mean_abs_shap_usd": 47069.4992
+      },
+      {
+        "feature": "lot_to_house_ratio",
+        "group": "structure",
+        "rmse_increase_usd": 29742.0984,
+        "rmse_increase_sd": 865.0546,
+        "rmse_increase_pct": 9.5005,
+        "mean_abs_shap_usd": 22020.0448
+      },
+      {
+        "feature": "loc_zip3_n",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 15659.6769,
+        "rmse_increase_sd": 595.0033,
+        "rmse_increase_pct": 5.0022,
+        "mean_abs_shap_usd": 23609.0875
+      },
+      {
+        "feature": "bath_per_bed",
+        "group": "structure",
+        "rmse_increase_usd": 13921.4598,
+        "rmse_increase_sd": 1148.2749,
+        "rmse_increase_pct": 4.4469,
+        "mean_abs_shap_usd": 18661.6694
+      },
+      {
+        "feature": "rooms_per_1000sqft",
+        "group": "structure",
+        "rmse_increase_usd": 13605.8513,
+        "rmse_increase_sd": 417.9846,
+        "rmse_increase_pct": 4.3461,
+        "mean_abs_shap_usd": 15997.4361
+      },
+      {
+        "feature": "house_size",
+        "group": "structure",
+        "rmse_increase_usd": 8674.5195,
+        "rmse_increase_sd": 727.8139,
+        "rmse_increase_pct": 2.7709,
+        "mean_abs_shap_usd": 17667.0933
+      },
+      {
+        "feature": "loc_state_med",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 6779.2003,
+        "rmse_increase_sd": 592.7622,
+        "rmse_increase_pct": 2.1655,
+        "mean_abs_shap_usd": 16675.9837
+      },
+      {
+        "feature": "loc_city_n",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 6045.2159,
+        "rmse_increase_sd": 684.3827,
+        "rmse_increase_pct": 1.931,
+        "mean_abs_shap_usd": 18397.1971
+      },
+      {
+        "feature": "total_rooms",
+        "group": "structure",
+        "rmse_increase_usd": 5369.5818,
+        "rmse_increase_sd": 214.8395,
+        "rmse_increase_pct": 1.7152,
+        "mean_abs_shap_usd": 7141.1224
+      },
+      {
+        "feature": "loc_city_size",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 4215.6655,
+        "rmse_increase_sd": 657.9801,
+        "rmse_increase_pct": 1.3466,
+        "mean_abs_shap_usd": 10152.7469
+      },
+      {
+        "feature": "bed",
+        "group": "structure",
+        "rmse_increase_usd": 2616.3785,
+        "rmse_increase_sd": 284.3721,
+        "rmse_increase_pct": 0.8357,
+        "mean_abs_shap_usd": 12117.9592
+      },
+      {
+        "feature": "city_centre_distance_km",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 2581.5336,
+        "rmse_increase_sd": 474.254,
+        "rmse_increase_pct": 0.8246,
+        "mean_abs_shap_usd": 10034.5423
+      },
+      {
+        "feature": "miss_bed",
+        "group": "structure",
+        "rmse_increase_usd": 2421.6799,
+        "rmse_increase_sd": 249.7181,
+        "rmse_increase_pct": 0.7736,
+        "mean_abs_shap_usd": 13912.2673
+      },
+      {
+        "feature": "miss_size_vs_city",
+        "group": "locality aggregates",
+        "rmse_increase_usd": 1965.0341,
+        "rmse_increase_sd": 748.4058,
+        "rmse_increase_pct": 0.6277,
+        "mean_abs_shap_usd": 4519.7041
+      },
+      {
+        "feature": "miss_lot_to_house_ratio",
+        "group": "structure",
+        "rmse_increase_usd": 1917.9818,
+        "rmse_increase_sd": 423.5479,
+        "rmse_increase_pct": 0.6127,
+        "mean_abs_shap_usd": 9971.1395
+      },
+      {
+        "feature": "miss_acre_lot",
+        "group": "structure",
+        "rmse_increase_usd": 1487.7061,
+        "rmse_increase_sd": 80.021,
+        "rmse_increase_pct": 0.4752,
+        "mean_abs_shap_usd": 7896.302
+      },
+      {
+        "feature": "miss_house_size",
+        "group": "structure",
+        "rmse_increase_usd": 1147.5398,
+        "rmse_increase_sd": 422.8535,
+        "rmse_increase_pct": 0.3666,
+        "mean_abs_shap_usd": 3658.081
+      },
+      {
+        "feature": "miss_bath",
+        "group": "structure",
+        "rmse_increase_usd": 819.1044,
+        "rmse_increase_sd": 161.5156,
+        "rmse_increase_pct": 0.2616,
+        "mean_abs_shap_usd": 3006.7586
+      },
+      {
+        "feature": "miss_rooms_per_1000sqft",
+        "group": "structure",
+        "rmse_increase_usd": 574.0852,
+        "rmse_increase_sd": 182.9245,
+        "rmse_increase_pct": 0.1834,
+        "mean_abs_shap_usd": 1928.3364
+      },
+      {
+        "feature": "miss_city_centre_distance_km",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 110.5918,
+        "rmse_increase_sd": 199.9903,
+        "rmse_increase_pct": 0.0353,
+        "mean_abs_shap_usd": 1854.8947
+      },
+      {
+        "feature": "miss_total_rooms",
+        "group": "structure",
+        "rmse_increase_usd": 82.5086,
+        "rmse_increase_sd": 21.5269,
+        "rmse_increase_pct": 0.0264,
+        "mean_abs_shap_usd": 473.4952
+      },
+      {
+        "feature": "miss_bath_per_bed",
+        "group": "structure",
+        "rmse_increase_usd": 65.2804,
+        "rmse_increase_sd": 28.3017,
+        "rmse_increase_pct": 0.0209,
+        "mean_abs_shap_usd": 475.3834
+      },
+      {
+        "feature": "miss_latitude",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 0.0,
+        "rmse_increase_sd": 0.0,
+        "rmse_increase_pct": 0.0,
+        "mean_abs_shap_usd": 0.0
+      },
+      {
+        "feature": "miss_cbd_distance_km",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 0.0,
+        "rmse_increase_sd": 0.0,
+        "rmse_increase_pct": 0.0,
+        "mean_abs_shap_usd": 0.0
+      },
+      {
+        "feature": "miss_longitude",
+        "group": "coordinates and distances",
+        "rmse_increase_usd": 0.0,
+        "rmse_increase_sd": 0.0,
+        "rmse_increase_pct": 0.0,
+        "mean_abs_shap_usd": 0.0
+      }
+    ],
+    "group_shares": {
+      "coordinates and distances": {
+        "share_of_permutation_importance_pct": 40.6,
+        "share_of_mean_abs_shap_pct": 30.1
+      },
+      "locality aggregates": {
+        "share_of_permutation_importance_pct": 35.1,
+        "share_of_mean_abs_shap_pct": 42.3
+      },
+      "structure": {
+        "share_of_permutation_importance_pct": 24.2,
+        "share_of_mean_abs_shap_pct": 27.6
+      }
+    },
+    "shap_available": true,
+    "shap_method": "permutation sampling (Shapley sampling values) of the USD prediction",
+    "shap_rows": 500,
+    "shap_permutations": 40,
+    "shap_background_rows": 5000,
+    "shap_additivity_gap_usd": 1.862645149230957e-09,
+    "shap_top": [
+      {
+        "feature": "loc_city_med",
+        "mean_abs_shap_usd": 146483.01
+      },
+      {
+        "feature": "longitude",
+        "mean_abs_shap_usd": 118510.93
+      },
+      {
+        "feature": "size_vs_city",
+        "mean_abs_shap_usd": 105047.11
+      }
+    ],
+    "local_example": {
+      "predicted": 322237.28455826745,
+      "actual": 319900.0,
+      "base": 505267.8175959947,
+      "contributions": [
+        {
+          "feature": "longitude",
+          "value_in_model_matrix": -97.43,
+          "contribution_usd": -233407.26
+        },
+        {
+          "feature": "latitude",
+          "value_in_model_matrix": 32.91,
+          "contribution_usd": 201858.17
+        },
+        {
+          "feature": "loc_zip3_med",
+          "value_in_model_matrix": 300000.0,
+          "contribution_usd": -58212.08
+        },
+        {
+          "feature": "size_vs_city",
+          "value_in_model_matrix": 0.98,
+          "contribution_usd": -47078.58
+        },
+        {
+          "feature": "loc_city_med",
+          "value_in_model_matrix": 319999.0,
+          "contribution_usd": -46413.64
+        },
+        {
+          "feature": "acre_lot",
+          "value_in_model_matrix": 0.17,
+          "contribution_usd": -27213.2
+        },
+        {
+          "feature": "loc_state_med",
+          "value_in_model_matrix": 309900.0,
+          "contribution_usd": 12377.45
+        },
+        {
+          "feature": "city_centre_distance_km",
+          "value_in_model_matrix": 21.81,
+          "contribution_usd": -11916.74
+        }
+      ]
+    }
+  },
+  "demo": {
+    "query": "Find a three-bedroom home under $900,000 within 15 km of downtown Seattle, WA.",
+    "filters": [
+      [
+        "for-sale inventory with a plausible asking price",
+        1369937
+      ],
+      [
+        "ZIP centroid within 15 km of the centre of Seattle, Washington (a listing with an unresolved ZIP code never passes)",
+        2268
+      ],
+      [
+        "asking price <= $900,000",
+        1204
+      ],
+      [
+        "bedrooms >= 3 (missing never counts as satisfied; 133 listings with unknown bedrooms set aside)",
+        425
+      ]
+    ],
+    "unknown_bed": 133,
+    "distance_applied": true,
+    "anchor": [
+      47.6152,
+      -122.3364
+    ],
+    "candidates": 425,
+    "localities_ranked": 23,
+    "candidate_cities": 8,
+    "candidates_outside_named_city": 79,
+    "median_asking": 769000.0,
+    "median_proxy": 805238.9117945207,
+    "median_gap_pct": -7.845050788700481,
+    "top_locality": [
+      {
+        "zip_code": "98103",
+        "city": "Seattle",
+        "matching_listings": 19,
+        "median_asking": 848000.0,
+        "median_proxy": 952716.108,
+        "median_asking_vs_proxy_pct": -12.434,
+        "sold_records_in_training": 395,
+        "km_from_centre": 6.5,
+        "benchmark_fit": 0.696,
+        "availability": 0.674,
+        "evidence": 1.0,
+        "score": 0.75
+      }
+    ],
+    "weights": {
+      "benchmark_fit": 0.5,
+      "availability": 0.3,
+      "evidence": 0.2
+    }
+  },
+  "ro1_extra": {
+    "tuning_gap": [
+      {
+        "model": "CatBoost",
+        "configuration": "CatBoost | raw",
+        "stage": "untuned",
+        "inner_tuning_RMSE": null,
+        "outer_CV_RMSE": 331726.6389162227,
+        "test_RMSE": 311465.68972990726,
+        "outer_CV_MAE": 131136.72687946924,
+        "test_MAE": 119958.03667035817,
+        "test_vs_CV_pct": -6.1077244964437005
+      },
+      {
+        "model": "CatBoost",
+        "configuration": "CatBoost (tuned) | raw",
+        "stage": "tuned",
+        "inner_tuning_RMSE": 359415.2842661849,
+        "outer_CV_RMSE": 332281.84854315815,
+        "test_RMSE": 318851.64494657755,
+        "outer_CV_MAE": 131350.15184627273,
+        "test_MAE": 121142.84963138912,
+        "test_vs_CV_pct": -4.041810786675049
+      },
+      {
+        "model": "Random Forest",
+        "configuration": "Random Forest | raw",
+        "stage": "untuned",
+        "inner_tuning_RMSE": null,
+        "outer_CV_RMSE": 336262.555850519,
+        "test_RMSE": 320164.4934504515,
+        "outer_CV_MAE": 127032.73174841121,
+        "test_MAE": 114510.43707381049,
+        "test_vs_CV_pct": -4.787349087783543
+      },
+      {
+        "model": "Random Forest",
+        "configuration": "Random Forest (tuned) | raw",
+        "stage": "tuned",
+        "inner_tuning_RMSE": 368951.5262871251,
+        "outer_CV_RMSE": 333747.18228131835,
+        "test_RMSE": 315864.8877725431,
+        "outer_CV_MAE": 127179.20228153451,
+        "test_MAE": 114460.53152921518,
+        "test_vs_CV_pct": -5.358036099823038
+      }
+    ],
+    "catboost_default_params": {
+      "iterations": "1000",
+      "boosting_type": "Plain",
+      "l2_leaf_reg": "3",
+      "subsample": "0.800000011920929",
+      "depth": "6",
+      "learning_rate": "0.1137000024318695",
+      "bootstrap_type": "MVS"
+    },
+    "catboost_tuned_params": {
+      "iterations": 800,
+      "learning_rate": 0.08239173767264518,
+      "depth": 6,
+      "l2_leaf_reg": 9.307352594320825,
+      "subsample": 0.6028490459729081
+    },
+    "rf_lowest_mae_configuration": "Random Forest (tuned) | log1p",
+    "segment_compare": [
+      {
+        "model": "CatBoost (selected)",
+        "configuration": "CatBoost | raw",
+        "segment": "<100k",
+        "records": 16156,
+        "MAE": 86458.46366716015,
+        "RMSE": 142504.97163363235,
+        "MdAPE": 114.97817213739829,
+        "mean_signed_error": 81432.83458858241
+      },
+      {
+        "model": "CatBoost (selected)",
+        "configuration": "CatBoost | raw",
+        "segment": "100k-500k",
+        "records": 106682,
+        "MAE": 69377.56027429043,
+        "RMSE": 109315.65909851158,
+        "MdAPE": 16.924855163921336,
+        "mean_signed_error": 25972.899140511592
+      },
+      {
+        "model": "CatBoost (selected)",
+        "configuration": "CatBoost | raw",
+        "segment": "500k-1M",
+        "records": 33128,
+        "MAE": 144303.50299053485,
+        "RMSE": 216431.60606135876,
+        "MdAPE": 14.978525429063568,
+        "mean_signed_error": 3879.3693733117652
+      },
+      {
+        "model": "CatBoost (selected)",
+        "configuration": "CatBoost | raw",
+        "segment": ">1M",
+        "records": 10673,
+        "MAE": 600678.4410618277,
+        "RMSE": 1104111.9300696675,
+        "MdAPE": 21.066659768980436,
+        "mean_signed_error": -332609.2528349204
+      },
+      {
+        "model": "CatBoost (selected)",
+        "configuration": "CatBoost | raw",
+        "segment": "all",
+        "records": 166639,
+        "MAE": 119958.03667035817,
+        "RMSE": 311465.68972990726,
+        "MdAPE": 18.58936380450703,
+        "mean_signed_error": 3990.943865560652
+      },
+      {
+        "model": "Random Forest (lowest CV MAE)",
+        "configuration": "Random Forest (tuned) | log1p",
+        "segment": "<100k",
+        "records": 16156,
+        "MAE": 44980.02306888823,
+        "RMSE": 77131.58428401986,
+        "MdAPE": 54.28091720834216,
+        "mean_signed_error": 38819.79221598145
+      },
+      {
+        "model": "Random Forest (lowest CV MAE)",
+        "configuration": "Random Forest (tuned) | log1p",
+        "segment": "100k-500k",
+        "records": 106682,
+        "MAE": 58738.61879344807,
+        "RMSE": 86468.66568236882,
+        "MdAPE": 15.165307039641524,
+        "mean_signed_error": 4601.584948754891
+      },
+      {
+        "model": "Random Forest (lowest CV MAE)",
+        "configuration": "Random Forest (tuned) | log1p",
+        "segment": "500k-1M",
+        "records": 33128,
+        "MAE": 130999.03058956862,
+        "RMSE": 186219.0647803794,
+        "MdAPE": 13.943237366641895,
+        "mean_signed_error": -34778.535303707846
+      },
+      {
+        "model": "Random Forest (lowest CV MAE)",
+        "configuration": "Random Forest (tuned) | log1p",
+        "segment": ">1M",
+        "records": 10673,
+        "MAE": 645851.5265410088,
+        "RMSE": 1225739.847095088,
+        "MdAPE": 22.383048079389184,
+        "mean_signed_error": -486199.3134560922
+      },
+      {
+        "model": "Random Forest (lowest CV MAE)",
+        "configuration": "Random Forest (tuned) | log1p",
+        "segment": "all",
+        "records": 166639,
+        "MAE": 109373.91493568134,
+        "RMSE": 329372.87144641404,
+        "MdAPE": 16.5830172421688,
+        "mean_signed_error": -31344.821689482298
+      }
+    ],
+    "zip_vs_state": [
+      {
+        "grouping": "ZIP code (unseen ZIP codes)",
+        "MAE": 131136.72687946924,
+        "RMSE": 331726.6389162227,
+        "R2": 0.7169162780204409,
+        "MdAE": 65035.9507881625,
+        "MdAPE": 19.40824090891876,
+        "share_APE_over_30_pct": 33.35825848000225,
+        "share_APE_over_50_pct": 17.827399590604465
+      },
+      {
+        "grouping": "state (unseen states)",
+        "MAE": 233868.22155033244,
+        "RMSE": 530729.719871868,
+        "R2": 0.2753955176948072,
+        "MdAE": 112019.37035370967,
+        "MdAPE": 36.00280680398691,
+        "share_APE_over_30_pct": 57.18389461647988,
+        "share_APE_over_50_pct": 36.256897255429784
+      }
+    ],
+    "flag_segments": [
+      {
+        "segment": "predicted <100k",
+        "records": 8209,
+        "MdAPE": 50.77365266122209,
+        "flagged": true
+      },
+      {
+        "segment": "predicted 100-250k",
+        "records": 43803,
+        "MdAPE": 22.857061567723672,
+        "flagged": false
+      },
+      {
+        "segment": "predicted 250-500k",
+        "records": 67481,
+        "MdAPE": 15.517331203502485,
+        "flagged": false
+      },
+      {
+        "segment": "predicted 500k-1M",
+        "records": 35154,
+        "MdAPE": 16.132376152719296,
+        "flagged": false
+      },
+      {
+        "segment": "predicted 1-2M",
+        "records": 9603,
+        "MdAPE": 21.353651240412827,
+        "flagged": false
+      },
+      {
+        "segment": "predicted >2M",
+        "records": 2389,
+        "MdAPE": 25.566999133663323,
+        "flagged": false
+      },
+      {
+        "segment": "living area missing",
+        "records": 20793,
+        "MdAPE": 50.42655460357273,
+        "flagged": true
+      },
+      {
+        "segment": "fewer than 10 sold records in the ZIP code",
+        "records": 6264,
+        "MdAPE": 34.71902688808525,
+        "flagged": true
+      }
+    ],
+    "confidence_flag_rule": {
+      "low_proxy_below": 100000.0,
+      "high_proxy_above": 1000000000000.0,
+      "missing_living_area": true,
+      "min_sold_records_in_zip": 10,
+      "threshold_mdape_pct": 27.884045706760546,
+      "factor": 1.5
+    },
+    "flag_summary": {
+      "flagged_share_pct": 17.075834588541696,
+      "mdape_flagged": 43.007586001280345,
+      "mdape_unflagged": 16.366193500933406
+    }
+  },
+  "benchmark": {
+    "queries": 360,
+    "categories": [
+      "canonical",
+      "paraphrase",
+      "colloquial",
+      "missing location",
+      "conflicting constraints",
+      "out of scope"
+    ],
+    "per_category": 60,
+    "distinct_texts": 360,
+    "cities": 60,
+    "construction": "template-generated, gold by construction"
+  },
+  "parser": {
+    "ready": true,
+    "main": "LLM gpt-4.1-2025-04-14, strict schema",
+    "scores": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 1.0,
+        "slot_recall": 0.9614740368509213,
+        "slot_F1": 0.9803586678052946,
+        "exact_match": 0.8694444444444445,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.916030534351145,
+        "scope_accuracy": 1.0,
+        "median_latency_s": null,
+        "p95_latency_s": null
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 0.9977715877437325,
+        "slot_recall": 1.0,
+        "slot_F1": 0.9988845510317903,
+        "exact_match": 0.9916666666666667,
+        "schema_valid": 1.0,
+        "clarification_F1": 1.0,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 0.9225000000000001,
+        "p95_latency_s": 1.3543500000000002
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 0.9385504201680672,
+        "slot_recall": 0.9977666108319375,
+        "slot_F1": 0.9672530446549392,
+        "exact_match": 0.8138888888888889,
+        "schema_valid": 1.0,
+        "clarification_F1": 1.0,
+        "scope_accuracy": 0.9916666666666667,
+        "median_latency_s": 1.077,
+        "p95_latency_s": 1.33925
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.9259834368530021,
+        "slot_recall": 0.9988833054159687,
+        "slot_F1": 0.9610529143164115,
+        "exact_match": 0.7111111111111111,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.99581589958159,
+        "scope_accuracy": 0.9638888888888889,
+        "median_latency_s": 1.2795,
+        "p95_latency_s": 1.6140500000000002
+      }
+    ],
+    "scores_shown": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 1.0,
+        "slot_recall": 0.961,
+        "slot_F1": 0.98,
+        "clarification_F1": 0.916,
+        "median_latency_s": null,
+        "p95_latency_s": null,
+        "exact_match_pct": 86.9,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 0.998,
+        "slot_recall": 1.0,
+        "slot_F1": 0.999,
+        "clarification_F1": 1.0,
+        "median_latency_s": 0.92,
+        "p95_latency_s": 1.35,
+        "exact_match_pct": 99.2,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 0.939,
+        "slot_recall": 0.998,
+        "slot_F1": 0.967,
+        "clarification_F1": 1.0,
+        "median_latency_s": 1.08,
+        "p95_latency_s": 1.34,
+        "exact_match_pct": 81.4,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 99.2
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.926,
+        "slot_recall": 0.999,
+        "slot_F1": 0.961,
+        "clarification_F1": 0.996,
+        "median_latency_s": 1.28,
+        "p95_latency_s": 1.61,
+        "exact_match_pct": 71.1,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 96.4
+      }
+    ],
+    "slot_scores_main": [
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "city",
+        "gold_values": 215,
+        "precision": 0.9953703703703703,
+        "recall": 1.0,
+        "F1": 0.9976798143851509
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "state",
+        "gold_values": 215,
+        "precision": 0.9862385321100917,
+        "recall": 1.0,
+        "F1": 0.9930715935334873
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "zip_code",
+        "gold_values": 25,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "budget_min",
+        "gold_values": 85,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "budget_max",
+        "gold_values": 300,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "bed_min",
+        "gold_values": 300,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "bath_min",
+        "gold_values": 155,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "property_type",
+        "gold_values": 190,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "distance_km",
+        "gold_values": 106,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot": "purchase_intent",
+        "gold_values": 200,
+        "precision": 1.0,
+        "recall": 1.0,
+        "F1": 1.0
+      }
+    ],
+    "category_exact_match": [
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "canonical",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "paraphrase",
+        "queries": 60,
+        "exact_match": 0.5833333333333334
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "colloquial",
+        "queries": 60,
+        "exact_match": 0.6333333333333333
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "missing location",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "conflicting constraints",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "out of scope",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "canonical",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "paraphrase",
+        "queries": 60,
+        "exact_match": 0.9666666666666667
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "colloquial",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "missing location",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "conflicting constraints",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "out of scope",
+        "queries": 60,
+        "exact_match": 0.9833333333333333
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "canonical",
+        "queries": 60,
+        "exact_match": 0.9166666666666666
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "paraphrase",
+        "queries": 60,
+        "exact_match": 0.9333333333333333
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "colloquial",
+        "queries": 60,
+        "exact_match": 0.9
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "missing location",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "conflicting constraints",
+        "queries": 60,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "out of scope",
+        "queries": 60,
+        "exact_match": 0.13333333333333333
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "canonical",
+        "queries": 60,
+        "exact_match": 0.65
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "paraphrase",
+        "queries": 60,
+        "exact_match": 0.8833333333333333
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "colloquial",
+        "queries": 60,
+        "exact_match": 0.8166666666666667
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "missing location",
+        "queries": 60,
+        "exact_match": 0.7166666666666667
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "conflicting constraints",
+        "queries": 60,
+        "exact_match": 0.7833333333333333
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "out of scope",
+        "queries": 60,
+        "exact_match": 0.4166666666666667
+      }
+    ],
+    "models": {
+      "main": "gpt-4.1-2025-04-14",
+      "alternate": "gpt-4.1-mini-2025-04-14"
+    },
+    "schema_reading": "the strict schema raises exact match by 10.3 points (95% CI 5.8 to 15.0)",
+    "llm_vs_rules_reading": "the main LLM parser raises exact match by 12.2 points (95% CI 8.6 to 16.1)",
+    "schema_effect_exact_match": [
+      0.10277777777777777,
+      0.058333333333333334,
+      0.15
+    ],
+    "llm_vs_rules_exact_match": [
+      0.12222222222222222,
+      0.08611111111111111,
+      0.16111111111111112
+    ],
+    "pilot_queries": 36
+  },
+  "freeform": {
+    "provided": true,
+    "ready": true,
+    "queries": 96,
+    "categories": {
+      "complete request": 56,
+      "city without state": 3,
+      "missing location": 12,
+      "conflicting constraints": 10,
+      "out of scope": 15
+    },
+    "source": "drafted by an AI assistant; researcher has checked 2 of the 96 sets of gold labels",
+    "checked_by_researcher": 2,
+    "scores": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 0.9658385093167702,
+        "slot_recall": 0.7084282460136674,
+        "slot_F1": 0.8173455978975033,
+        "exact_match": 0.21875,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.5,
+        "scope_accuracy": 0.8541666666666666,
+        "median_latency_s": null,
+        "p95_latency_s": null
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 0.9820627802690582,
+        "slot_recall": 0.9977220956719818,
+        "slot_F1": 0.9898305084745762,
+        "exact_match": 0.90625,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.9767441860465117,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 1.052,
+        "p95_latency_s": 2.3805
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 0.9377682403433476,
+        "slot_recall": 0.9954441913439636,
+        "slot_F1": 0.9657458563535912,
+        "exact_match": 0.8125,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.9523809523809523,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 1.1155,
+        "p95_latency_s": 1.402
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.9085239085239085,
+        "slot_recall": 0.9954441913439636,
+        "slot_F1": 0.95,
+        "exact_match": 0.65625,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.9523809523809523,
+        "scope_accuracy": 0.9895833333333334,
+        "median_latency_s": 1.3014999999999999,
+        "p95_latency_s": 3.48275
+      }
+    ],
+    "scores_shown": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 0.966,
+        "slot_recall": 0.708,
+        "slot_F1": 0.817,
+        "clarification_F1": 0.5,
+        "median_latency_s": null,
+        "p95_latency_s": null,
+        "exact_match_pct": 21.9,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 85.4
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 0.982,
+        "slot_recall": 0.998,
+        "slot_F1": 0.99,
+        "clarification_F1": 0.977,
+        "median_latency_s": 1.05,
+        "p95_latency_s": 2.38,
+        "exact_match_pct": 90.6,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 0.938,
+        "slot_recall": 0.995,
+        "slot_F1": 0.966,
+        "clarification_F1": 0.952,
+        "median_latency_s": 1.12,
+        "p95_latency_s": 1.4,
+        "exact_match_pct": 81.2,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.909,
+        "slot_recall": 0.995,
+        "slot_F1": 0.95,
+        "clarification_F1": 0.952,
+        "median_latency_s": 1.3,
+        "p95_latency_s": 3.48,
+        "exact_match_pct": 65.6,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 99.0
+      }
+    ],
+    "category_exact_match": [
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "complete request",
+        "queries": 56,
+        "exact_match": 0.16071428571428573
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "city without state",
+        "queries": 3,
+        "exact_match": 0.0
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "missing location",
+        "queries": 12,
+        "exact_match": 0.5833333333333334
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "conflicting constraints",
+        "queries": 10,
+        "exact_match": 0.1
+      },
+      {
+        "parser": "Rules (regular expressions)",
+        "category": "out of scope",
+        "queries": 15,
+        "exact_match": 0.26666666666666666
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "complete request",
+        "queries": 56,
+        "exact_match": 0.9464285714285714
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "city without state",
+        "queries": 3,
+        "exact_match": 0.0
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "missing location",
+        "queries": 12,
+        "exact_match": 0.9166666666666666
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "conflicting constraints",
+        "queries": 10,
+        "exact_match": 0.9
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "category": "out of scope",
+        "queries": 15,
+        "exact_match": 0.9333333333333333
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "complete request",
+        "queries": 56,
+        "exact_match": 0.9285714285714286
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "city without state",
+        "queries": 3,
+        "exact_match": 0.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "missing location",
+        "queries": 12,
+        "exact_match": 0.8333333333333334
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "conflicting constraints",
+        "queries": 10,
+        "exact_match": 1.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "category": "out of scope",
+        "queries": 15,
+        "exact_match": 0.4
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "complete request",
+        "queries": 56,
+        "exact_match": 0.6785714285714286
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "city without state",
+        "queries": 3,
+        "exact_match": 0.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "missing location",
+        "queries": 12,
+        "exact_match": 0.5833333333333334
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "conflicting constraints",
+        "queries": 10,
+        "exact_match": 0.8
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "category": "out of scope",
+        "queries": 15,
+        "exact_match": 0.6666666666666666
+      }
+    ],
+    "llm_vs_rules_exact_match": [
+      0.6875,
+      0.59375,
+      0.78125
+    ],
+    "llm_vs_rules_reading": "the main LLM parser raises exact match by 68.8 points (95% CI 59.4 to 78.1)",
+    "main_parser_differences": 9,
+    "hardest_category": "city without state"
+  },
+  "human_queries": {
+    "provided": false
+  },
+  "freeform_verified": {
+    "verified": 2,
+    "total": 96,
+    "corrections_applied": 0,
+    "reportable": false,
+    "scores": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 1.0,
+        "slot_recall": 0.5833333333333334,
+        "slot_F1": 0.7368421052631579,
+        "exact_match": 0.0,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.0,
+        "scope_accuracy": 1.0,
+        "median_latency_s": null,
+        "p95_latency_s": null
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 1.0,
+        "slot_recall": 0.9166666666666666,
+        "slot_F1": 0.9565217391304348,
+        "exact_match": 0.5,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.0,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 2.427,
+        "p95_latency_s": 2.463
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 1.0,
+        "slot_recall": 0.9166666666666666,
+        "slot_F1": 0.9565217391304348,
+        "exact_match": 0.5,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.0,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 0.9984999999999999,
+        "p95_latency_s": 0.99895
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.9166666666666666,
+        "slot_recall": 0.9166666666666666,
+        "slot_F1": 0.9166666666666666,
+        "exact_match": 0.5,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.0,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 1.4935,
+        "p95_latency_s": 1.61365
+      }
+    ]
+  },
+  "parser_error_analysis": [
+    {
+      "query set": "free-form (96, provisional labels)",
+      "failure type": "location",
+      "errors": 7,
+      "example_query": "Show me what you have in 60614, I can pay up to 1.1 million and need three bedrooms.",
+      "example_difference": "state: gold None, returned 'Illinois'"
+    },
+    {
+      "query set": "free-form (96, provisional labels)",
+      "failure type": "budget",
+      "errors": 1,
+      "example_query": "Hi, could you find me a 4-bed home somewhere within 10 miles of downtown Denver, Colorado? Budget tops out at 1.2 million.",
+      "example_difference": "budget_min: gold 500000.0, returned None"
+    },
+    {
+      "query set": "free-form (96, provisional labels)",
+      "failure type": "clarification flag",
+      "errors": 1,
+      "example_query": "Anywhere in Florida is fine. I want a condo to rent out, 2 bedrooms, no more than $380,000.",
+      "example_difference": "needs_clarification: gold True, returned False"
+    },
+    {
+      "query set": "free-form (96, provisional labels)",
+      "failure type": "purchase intent",
+      "errors": 1,
+      "example_query": "We'd love a house near Salt Lake City, Utah, inside a 20-mile radius of downtown, four bedrooms, and we can spend up to $750,000.",
+      "example_difference": "purchase_intent: gold 'unspecified', returned 'owner_occupier'"
+    },
+    {
+      "query set": "template (360)",
+      "failure type": "location",
+      "errors": 4,
+      "example_query": "Show me apartment listings in ZIP code 32092 priced between $775,000 and $1,325,000 with 1 or more bedrooms and at least 3 bathrooms as our first home.",
+      "example_difference": "state: gold None, returned 'Florida'"
+    }
+  ],
+  "ranking_design": {
+    "base_weights": {
+      "benchmark_fit": 0.35,
+      "feature_fit": 0.3,
+      "locality_fit": 0.2,
+      "confidence": 0.15
+    },
+    "top_k": 10,
+    "max_per_zip": 2,
+    "intent_profiles": {
+      "unspecified": {
+        "weights": {
+          "benchmark_fit": 0.35,
+          "feature_fit": 0.3,
+          "locality_fit": 0.2,
+          "confidence": 0.15
+        },
+        "min_bed": null,
+        "summary": "Declared base weights; no filter added."
+      },
+      "owner_occupier": {
+        "weights": {
+          "benchmark_fit": 0.2,
+          "feature_fit": 0.3,
+          "locality_fit": 0.35,
+          "confidence": 0.15
+        },
+        "min_bed": null,
+        "summary": "Own stay: more weight on locality fit (distance and ZIP price level), less on the price gap."
+      },
+      "family": {
+        "weights": {
+          "benchmark_fit": 0.2,
+          "feature_fit": 0.2,
+          "locality_fit": 0.25,
+          "confidence": 0.15,
+          "space_fit": 0.2
+        },
+        "min_bed": 3,
+        "summary": "Own stay with a family: at least 3 bedrooms when the request gives no bedroom count, plus a space component (living area and lot size)."
+      },
+      "investment": {
+        "weights": {
+          "benchmark_fit": 0.45,
+          "feature_fit": 0.15,
+          "locality_fit": 0.15,
+          "confidence": 0.25
+        },
+        "min_bed": null,
+        "summary": "Investment: more weight on the listed price against the model estimate and on data confidence; a listing in a high-error segment gains nothing from being below the estimate."
+      }
+    },
+    "flag_rule": {
+      "low_proxy_below": 100000.0,
+      "high_proxy_above": 1000000000000.0,
+      "missing_living_area": true,
+      "min_sold_records_in_zip": 10,
+      "threshold_mdape_pct": 27.884045706760546,
+      "factor": 1.5
+    },
+    "normalisation": "min-max over the candidate set; constant component = 0.5",
+    "weights_origin": "set by judgement before evaluation, not fitted",
+    "property_type": "parsed, not a constraint (no property-type field in the data)"
+  },
+  "ranking": {
+    "personas": 24,
+    "requests": 72,
+    "edge_personas": 6,
+    "relevance": "independent rule-based labels from persona requirements (no ranker component, weight or model output)",
+    "methods": [
+      "Random within hard constraints",
+      "Price only (cheapest within budget)",
+      "Nearest only",
+      "Content-based similarity (no constraints)",
+      "Proposed, base weights (no intent profile)",
+      "Proposed, no per-ZIP cap",
+      "Proposed (this study)"
+    ],
+    "mean": [
+      {
+        "method": "Random within hard constraints",
+        "ndcg_at_10": 0.5434214815310118,
+        "precision_at_10": 0.6847222222222222,
+        "mrr": 0.7795304232804233,
+        "constraint_satisfaction": 1.0,
+        "intra_list_diversity": 2.24336836203937,
+        "distinct_zip_codes": 6.958333333333333,
+        "zip_coverage_pct": 34.27762735989473,
+        "flagged_estimate_pct": 44.351851851851855
+      },
+      {
+        "method": "Price only (cheapest within budget)",
+        "ndcg_at_10": 0.5182599982398003,
+        "precision_at_10": 0.6166666666666667,
+        "mrr": 0.6643242945326279,
+        "constraint_satisfaction": 1.0,
+        "intra_list_diversity": 1.834147994729143,
+        "distinct_zip_codes": 5.611111111111111,
+        "zip_coverage_pct": 30.41910900310054,
+        "flagged_estimate_pct": 54.074074074074076
+      },
+      {
+        "method": "Nearest only",
+        "ndcg_at_10": 0.5860996292941265,
+        "precision_at_10": 0.6597222222222222,
+        "mrr": 0.7209821428571428,
+        "constraint_satisfaction": 1.0,
+        "intra_list_diversity": 1.0853532519945575,
+        "distinct_zip_codes": 1.7638888888888886,
+        "zip_coverage_pct": 15.19274185300594,
+        "flagged_estimate_pct": 35.324074074074076
+      },
+      {
+        "method": "Content-based similarity (no constraints)",
+        "ndcg_at_10": 0.20414210846457573,
+        "precision_at_10": 0.26805555555555555,
+        "mrr": 0.3036210317460317,
+        "constraint_satisfaction": 0.40833333333333327,
+        "intra_list_diversity": 1.2970594139701632,
+        "distinct_zip_codes": 2.4583333333333335,
+        "zip_coverage_pct": 12.921350567696392,
+        "flagged_estimate_pct": 40.97222222222222
+      },
+      {
+        "method": "Proposed, base weights (no intent profile)",
+        "ndcg_at_10": 0.6759306241936086,
+        "precision_at_10": 0.8444444444444444,
+        "mrr": 0.9328703703703703,
+        "constraint_satisfaction": 1.0,
+        "intra_list_diversity": 2.3659826830799067,
+        "distinct_zip_codes": 6.069444444444444,
+        "zip_coverage_pct": 35.294416065093145,
+        "flagged_estimate_pct": 22.546296296296294
+      },
+      {
+        "method": "Proposed, no per-ZIP cap",
+        "ndcg_at_10": 0.7219435361944262,
+        "precision_at_10": 0.8875000000000001,
+        "mrr": 0.9261574074074074,
+        "constraint_satisfaction": 1.0,
+        "intra_list_diversity": 1.915163676183017,
+        "distinct_zip_codes": 3.875,
+        "zip_coverage_pct": 23.145720099709937,
+        "flagged_estimate_pct": 21.01851851851852
+      },
+      {
+        "method": "Proposed (this study)",
+        "ndcg_at_10": 0.6917967304001342,
+        "precision_at_10": 0.8486111111111111,
+        "mrr": 0.9259259259259259,
+        "constraint_satisfaction": 1.0,
+        "intra_list_diversity": 2.40222019629252,
+        "distinct_zip_codes": 6.013888888888889,
+        "zip_coverage_pct": 34.819990117441655,
+        "flagged_estimate_pct": 23.240740740740744
+      }
+    ],
+    "std": [
+      {
+        "method": "Random within hard constraints",
+        "ndcg_at_10": 0.21277961153728592,
+        "precision_at_10": 0.2648450767029363,
+        "mrr": 0.2598017423008244,
+        "constraint_satisfaction": 0.0,
+        "intra_list_diversity": 0.45969726428512003,
+        "distinct_zip_codes": 1.7287355408067218,
+        "zip_coverage_pct": 21.204570825306465,
+        "flagged_estimate_pct": 19.037259470996354
+      },
+      {
+        "method": "Price only (cheapest within budget)",
+        "ndcg_at_10": 0.28268881927670875,
+        "precision_at_10": 0.3704025750893888,
+        "mrr": 0.3490151372423828,
+        "constraint_satisfaction": 0.0,
+        "intra_list_diversity": 0.557603290998118,
+        "distinct_zip_codes": 1.302790267031181,
+        "zip_coverage_pct": 24.89324952939459,
+        "flagged_estimate_pct": 22.77728682554833
+      },
+      {
+        "method": "Nearest only",
+        "ndcg_at_10": 0.2872790686694707,
+        "precision_at_10": 0.35684868261860575,
+        "mrr": 0.350736720358822,
+        "constraint_satisfaction": 0.0,
+        "intra_list_diversity": 0.7099500892994192,
+        "distinct_zip_codes": 1.1567034896476118,
+        "zip_coverage_pct": 23.493727534089622,
+        "flagged_estimate_pct": 24.797579156226202
+      },
+      {
+        "method": "Content-based similarity (no constraints)",
+        "ndcg_at_10": 0.19794609721778156,
+        "precision_at_10": 0.2420682154558451,
+        "mrr": 0.28844569850321394,
+        "constraint_satisfaction": 0.23328156775680423,
+        "intra_list_diversity": 1.3535507992357882,
+        "distinct_zip_codes": 1.226961606004318,
+        "zip_coverage_pct": 13.883317569816812,
+        "flagged_estimate_pct": 20.81617651032141
+      },
+      {
+        "method": "Proposed, base weights (no intent profile)",
+        "ndcg_at_10": 0.2101704110965865,
+        "precision_at_10": 0.1894988729949194,
+        "mrr": 0.11347623682923204,
+        "constraint_satisfaction": 0.0,
+        "intra_list_diversity": 0.5509017422707357,
+        "distinct_zip_codes": 1.0585705732803727,
+        "zip_coverage_pct": 25.28371970021647,
+        "flagged_estimate_pct": 20.821762755789063
+      },
+      {
+        "method": "Proposed, no per-ZIP cap",
+        "ndcg_at_10": 0.19116203624479788,
+        "precision_at_10": 0.15597983890531342,
+        "mrr": 0.11291386766074901,
+        "constraint_satisfaction": 0.0,
+        "intra_list_diversity": 0.7739426968040745,
+        "distinct_zip_codes": 1.3648892648541164,
+        "zip_coverage_pct": 21.883160535716687,
+        "flagged_estimate_pct": 20.659852044274718
+      },
+      {
+        "method": "Proposed (this study)",
+        "ndcg_at_10": 0.21146436415086117,
+        "precision_at_10": 0.18957852226204208,
+        "mrr": 0.1142863532942287,
+        "constraint_satisfaction": 0.0,
+        "intra_list_diversity": 0.6154057289842526,
+        "distinct_zip_codes": 1.0562862967684188,
+        "zip_coverage_pct": 25.295112898157228,
+        "flagged_estimate_pct": 20.84865244616299
+      }
+    ],
+    "best_baseline": "Nearest only",
+    "proposed_vs_best_baseline_ndcg": [
+      0.10569710110600768,
+      -0.03905418880275446,
+      0.24889127235441988
+    ],
+    "proposed_vs_best_reading": "the proposed ranker changes NDCG@10 by 0.106, which is within sampling noise (95% CI -0.039 to 0.249)",
+    "proposed_vs_base_weights_ndcg": [
+      0.01586610620652561,
+      0.0010996375763809706,
+      0.03298024061223437
+    ],
+    "proposed_vs_base_reading": "using the intent profiles raises NDCG@10 by 0.016 (95% CI 0.001 to 0.033)",
+    "ndcg_by_profile": [
+      {
+        "profile": "family",
+        "Nearest only": 0.35547401396071615,
+        "Proposed (this study)": 0.693344096347649
+      },
+      {
+        "profile": "investment",
+        "Nearest only": 0.8124391228935869,
+        "Proposed (this study)": 0.8352521896877347
+      },
+      {
+        "profile": "owner_occupier",
+        "Nearest only": 0.6001623811788023,
+        "Proposed (this study)": 0.5512644477313378
+      },
+      {
+        "profile": "unspecified",
+        "Nearest only": 0.6140104710792774,
+        "Proposed (this study)": 0.7713360842455903
+      }
+    ],
+    "median_candidates": 803.0
+  },
+  "sensitivity": {
+    "weight_sets": {
+      "declared 0.35/0.30/0.20/0.15": {
+        "benchmark_fit": 0.35,
+        "feature_fit": 0.3,
+        "locality_fit": 0.2,
+        "confidence": 0.15
+      },
+      "benchmark fit +0.10": {
+        "benchmark_fit": 0.4090909090909091,
+        "feature_fit": 0.27272727272727276,
+        "locality_fit": 0.18181818181818185,
+        "confidence": 0.13636363636363638
+      },
+      "benchmark fit -0.10": {
+        "benchmark_fit": 0.2777777777777778,
+        "feature_fit": 0.33333333333333337,
+        "locality_fit": 0.22222222222222227,
+        "confidence": 0.16666666666666669
+      },
+      "feature fit +0.10": {
+        "benchmark_fit": 0.3181818181818181,
+        "feature_fit": 0.36363636363636365,
+        "locality_fit": 0.18181818181818182,
+        "confidence": 0.13636363636363635
+      },
+      "feature fit -0.10": {
+        "benchmark_fit": 0.3888888888888889,
+        "feature_fit": 0.22222222222222224,
+        "locality_fit": 0.22222222222222227,
+        "confidence": 0.16666666666666669
+      },
+      "locality fit +0.10": {
+        "benchmark_fit": 0.3181818181818181,
+        "feature_fit": 0.2727272727272727,
+        "locality_fit": 0.27272727272727276,
+        "confidence": 0.13636363636363635
+      },
+      "locality fit -0.10": {
+        "benchmark_fit": 0.3888888888888889,
+        "feature_fit": 0.33333333333333337,
+        "locality_fit": 0.11111111111111113,
+        "confidence": 0.16666666666666669
+      },
+      "confidence +0.10": {
+        "benchmark_fit": 0.3181818181818181,
+        "feature_fit": 0.2727272727272727,
+        "locality_fit": 0.18181818181818182,
+        "confidence": 0.22727272727272727
+      },
+      "confidence -0.10": {
+        "benchmark_fit": 0.3888888888888889,
+        "feature_fit": 0.33333333333333337,
+        "locality_fit": 0.22222222222222227,
+        "confidence": 0.055555555555555546
+      },
+      "equal weights": {
+        "benchmark_fit": 0.25,
+        "feature_fit": 0.25,
+        "locality_fit": 0.25,
+        "confidence": 0.25
+      },
+      "price-heavy": {
+        "benchmark_fit": 0.55,
+        "feature_fit": 0.15,
+        "locality_fit": 0.15,
+        "confidence": 0.15
+      },
+      "location-heavy": {
+        "benchmark_fit": 0.15,
+        "feature_fit": 0.15,
+        "locality_fit": 0.55,
+        "confidence": 0.15
+      }
+    },
+    "caps": [
+      "1",
+      "2",
+      "3",
+      "none"
+    ],
+    "rows": [
+      {
+        "weight_set": "benchmark fit +0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6323561253603261,
+        "ndcg_sd": 0.20353146051771992,
+        "precision_at_10": 0.7916666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.557880335234132
+      },
+      {
+        "weight_set": "benchmark fit +0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6726110863457917,
+        "ndcg_sd": 0.20420319375139956,
+        "precision_at_10": 0.8458333333333333,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.055555555555556,
+        "intra_list_diversity": 2.3763442777524935
+      },
+      {
+        "weight_set": "benchmark fit +0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6817192855829967,
+        "ndcg_sd": 0.20307094910143794,
+        "precision_at_10": 0.8555555555555555,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.194444444444445,
+        "intra_list_diversity": 2.290411140034018
+      },
+      {
+        "weight_set": "benchmark fit +0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7108967304911883,
+        "ndcg_sd": 0.18592120936143297,
+        "precision_at_10": 0.8833333333333333,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.111111111111112,
+        "intra_list_diversity": 1.9943677010515042
+      },
+      {
+        "weight_set": "benchmark fit -0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6388720635617531,
+        "ndcg_sd": 0.21322431708692052,
+        "precision_at_10": 0.7944444444444444,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5327880974586354
+      },
+      {
+        "weight_set": "benchmark fit -0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6780226624613244,
+        "ndcg_sd": 0.21411175978942845,
+        "precision_at_10": 0.8486111111111111,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.055555555555556,
+        "intra_list_diversity": 2.3326152807679565
+      },
+      {
+        "weight_set": "benchmark fit -0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6881291016164041,
+        "ndcg_sd": 0.21573650897578706,
+        "precision_at_10": 0.8555555555555555,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.208333333333333,
+        "intra_list_diversity": 2.239150876674724
+      },
+      {
+        "weight_set": "benchmark fit -0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7121354808937523,
+        "ndcg_sd": 0.19802109592973674,
+        "precision_at_10": 0.8833333333333333,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.027777777777778,
+        "intra_list_diversity": 1.9596245568021138
+      },
+      {
+        "weight_set": "confidence +0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6402212221157266,
+        "ndcg_sd": 0.21118152636935406,
+        "precision_at_10": 0.7930555555555555,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5610501986796903
+      },
+      {
+        "weight_set": "confidence +0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.681345459282145,
+        "ndcg_sd": 0.21042152715548199,
+        "precision_at_10": 0.8486111111111111,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.986111111111111,
+        "intra_list_diversity": 2.383951618487309
+      },
+      {
+        "weight_set": "confidence +0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6922856825897634,
+        "ndcg_sd": 0.20769795665720658,
+        "precision_at_10": 0.8597222222222222,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.097222222222222,
+        "intra_list_diversity": 2.298642577470407
+      },
+      {
+        "weight_set": "confidence +0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7165856009907151,
+        "ndcg_sd": 0.19351107131626666,
+        "precision_at_10": 0.8847222222222223,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.041666666666667,
+        "intra_list_diversity": 2.005980152285169
+      },
+      {
+        "weight_set": "confidence -0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6308545002589162,
+        "ndcg_sd": 0.202966642241612,
+        "precision_at_10": 0.7888888888888889,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.554339999001414
+      },
+      {
+        "weight_set": "confidence -0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6652343882118511,
+        "ndcg_sd": 0.20502606810634208,
+        "precision_at_10": 0.8430555555555556,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.027777777777778,
+        "intra_list_diversity": 2.3526023975637984
+      },
+      {
+        "weight_set": "confidence -0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6747143113120962,
+        "ndcg_sd": 0.20260138843175823,
+        "precision_at_10": 0.8527777777777779,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.194444444444445,
+        "intra_list_diversity": 2.2256473023831362
+      },
+      {
+        "weight_set": "confidence -0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.6997295555127608,
+        "ndcg_sd": 0.18879844771715157,
+        "precision_at_10": 0.8777777777777778,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.180555555555555,
+        "intra_list_diversity": 1.9541558762471496
+      },
+      {
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "cap": "1",
+        "ndcg_at_10": 0.6353254707890459,
+        "ndcg_sd": 0.21106617664379634,
+        "precision_at_10": 0.7916666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5510108090246777
+      },
+      {
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "cap": "2",
+        "ndcg_at_10": 0.6759306241936086,
+        "ndcg_sd": 0.2101704110965865,
+        "precision_at_10": 0.8444444444444444,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.069444444444444,
+        "intra_list_diversity": 2.3659826830799067
+      },
+      {
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "cap": "3",
+        "ndcg_at_10": 0.6843960012972025,
+        "ndcg_sd": 0.20716229616064014,
+        "precision_at_10": 0.8541666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.180555555555555,
+        "intra_list_diversity": 2.2717352397532107
+      },
+      {
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "cap": "none",
+        "ndcg_at_10": 0.7114177910309428,
+        "ndcg_sd": 0.19307101453433612,
+        "precision_at_10": 0.8791666666666668,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.097222222222222,
+        "intra_list_diversity": 1.979911316780089
+      },
+      {
+        "weight_set": "equal weights",
+        "cap": "1",
+        "ndcg_at_10": 0.6471154815257697,
+        "ndcg_sd": 0.21549780716283357,
+        "precision_at_10": 0.7930555555555555,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5122039819590354
+      },
+      {
+        "weight_set": "equal weights",
+        "cap": "2",
+        "ndcg_at_10": 0.6882839207008922,
+        "ndcg_sd": 0.21295543166601624,
+        "precision_at_10": 0.8513888888888889,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.805555555555556,
+        "intra_list_diversity": 2.31948460540221
+      },
+      {
+        "weight_set": "equal weights",
+        "cap": "3",
+        "ndcg_at_10": 0.6987354680876487,
+        "ndcg_sd": 0.211717154688902,
+        "precision_at_10": 0.8638888888888889,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.930555555555555,
+        "intra_list_diversity": 2.2385797788426127
+      },
+      {
+        "weight_set": "equal weights",
+        "cap": "none",
+        "ndcg_at_10": 0.7143595317882676,
+        "ndcg_sd": 0.19732328510016992,
+        "precision_at_10": 0.8875000000000001,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 3.625,
+        "intra_list_diversity": 1.886826351533709
+      },
+      {
+        "weight_set": "feature fit +0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6358888681406876,
+        "ndcg_sd": 0.2104181106736407,
+        "precision_at_10": 0.7958333333333334,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.565163054145954
+      },
+      {
+        "weight_set": "feature fit +0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6767861504834021,
+        "ndcg_sd": 0.21105300606318458,
+        "precision_at_10": 0.8486111111111111,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.138888888888889,
+        "intra_list_diversity": 2.3652260956022784
+      },
+      {
+        "weight_set": "feature fit +0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6850933006758614,
+        "ndcg_sd": 0.21021875246723995,
+        "precision_at_10": 0.8569444444444444,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.361111111111111,
+        "intra_list_diversity": 2.2808075693687875
+      },
+      {
+        "weight_set": "feature fit +0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7140403913702866,
+        "ndcg_sd": 0.19471285325514406,
+        "precision_at_10": 0.8819444444444445,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.25,
+        "intra_list_diversity": 1.98245229349415
+      },
+      {
+        "weight_set": "feature fit -0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6356905641837713,
+        "ndcg_sd": 0.20434006211266295,
+        "precision_at_10": 0.7888888888888889,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5285964814457524
+      },
+      {
+        "weight_set": "feature fit -0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6780226176048645,
+        "ndcg_sd": 0.20299899406358776,
+        "precision_at_10": 0.8486111111111111,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.847222222222222,
+        "intra_list_diversity": 2.3413778063631305
+      },
+      {
+        "weight_set": "feature fit -0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.686087654802575,
+        "ndcg_sd": 0.20037684851885643,
+        "precision_at_10": 0.8555555555555555,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.875,
+        "intra_list_diversity": 2.26385193618535
+      },
+      {
+        "weight_set": "feature fit -0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7080110287098682,
+        "ndcg_sd": 0.1864064793572053,
+        "precision_at_10": 0.8791666666666668,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 3.7916666666666665,
+        "intra_list_diversity": 1.9682604462018602
+      },
+      {
+        "weight_set": "locality fit +0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6379265705353693,
+        "ndcg_sd": 0.21020196900059276,
+        "precision_at_10": 0.7916666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5059847090821585
+      },
+      {
+        "weight_set": "locality fit +0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6763696845366552,
+        "ndcg_sd": 0.21274285585959102,
+        "precision_at_10": 0.8416666666666667,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.902777777777778,
+        "intra_list_diversity": 2.303793982201023
+      },
+      {
+        "weight_set": "locality fit +0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6851578042465998,
+        "ndcg_sd": 0.21308103644148077,
+        "precision_at_10": 0.8569444444444444,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.958333333333333,
+        "intra_list_diversity": 2.220750610192901
+      },
+      {
+        "weight_set": "locality fit +0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7111392120767116,
+        "ndcg_sd": 0.19803599448940454,
+        "precision_at_10": 0.8819444444444445,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 3.8194444444444446,
+        "intra_list_diversity": 1.9226190673756653
+      },
+      {
+        "weight_set": "locality fit -0.10",
+        "cap": "1",
+        "ndcg_at_10": 0.6376744291709261,
+        "ndcg_sd": 0.21242003832215375,
+        "precision_at_10": 0.7958333333333334,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.6227073585625997
+      },
+      {
+        "weight_set": "locality fit -0.10",
+        "cap": "2",
+        "ndcg_at_10": 0.6731129675451389,
+        "ndcg_sd": 0.21080108718602758,
+        "precision_at_10": 0.8430555555555556,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.194444444444444,
+        "intra_list_diversity": 2.438251130896027
+      },
+      {
+        "weight_set": "locality fit -0.10",
+        "cap": "3",
+        "ndcg_at_10": 0.6811468731395242,
+        "ndcg_sd": 0.20661143688257883,
+        "precision_at_10": 0.85,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.583333333333333,
+        "intra_list_diversity": 2.3631627319429422
+      },
+      {
+        "weight_set": "locality fit -0.10",
+        "cap": "none",
+        "ndcg_at_10": 0.7057193965912543,
+        "ndcg_sd": 0.1904289352483721,
+        "precision_at_10": 0.8763888888888888,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.611111111111112,
+        "intra_list_diversity": 2.079096853295962
+      },
+      {
+        "weight_set": "location-heavy",
+        "cap": "1",
+        "ndcg_at_10": 0.6274693881328725,
+        "ndcg_sd": 0.2120238280262845,
+        "precision_at_10": 0.7666666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.4234720676316814
+      },
+      {
+        "weight_set": "location-heavy",
+        "cap": "2",
+        "ndcg_at_10": 0.6668470240156213,
+        "ndcg_sd": 0.21153868553642766,
+        "precision_at_10": 0.8208333333333333,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.625,
+        "intra_list_diversity": 2.2211518547425997
+      },
+      {
+        "weight_set": "location-heavy",
+        "cap": "3",
+        "ndcg_at_10": 0.6727552383141521,
+        "ndcg_sd": 0.2112135857750891,
+        "precision_at_10": 0.8333333333333334,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.430555555555555,
+        "intra_list_diversity": 2.106090453643088
+      },
+      {
+        "weight_set": "location-heavy",
+        "cap": "none",
+        "ndcg_at_10": 0.6975400926921648,
+        "ndcg_sd": 0.20120177198466366,
+        "precision_at_10": 0.8611111111111112,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 2.7083333333333335,
+        "intra_list_diversity": 1.7711833830050108
+      },
+      {
+        "weight_set": "price-heavy",
+        "cap": "1",
+        "ndcg_at_10": 0.6400835317374066,
+        "ndcg_sd": 0.2033252720016298,
+        "precision_at_10": 0.7916666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.572530710892855
+      },
+      {
+        "weight_set": "price-heavy",
+        "cap": "2",
+        "ndcg_at_10": 0.6719146222294952,
+        "ndcg_sd": 0.20162439999321966,
+        "precision_at_10": 0.8416666666666667,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.777777777777778,
+        "intra_list_diversity": 2.40591452296194
+      },
+      {
+        "weight_set": "price-heavy",
+        "cap": "3",
+        "ndcg_at_10": 0.6819227431548889,
+        "ndcg_sd": 0.2004478921515859,
+        "precision_at_10": 0.8541666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.888888888888888,
+        "intra_list_diversity": 2.3059255824554765
+      },
+      {
+        "weight_set": "price-heavy",
+        "cap": "none",
+        "ndcg_at_10": 0.7019061278840053,
+        "ndcg_sd": 0.18740045053800483,
+        "precision_at_10": 0.8652777777777777,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 3.736111111111111,
+        "intra_list_diversity": 1.9444543562762187
+      }
+    ],
+    "ndcg_range_cap2": [
+      0.6652343882118511,
+      0.6882839207008922
+    ],
+    "best_set_cap2": "equal weights",
+    "declared_cap2": 0.6759306241936086,
+    "declared_vs_best": [
+      -0.01235329650728357,
+      -0.022615606728914255,
+      -0.003092272681526601
+    ],
+    "declared_vs_best_reading": "using the declared weights lowers NDCG@10 by 0.012 (95% CI 0.003 to 0.023)",
+    "declared_by_cap": [
+      {
+        "cap": "1",
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "ndcg_at_10": 0.6353254707890459,
+        "ndcg_sd": 0.21106617664379634,
+        "precision_at_10": 0.7916666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 9.027777777777777,
+        "intra_list_diversity": 2.5510108090246777
+      },
+      {
+        "cap": "2",
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "ndcg_at_10": 0.6759306241936086,
+        "ndcg_sd": 0.2101704110965865,
+        "precision_at_10": 0.8444444444444444,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 6.069444444444444,
+        "intra_list_diversity": 2.3659826830799067
+      },
+      {
+        "cap": "3",
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "ndcg_at_10": 0.6843960012972025,
+        "ndcg_sd": 0.20716229616064014,
+        "precision_at_10": 0.8541666666666666,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 5.180555555555555,
+        "intra_list_diversity": 2.2717352397532107
+      },
+      {
+        "cap": "none",
+        "weight_set": "declared 0.35/0.30/0.20/0.15",
+        "ndcg_at_10": 0.7114177910309428,
+        "ndcg_sd": 0.19307101453433612,
+        "precision_at_10": 0.8791666666666668,
+        "constraint_satisfaction": 1.0,
+        "distinct_zip_codes": 4.097222222222222,
+        "intra_list_diversity": 1.979911316780089
+      }
+    ]
+  },
+  "intent_effect": {
+    "example": {
+      "unspecified": {
+        "text": "Find a home under $450,000 within 20 km of downtown Houston, TX.",
+        "parsed_intent": "unspecified",
+        "profile": "unspecified",
+        "notes": [],
+        "candidates": 5130,
+        "top5": [
+          "Houston 77057 $373,000",
+          "Houston 77057 $339,000",
+          "Houston 77004 $449,000",
+          "Houston 77007 $420,000",
+          "Houston 77007 $449,000"
+        ]
+      },
+      "investment": {
+        "text": "Find a home under $450,000 within 20 km of downtown Houston, TX as an investment property to rent out.",
+        "parsed_intent": "investment",
+        "profile": "investment",
+        "notes": [],
+        "candidates": 5130,
+        "top5": [
+          "Houston 77057 $373,000",
+          "Houston 77057 $339,000",
+          "Houston 77007 $420,000",
+          "Houston 77004 $449,000",
+          "Houston 77007 $449,000"
+        ]
+      },
+      "own stay": {
+        "text": "Find a home under $450,000 within 20 km of downtown Houston, TX to live in.",
+        "parsed_intent": "owner_occupier",
+        "profile": "owner_occupier",
+        "notes": [],
+        "candidates": 5130,
+        "top5": [
+          "Houston 77057 $373,000",
+          "Houston 77057 $339,000",
+          "Houston 77007 $420,000",
+          "Houston 77007 $449,000",
+          "Houston 77004 $449,000"
+        ]
+      },
+      "family": {
+        "text": "Find a home under $450,000 within 20 km of downtown Houston, TX for my family with two kids to live in.",
+        "parsed_intent": "owner_occupier",
+        "profile": "family",
+        "notes": [
+          "at least 3 bedrooms, implied by the family intent (no bedroom count was given)"
+        ],
+        "candidates": 3020,
+        "top5": [
+          "Houston 77057 $385,000",
+          "Houston 77091 $299,000",
+          "Houston 77004 $380,000",
+          "Houston 77057 $339,000",
+          "Houston 77096 $450,000"
+        ]
+      }
+    },
+    "example_jaccard": {
+      "unspecified": {
+        "unspecified": 1.0,
+        "investment": 1.0,
+        "own stay": 0.538,
+        "family": 0.25
+      },
+      "investment": {
+        "unspecified": 1.0,
+        "investment": 1.0,
+        "own stay": 0.538,
+        "family": 0.25
+      },
+      "own stay": {
+        "unspecified": 0.538,
+        "investment": 0.538,
+        "own stay": 1.0,
+        "family": 0.176
+      },
+      "family": {
+        "unspecified": 0.25,
+        "investment": 0.25,
+        "own stay": 0.176,
+        "family": 1.0
+      }
+    },
+    "all_requests_jaccard": [
+      {
+        "pair": "family vs investment",
+        "mean": 0.4840872408274369,
+        "std": 0.2278925573257517
+      },
+      {
+        "pair": "owner_occupier vs family",
+        "mean": 0.5075286264398752,
+        "std": 0.2302890834365228
+      },
+      {
+        "pair": "owner_occupier vs investment",
+        "mean": 0.6059670222660418,
+        "std": 0.2514613261894576
+      },
+      {
+        "pair": "unspecified vs family",
+        "mean": 0.5278991433403198,
+        "std": 0.21862975688098352
+      },
+      {
+        "pair": "unspecified vs investment",
+        "mean": 0.6985337193670528,
+        "std": 0.20872061259214866
+      },
+      {
+        "pair": "unspecified vs owner_occupier",
+        "mean": 0.7558950308950309,
+        "std": 0.19812643375191824
+      }
+    ]
+  },
+  "end_to_end": [
+    {
+      "parser": "Rules (regular expressions)",
+      "searchable_queries": 167,
+      "answered": 146,
+      "not_answered": 21,
+      "recommended_listings_meeting_gold_pct": 99.3322203672788,
+      "queries_fully_correct_pct": 83.83233532934132
+    },
+    {
+      "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+      "searchable_queries": 167,
+      "answered": 167,
+      "not_answered": 0,
+      "recommended_listings_meeting_gold_pct": 100.0,
+      "queries_fully_correct_pct": 100.0
+    }
+  ],
+  "end_to_end_scope": {
+    "complete_requests": 180,
+    "with_inventory": 167
+  },
+  "end_to_end_freeform": [
+    {
+      "parser": "Rules (regular expressions)",
+      "searchable_queries": 56,
+      "answered": 38,
+      "not_answered": 18,
+      "recommended_listings_meeting_gold_pct": 61.53846153846154,
+      "queries_fully_correct_pct": 30.357142857142858
+    },
+    {
+      "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+      "searchable_queries": 56,
+      "answered": 56,
+      "not_answered": 0,
+      "recommended_listings_meeting_gold_pct": 100.0,
+      "queries_fully_correct_pct": 100.0
+    }
+  ],
+  "end_to_end_freeform_scope": {
+    "complete_requests": 56,
+    "with_inventory": 56
+  },
+  "human_relevance": {
+    "provided": false,
+    "sheet_personas": 10,
+    "sheet_listings": 100
+  },
+  "labelling_sheets": {
+    "relevance_listings": 100,
+    "explanations": 50,
+    "gold_label_queries": 94
+  },
+  "edge_cases": [
+    {
+      "case": "ambiguous",
+      "query": "I want a nice place for my family, not too expensive.",
+      "parsed": "purchase_intent=owner_occupier, needs_clarification=True",
+      "status": "needs_clarification",
+      "system response": "Before I search, please tell me a location (a city and state, or a ZIP code).",
+      "suggested relaxations": "",
+      "alternatives offered": 0
+    },
+    {
+      "case": "conflicting requirements",
+      "query": "I need a five-bedroom house with four bathrooms under $90,000 in Seattle, WA.",
+      "parsed": "city=Seattle, state=Washington, budget_max=90000, bed_min=5, bath_min=4, property_type=house",
+      "status": "conflict",
+      "system response": "Each of your requirements (budget, rooms) can be met in this place on its own, but no listing meets them all together.",
+      "suggested relaxations": "raise the maximum budget to about $585,000 (1 listing(s) would qualify within 10% of that); accept 2 bedroom(s) at most, which is what 6 listing(s) meeting the other requirements offer",
+      "alternatives offered": 0
+    },
+    {
+      "case": "inconsistent budget",
+      "query": "Find a 3-bedroom home in Denver, CO priced at least $600,000 but no more than $400,000.",
+      "parsed": "city=Denver, state=Colorado, budget_min=600000, budget_max=400000, bed_min=3, needs_clarification=True",
+      "status": "needs_clarification",
+      "system response": "Your minimum budget ($600,000) is above your maximum ($400,000), so no listing can meet both. Which of the two should I change?",
+      "suggested relaxations": "",
+      "alternatives offered": 0
+    },
+    {
+      "case": "no suitable property",
+      "query": "Find a home with at least 12 bedrooms in Conroe, TX.",
+      "parsed": "city=Conroe, state=Texas, bed_min=12",
+      "status": "no_suitable",
+      "system response": "No listing in this place meets your requirements. These are the closest ones; they do not meet every requirement.",
+      "suggested relaxations": "accept 11 bedroom(s) at most, which is what 1608 listing(s) meeting the other requirements offer",
+      "alternatives offered": 5
+    }
+  ],
+  "explanations": {
+    "ready": true,
+    "recommendations": 50,
+    "writer_model": "gpt-4.1-2025-04-14",
+    "judge_model": "gpt-4o-2024-08-06",
+    "labels": "LLM judge and deterministic number check; no human labels",
+    "scores": [
+      {
+        "variant": "Template",
+        "explanations": 50,
+        "mean_words": 92.9,
+        "factual_claims": 469,
+        "unsupported_claims": 0,
+        "explanations_with_an_unsupported_claim_pct": 0.0,
+        "numbers_stated": 596,
+        "numbers_not_in_evidence": 0,
+        "unsupported_claim_rate_pct": 0.0,
+        "numbers_not_in_evidence_pct": 0.0
+      },
+      {
+        "variant": "Grounded LLM",
+        "explanations": 50,
+        "mean_words": 122.34,
+        "factual_claims": 465,
+        "unsupported_claims": 3,
+        "explanations_with_an_unsupported_claim_pct": 6.0,
+        "numbers_stated": 587,
+        "numbers_not_in_evidence": 0,
+        "unsupported_claim_rate_pct": 0.6451612903225806,
+        "numbers_not_in_evidence_pct": 0.0
+      },
+      {
+        "variant": "Ungrounded LLM",
+        "explanations": 50,
+        "mean_words": 90.72,
+        "factual_claims": 256,
+        "unsupported_claims": 114,
+        "explanations_with_an_unsupported_claim_pct": 98.0,
+        "numbers_stated": 171,
+        "numbers_not_in_evidence": 0,
+        "unsupported_claim_rate_pct": 44.53125,
+        "numbers_not_in_evidence_pct": 0.0
+      }
+    ],
+    "scores_shown": [
+      {
+        "variant": "Template",
+        "explanations": 50,
+        "mean_words": 93.0,
+        "factual_claims": 469,
+        "unsupported_claims": 0,
+        "explanations_with_an_unsupported_claim_pct": 0.0,
+        "numbers_stated": 596,
+        "numbers_not_in_evidence": 0,
+        "unsupported_claim_rate_pct": 0.0,
+        "numbers_not_in_evidence_pct": 0.0
+      },
+      {
+        "variant": "Grounded LLM",
+        "explanations": 50,
+        "mean_words": 122.0,
+        "factual_claims": 465,
+        "unsupported_claims": 3,
+        "explanations_with_an_unsupported_claim_pct": 6.0,
+        "numbers_stated": 587,
+        "numbers_not_in_evidence": 0,
+        "unsupported_claim_rate_pct": 0.6,
+        "numbers_not_in_evidence_pct": 0.0
+      },
+      {
+        "variant": "Ungrounded LLM",
+        "explanations": 50,
+        "mean_words": 91.0,
+        "factual_claims": 256,
+        "unsupported_claims": 114,
+        "explanations_with_an_unsupported_claim_pct": 98.0,
+        "numbers_stated": 171,
+        "numbers_not_in_evidence": 0,
+        "unsupported_claim_rate_pct": 44.5,
+        "numbers_not_in_evidence_pct": 0.0
+      }
+    ],
+    "claims_judged": 1202,
+    "claims_exported_for_labelling": 285,
+    "grounding_effect_pts": [
+      -43.886088709677416,
+      -47.81064375895039,
+      -39.94578254760003
+    ],
+    "grounding_reading": "grounding lowers the unsupported-claim rate by 43.9 points (95% CI 39.9 to 47.8)",
+    "grounded_median_latency_s": 1.454,
+    "example_evidence": {
+      "request": {
+        "place": "Kansas City, Missouri",
+        "budget_max_usd": 210000,
+        "bedrooms_min": 2,
+        "distance_limit_km": 15,
+        "purchase_intent": "owner_occupier",
+        "intent_profile": "owner_occupier",
+        "implied_requirements": []
+      },
+      "listing": {
+        "city": "Kansas City",
+        "state": "Missouri",
+        "zip_code": "64124",
+        "listed_price_usd": 200000,
+        "listed_price_note": "listed price (observation date unknown)",
+        "bedrooms": 5,
+        "bathrooms": 3,
+        "living_area_sqft": 3150,
+        "lot_acres": 0.12,
+        "approx_zip_distance_km": 2.5
+      },
+      "matched_constraints": [
+        "listed price is at or below the budget of $210,000",
+        "has at least 2 bedrooms",
+        "ZIP centroid is within 15 km of the centre of Kansas City, Missouri (approximate ZIP-level distance)"
+      ],
+      "price_model": {
+        "sold_status_estimate_usd": 272600,
+        "listed_vs_estimate_pct": -26.6,
+        "typical_model_error_pct": 18.6,
+        "high_error_segment": true,
+        "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+      },
+      "locality": {
+        "zip_median_listed_usd": 178500,
+        "sold_records_used_for_this_zip": 0,
+        "price_evidence_level": "state"
+      },
+      "largest_price_contributions": [
+        {
+          "feature": "loc_city_med",
+          "contribution_usd": -346400
+        },
+        {
+          "feature": "size_vs_city",
+          "contribution_usd": 244100
+        },
+        {
+          "feature": "loc_zip3_med",
+          "contribution_usd": -115000
+        }
+      ],
+      "ranking": {
+        "strongest_factors": [
+          "Locality fit (ZIP price level against the budget, approximate distance)",
+          "Feature fit (living area, bedrooms, bathrooms)"
+        ]
+      },
+      "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+    },
+    "example_texts": {
+      "Template": "This listing in Kansas City, Missouri (ZIP 64124) has a listed price of $200,000, which is within your budget of $210,000. It has 5 bedrooms, 3 bathrooms and 3,150 sq ft of living area. The price model estimates a sold-status price of $272,600 from 2021-2022 records, so the listed price is 26.6% below that estimate; the estimate has a typical error of 18.6% and is not a verified market value. The estimate is low-confidence for this home, because the model's error is high in this segment. The estimate for this ZIP code rests on 0 sold records. It ranked highly mainly on locality fit and feature fit.",
+      "Grounded LLM": "This home in Kansas City, Missouri, is listed at $200,000, which is within your budget of $210,000. It offers 5 bedrooms, 3 bathrooms, and a living area of 3,150 square feet on a 0.12-acre lot. The property is approximately 2.5 km from the center of Kansas City. The model estimate for a sold-status price, based on 2021\u20132022 records, is $272,600, but this estimate has a typical error of 18.6% and is considered low-confidence for this home. The strongest ranking factors for this listing are its locality fit (ZIP price level against the budget and distance) and its feature fit (living area, bedrooms, bathrooms). No sold records were used for this ZIP code, and the median listed price in the ZIP is $178,500.",
+      "Ungrounded LLM": "This listing is a great match for your request in several ways. While you were looking for a 2-bedroom home, this property offers 5 bedrooms, giving you plenty of extra space for guests, a home office, or future needs. The location is right in Kansas City, Missouri, and the price of $200,000 is comfortably within your $210,000 budget. With more bedrooms than you requested, this home provides excellent value and flexibility for your investment."
+    }
+  },
+  "explanation_auto": {
+    "rows": [
+      {
+        "variant": "Template",
+        "explanations": 50,
+        "faithful_pct": 100.0,
+        "numbers_not_in_evidence": 0,
+        "wrong_room_counts": 0,
+        "wrong_direction": 0,
+        "missing_low_confidence_note": 0,
+        "hallucination_phrases": 0
+      },
+      {
+        "variant": "Grounded LLM",
+        "explanations": 50,
+        "faithful_pct": 96.0,
+        "numbers_not_in_evidence": 0,
+        "wrong_room_counts": 2,
+        "wrong_direction": 0,
+        "missing_low_confidence_note": 0,
+        "hallucination_phrases": 0
+      },
+      {
+        "variant": "Ungrounded LLM",
+        "explanations": 50,
+        "faithful_pct": 34.0,
+        "numbers_not_in_evidence": 0,
+        "wrong_room_counts": 0,
+        "wrong_direction": 0,
+        "missing_low_confidence_note": 8,
+        "hallucination_phrases": 54
+      }
+    ],
+    "hallucination_types": [
+      {
+        "variant": "Template",
+        "hall_schools": 0,
+        "hall_safety or crime": 0,
+        "hall_amenities or services": 0,
+        "hall_market trend or forecast": 0,
+        "hall_value judgement or advice": 0,
+        "hall_neighbourhood character": 0,
+        "hall_condition of the home": 0
+      },
+      {
+        "variant": "Grounded LLM",
+        "hall_schools": 0,
+        "hall_safety or crime": 0,
+        "hall_amenities or services": 0,
+        "hall_market trend or forecast": 0,
+        "hall_value judgement or advice": 0,
+        "hall_neighbourhood character": 0,
+        "hall_condition of the home": 0
+      },
+      {
+        "variant": "Ungrounded LLM",
+        "hall_schools": 6,
+        "hall_safety or crime": 0,
+        "hall_amenities or services": 21,
+        "hall_market trend or forecast": 1,
+        "hall_value judgement or advice": 8,
+        "hall_neighbourhood character": 18,
+        "hall_condition of the home": 0
+      }
+    ],
+    "flagged_examples": 8
+  },
+  "latency": {
+    "stages": [
+      {
+        "stage": "1. Parse the request (LLM call, median of the benchmark)",
+        "seconds": 0.9225000000000001
+      },
+      {
+        "stage": "2. Hard filter over 1,369,937 listings",
+        "seconds": 0.09925119997933507
+      },
+      {
+        "stage": "3. Score components for 759 candidates",
+        "seconds": 0.013877600198611617
+      },
+      {
+        "stage": "4. Rank and apply the per-ZIP cap",
+        "seconds": 0.0015689998399466276
+      },
+      {
+        "stage": "5. Evidence object with SHAP contributions (one listing)",
+        "seconds": 0.24373969994485378
+      },
+      {
+        "stage": "6. Grounded explanation (LLM call, median)",
+        "seconds": 1.454
+      }
+    ],
+    "total_s": 2.734937499962747,
+    "note": "notebook pipeline on one machine; Section 9.2 measures the deployed app"
+  },
+  "human_ratings": {
+    "provided": false,
+    "sheet_items": 50
+  },
+  "human_claims": {
+    "provided": false,
+    "note": "claim-level human labelling replaced by the rubric rating sheet"
+  },
+  "llm_rubric": {
+    "items": 50,
+    "means": {
+      "clarity": 5.0,
+      "usefulness": 4.96,
+      "faithfulness": 5.0,
+      "hallucination": 5.0
+    },
+    "judge_model": "gpt-4o-2024-08-06",
+    "role": "supplement only"
+  },
+  "prototype_artefacts": {
+    "listings": 1369937,
+    "zip_areas": 34387,
+    "megabytes": 181.0,
+    "database": "SQLite (embedded)"
+  },
+  "prototype": {
+    "measured": true,
+    "live": true,
+    "measured_on": "2026-11-29",
+    "queries": 30,
+    "answered": 30,
+    "cold_start_s": 5.480129699921235,
+    "stages": [
+      {
+        "stage": "Whole request, measured by the client over HTTP",
+        "median_s": 3.3885367000475526,
+        "mean_s": 3.4259134699978557,
+        "p95_s": 3.990627439902164,
+        "max_s": 4.241110400063917
+      },
+      {
+        "stage": "Whole pipeline, measured in the app",
+        "median_s": 2.7077091499231756,
+        "mean_s": 2.8391152266568196,
+        "p95_s": 3.4691702900337984,
+        "max_s": 3.956977700116113
+      },
+      {
+        "stage": "1. Parse the request (live LLM call)",
+        "median_s": 1.0509204000700265,
+        "mean_s": 1.0851980699847141,
+        "p95_s": 1.4338801849400622,
+        "max_s": 1.60195879987441
+      },
+      {
+        "stage": "2. Hard filter in the database",
+        "median_s": 0.01959375001024455,
+        "mean_s": 0.02473995335555325,
+        "p95_s": 0.05835711009567603,
+        "max_s": 0.06437220005318522
+      },
+      {
+        "stage": "3. Score components and rank",
+        "median_s": 0.020158950006589293,
+        "mean_s": 0.019020773369508484,
+        "p95_s": 0.02849082010798156,
+        "max_s": 0.030922500183805823
+      },
+      {
+        "stage": "4. Evidence object with SHAP contributions",
+        "median_s": 0.2510565499542281,
+        "mean_s": 0.2470409733010456,
+        "p95_s": 0.32271012484561645,
+        "max_s": 0.3478482998907566
+      },
+      {
+        "stage": "5. Grounded explanation (live LLM call)",
+        "median_s": 1.3819856999907643,
+        "mean_s": 1.4618344500195235,
+        "p95_s": 1.8659559150226408,
+        "max_s": 2.374512700131163
+      }
+    ],
+    "stages_shown": [
+      {
+        "stage": "Whole request, measured by the client over HTTP",
+        "median_s": 3.389,
+        "mean_s": 3.426,
+        "p95_s": 3.991,
+        "max_s": 4.241
+      },
+      {
+        "stage": "Whole pipeline, measured in the app",
+        "median_s": 2.708,
+        "mean_s": 2.839,
+        "p95_s": 3.469,
+        "max_s": 3.957
+      },
+      {
+        "stage": "1. Parse the request (live LLM call)",
+        "median_s": 1.051,
+        "mean_s": 1.085,
+        "p95_s": 1.434,
+        "max_s": 1.602
+      },
+      {
+        "stage": "2. Hard filter in the database",
+        "median_s": 0.02,
+        "mean_s": 0.025,
+        "p95_s": 0.058,
+        "max_s": 0.064
+      },
+      {
+        "stage": "3. Score components and rank",
+        "median_s": 0.02,
+        "mean_s": 0.019,
+        "p95_s": 0.028,
+        "max_s": 0.031
+      },
+      {
+        "stage": "4. Evidence object with SHAP contributions",
+        "median_s": 0.251,
+        "mean_s": 0.247,
+        "p95_s": 0.323,
+        "max_s": 0.348
+      },
+      {
+        "stage": "5. Grounded explanation (live LLM call)",
+        "median_s": 1.382,
+        "mean_s": 1.462,
+        "p95_s": 1.866,
+        "max_s": 2.375
+      }
+    ],
+    "llm_share_of_median_pct": 88.987971621616,
+    "median_candidates": 362.5,
+    "explanation_modes": {
+      "grounded LLM": 50
+    },
+    "parity_compared": 50,
+    "parity_identical_lists": 50,
+    "parity_largest_score_gap": 0.0,
+    "inventory_listings": 1369937,
+    "database": "SQLite (embedded)",
+    "note": "",
+    "machine": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+      "logical_cpus": 16,
+      "python": "3.14.3",
+      "memory_gb": 31.5,
+      "streamlit": "1.67.0"
+    },
+    "method": "30 benchmark requests sent one after another over HTTP to a local Streamlit server through its agent interface, then several simulated users at once; live language-model calls; client wall time per request and per-stage times logged by the app",
+    "concurrency": {
+      "users": 5,
+      "requests": 20,
+      "answered": 20,
+      "median_change": "similar",
+      "rows": [
+        {
+          "setting": "One user at a time",
+          "requests": 30,
+          "median_s": 3.3885367000475526,
+          "mean_s": 3.4259134699978557,
+          "p95_s": 3.990627439902164,
+          "max_s": 4.241110400063917,
+          "pipeline_median_s": 2.7077091499231756,
+          "requests_per_minute": 17.513577189104417
+        },
+        {
+          "setting": "5 users at once",
+          "requests": 20,
+          "median_s": 3.6705029499717057,
+          "mean_s": 3.6074754299479537,
+          "p95_s": 4.158308599947486,
+          "max_s": 4.340469199931249,
+          "pipeline_median_s": 3.118782850098796,
+          "requests_per_minute": 74.9720035802178
+        }
+      ],
+      "rows_shown": [
+        {
+          "setting": "One user at a time",
+          "requests": 30,
+          "median_s": 3.39,
+          "mean_s": 3.43,
+          "p95_s": 3.99,
+          "max_s": 4.24,
+          "pipeline_median_s": 2.71,
+          "requests_per_minute": 17.5
+        },
+        {
+          "setting": "5 users at once",
+          "requests": 20,
+          "median_s": 3.67,
+          "mean_s": 3.61,
+          "p95_s": 4.16,
+          "max_s": 4.34,
+          "pipeline_median_s": 3.12,
+          "requests_per_minute": 75.0
+        }
+      ]
+    }
+  },
+  "remaining_work": [
+    {
+      "item": "Verification of the 96 free-form gold labels (RO2)",
+      "status in this run": "Verified: 2 of 96 queries",
+      "what is still needed": "Fill labelling/gold_label_verification.csv and save it as DataSet/human_labels/gold_label_verification.csv"
+    },
+    {
+      "item": "Queries written by people (RO2)",
+      "status in this run": "Pending",
+      "what is still needed": "Queries with gold slots in DataSet/human_labels/human_queries.csv"
+    },
+    {
+      "item": "Relevance labels from people on the persona sample (RO3)",
+      "status in this run": "Pending: sheet of 100 listings is ready",
+      "what is still needed": "Fill labelling/relevance_human_sample.csv and save it as DataSet/human_labels/relevance_human_sample.csv"
+    },
+    {
+      "item": "Explanation ratings by the author and a second rater (RO4)",
+      "status in this run": "Pending: blind sheet of 50 explanations is ready",
+      "what is still needed": "Each rater fills labelling/explanation_rating_sheet.csv independently and saves it as explanation_ratings_author.csv / explanation_ratings_rater2.csv in DataSet/human_labels"
+    },
+    {
+      "item": "Latency of the deployed prototype",
+      "status in this run": "Measured on a local Streamlit server (app_v2)",
+      "what is still needed": "A test at realistic load"
+    },
+    {
+      "item": "Temporal validation",
+      "status in this run": "Forward-in-time check inside the six-month window (Section 4.11)",
+      "what is still needed": "Sales covering several years"
+    },
+    {
+      "item": "Property type",
+      "status in this run": "Not a constraint: the data has no property-type field; the app says so",
+      "what is still needed": "A dataset that records the property type"
+    }
+  ],
+  "run": {
+    "random_seed": 42,
+    "sample_fraction": null,
+    "analysis_reference_date": "2026-11-11",
+    "figures": [
+      "fig_1_1_raw_missingness",
+      "fig_3_1_price_distribution",
+      "fig_3_2_target_scale",
+      "fig_3_3_structural_fields",
+      "fig_3_4_missingness_by_state",
+      "fig_3_5_spatial_gradient",
+      "fig_3_6_correlation_vif",
+      "fig_3_7_interactions",
+      "fig_3_8_risk_segments",
+      "fig_3_9_coordinates",
+      "fig_4_1_untuned_candidates",
+      "fig_4_2_tuning_convergence",
+      "fig_5_1_model_comparison",
+      "fig_5_2_error_analysis",
+      "fig_5_3_feature_evidence",
+      "fig_6_1_parser_exact_match",
+      "fig_6_2_template_vs_freeform",
+      "fig_8_1_explanation_faithfulness",
+      "fig_9_1_prototype_response_time"
+    ],
+    "tables": [
+      "01_source_profile",
+      "02_raw_schema",
+      "03_raw_numeric_ranges",
+      "04_status_distribution",
+      "05_largest_prices",
+      "06_price_tail_audit",
+      "06b_gazetteer_profile",
+      "07_validation_checks",
+      "08_geographic_coverage",
+      "09_invalid_value_treatment",
+      "10_relisted_properties",
+      "11_missingness_by_status",
+      "11b_any_field_missing_by_status",
+      "12_extreme_price_flags",
+      "13_price_tail_sensitivity",
+      "13b_coordinates_by_status",
+      "14_data_flow",
+      "15_population_summary",
+      "16_price_distribution",
+      "17_structural_fields",
+      "18_prev_sold_date_by_status",
+      "19_missingness_spread_by_state",
+      "20_locality_support",
+      "21_state_profile_sold",
+      "22_state_profile_for_sale",
+      "23_geographic_variance_share",
+      "24_categorical_concentration",
+      "25_correlation_with_price",
+      "26_correlation_matrix",
+      "27_vif",
+      "28_risk_by_price_band",
+      "29_risk_by_zip_volume_tier",
+      "29b_state_metro_centres",
+      "29c_price_by_distance_band",
+      "29d_spatial_correlation",
+      "30_eda_to_modelling_decisions",
+      "31_feature_dictionary",
+      "32_validation_design",
+      "33_baselines",
+      "34_untuned_comparison",
+      "35_untuned_ranking",
+      "36_tuning_search_space_and_best",
+      "37_tuning_protocol",
+      "38_results_all_configurations",
+      "39_tuning_effect",
+      "40_selection_rule_checks",
+      "41_held_out_test_results",
+      "42_state_grouped_transfer_check",
+      "42b_time_ordered_check",
+      "43a_error_by_price_band",
+      "43b_error_by_ZIP_volume_tier",
+      "43c_error_by_locality_evidence_available",
+      "43d_error_by_living_area",
+      "43e_error_by_relisting",
+      "43f_error_by_state",
+      "44_feature_importance",
+      "44b_feature_group_shares",
+      "44c_local_explanation_example",
+      "45_demo_hard_filters",
+      "45b_demo_candidate_cities",
+      "46_demo_locality_ranking",
+      "47_demo_listing_shortlist",
+      "48_quality_checks",
+      "49_query_benchmark",
+      "50_benchmark_categories",
+      "51_parser_scores",
+      "52_parser_slot_scores",
+      "53_parser_exact_match_by_category",
+      "54_ranking_scores",
+      "54b_ranking_scores_std",
+      "56_end_to_end_constraints",
+      "56b_end_to_end_constraints_freeform",
+      "57_explanation_faithfulness",
+      "58_explanation_claims_judged",
+      "59_pipeline_stage_latency",
+      "60_remaining_work",
+      "61_freeform_queries",
+      "62_freeform_parser_scores",
+      "63_freeform_exact_match_by_category",
+      "64_freeform_main_parser_differences",
+      "64b_freeform_verified_scores",
+      "64c_parser_error_analysis",
+      "71_prototype_artefacts",
+      "72_prototype_response_time",
+      "73_prototype_concurrency",
+      "74_tuning_gap",
+      "75_catboost_vs_rf_by_segment",
+      "76_zip_vs_state_grouped",
+      "77_confidence_flag_segments",
+      "78_intent_effects",
+      "79_sensitivity_grid",
+      "80_intent_side_by_side",
+      "81_intent_jaccard_example",
+      "82_intent_jaccard_all_requests",
+      "83_edge_cases",
+      "84_explanation_auto_faithfulness",
+      "85_explanation_hallucination_types",
+      "86_llm_rubric_ratings",
+      "87_persona_definitions"
+    ],
+    "report_figures": [
+      "3.4",
+      "3.5",
+      "3.6",
+      "3.7",
+      "3.8",
+      "3.9",
+      "3.10",
+      "3.11",
+      "3.12",
+      "4.1",
+      "4.2",
+      "4.3",
+      "4.4",
+      "4.5",
+      "4.6",
+      "4.7",
+      "4.8",
+      "4.9",
+      "4.10",
+      "4.11",
+      "4.12",
+      "4.13"
+    ]
+  }
+}

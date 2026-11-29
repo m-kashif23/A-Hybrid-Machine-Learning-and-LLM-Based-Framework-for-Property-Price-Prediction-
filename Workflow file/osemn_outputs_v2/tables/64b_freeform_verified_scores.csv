@@ -1,0 +1,5 @@
+parser,slot_precision,slot_recall,slot_F1,exact_match,schema_valid,clarification_F1,scope_accuracy,median_latency_s,p95_latency_s
+Rules (regular expressions),1.0,0.5833333333333334,0.7368421052631579,0.0,1.0,0.0,1.0,,
+"LLM gpt-4.1-2025-04-14, strict schema",1.0,0.9166666666666666,0.9565217391304348,0.5,1.0,0.0,1.0,2.427,2.463
+"LLM gpt-4.1-mini-2025-04-14, strict schema",1.0,0.9166666666666666,0.9565217391304348,0.5,1.0,0.0,1.0,0.9984999999999999,0.99895
+"LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",0.9166666666666666,0.9166666666666666,0.9166666666666666,0.5,1.0,0.0,1.0,1.4935,1.61365

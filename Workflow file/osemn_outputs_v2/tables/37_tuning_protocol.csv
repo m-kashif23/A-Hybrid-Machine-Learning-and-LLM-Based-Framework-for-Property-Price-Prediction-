@@ -1,0 +1,3 @@
+model,search_method,objective,inner_folds,trials_per_search,searches,total_model_fits_in_search,rows_per_search,mean_best_inner_RMSE,final_best_inner_RMSE
+CatBoost,Bayesian optimisation (Optuna TPE sampler),"mean inner-fold RMSE in USD, target treatment: raw",3 folds grouped by ZIP code,12,5 nested (one per outer fold) + 1 final,216,80000,359415.2842661849,350692.00730452314
+Random Forest,Bayesian optimisation (Optuna TPE sampler),"mean inner-fold RMSE in USD, target treatment: raw",3 folds grouped by ZIP code,12,5 nested (one per outer fold) + 1 final,216,80000,368951.5262871251,353896.0090735522

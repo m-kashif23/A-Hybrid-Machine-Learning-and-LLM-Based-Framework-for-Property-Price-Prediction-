@@ -1,0 +1,5 @@
+hard filter,listings remaining
+for-sale inventory with a plausible asking price,1369937
+"ZIP centroid within 15 km of the centre of Seattle, Washington (a listing with an unresolved ZIP code never passes)",2268
+"asking price <= $900,000",1204
+bedrooms >= 3 (missing never counts as satisfied; 133 listings with unknown bedrooms set aside),425

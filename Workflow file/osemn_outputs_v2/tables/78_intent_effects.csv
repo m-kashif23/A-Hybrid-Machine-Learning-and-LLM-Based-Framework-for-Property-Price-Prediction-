@@ -1,0 +1,5 @@
+intent profile,benchmark_fit,feature_fit,locality_fit,confidence,space_fit,added filter,summary
+unspecified,0.35,0.3,0.2,0.15,0.0,none,Declared base weights; no filter added.
+owner_occupier,0.2,0.3,0.35,0.15,0.0,none,"Own stay: more weight on locality fit (distance and ZIP price level), less on the price gap."
+family,0.2,0.2,0.25,0.15,0.2,bed >= 3 if no count given,"Own stay with a family: at least 3 bedrooms when the request gives no bedroom count, plus a space component (living area and lot size)."
+investment,0.45,0.15,0.15,0.25,0.0,none,Investment: more weight on the listed price against the model estimate and on data confidence; a listing in a high-error segment gains nothing from being below the estimate.

@@ -1,0 +1,7 @@
+stage,seconds
+"1. Parse the request (LLM call, median of the benchmark)",0.9225000000000001
+"2. Hard filter over 1,369,937 listings",0.09925119997933507
+3. Score components for 759 candidates,0.013877600198611617
+4. Rank and apply the per-ZIP cap,0.0015689998399466276
+5. Evidence object with SHAP contributions (one listing),0.24373969994485378
+"6. Grounded explanation (LLM call, median)",1.454

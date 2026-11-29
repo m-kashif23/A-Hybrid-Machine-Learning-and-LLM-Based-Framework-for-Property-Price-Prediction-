@@ -1,0 +1,53 @@
+state,city,records,latitude,longitude
+Texas,Houston,12901,29.768297,-95.426101
+Arizona,Tucson,5960,32.246222,-110.935368
+Illinois,Chicago,5542,41.921042,-87.663076
+California,San Diego,5043,32.765244,-117.127814
+North Carolina,Charlotte,5022,35.218774,-80.818019
+Florida,Jacksonville,4817,30.291014,-81.621158
+Missouri,Saint Louis,4488,38.611128,-90.294432
+New York,New York City,4375,40.745182,-73.971269
+Washington,Seattle,4175,47.634441,-122.33471
+District Of Columbia,Washington,3702,38.910353,-77.022991
+Maryland,Baltimore,3690,39.315031,-76.601451
+Oregon,Portland,3460,45.531124,-122.644031
+Georgia,Atlanta,3450,33.78814,-84.385837
+New Mexico,Albuquerque,3275,35.108194,-106.60982
+Virginia,Richmond,3116,37.549349,-77.467429
+Oklahoma,Oklahoma City,2928,35.482265,-97.572972
+Wisconsin,Milwaukee,2492,43.073857,-87.968096
+Massachusetts,Boston,2311,42.335301,-71.075046
+Pennsylvania,Philadelphia,2232,39.989223,-75.151475
+Minnesota,Minneapolis,2115,44.949373,-93.270208
+Nevada,Reno,1874,39.510332500000004,-119.826268
+Ohio,Cleveland,1815,41.457782,-81.698357
+Iowa,Des Moines,1461,41.608629,-93.619184
+Tennessee,Knoxville,1312,35.977299,-83.984687
+Alabama,Birmingham,1299,33.518381,-86.770115
+South Carolina,Greenville,1156,34.830934,-82.380192
+Kentucky,Lexington,984,38.005828,-84.483191
+Delaware,Wilmington,946,39.74521,-75.563298
+Louisiana,Shreveport,843,32.455146,-93.736285
+Idaho,Nampa,801,43.586036,-116.604299
+Michigan,Lansing,673,42.725239,-84.570887
+Rhode Island,Providence,639,41.819233,-71.436294
+Colorado,Fort Collins,555,40.527358,-105.041438
+Arkansas,Bella Vista,535,36.467146,-94.304915
+Kansas,Manhattan,402,39.139945,-96.528718
+West Virginia,Morgantown,376,39.634091,-79.945502
+Utah,Park City,361,40.746854,-111.532877
+Montana,Great Falls,301,47.511227,-111.300456
+New Jersey,Trenton,294,40.225833,-74.740319
+Mississippi,Tupelo,258,34.222629,-88.774588
+Puerto Rico,San Juan,113,18.452271,-66.056338
+Virgin Islands,Christiansted,109,17.736627,-64.708215
+Hawaii,Kihei,90,20.727291,-156.440699
+Indiana,Tell City,31,38.036352,-86.693738
+Nebraska,Lincoln,26,40.78401,-96.654255
+Connecticut,Enfield,20,41.983993,-72.555553
+New Hampshire,Salem,11,42.788267,-71.221725
+Wyoming,Thermopolis,11,43.717103,-108.475221
+South Dakota,Vermillion,10,42.844619,-96.986388
+North Dakota,Fessenden,3,47.667399,-99.568378
+Vermont,Stamford,3,42.80825,-73.076331
+Maine,Wells,2,43.331432,-70.645586

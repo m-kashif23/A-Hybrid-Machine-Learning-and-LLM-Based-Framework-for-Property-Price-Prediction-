@@ -1,0 +1,7 @@
+category,queries,distinct_texts,needs_clarification,out_of_scope,example
+canonical,60,60,0,0,"Find a four-bedroom condo under $1,225,000 within 20 km of downtown Miami, FL to rent out to tenants."
+paraphrase,60,60,0,0,"Show me apartment listings in ZIP code 32092 priced between $775,000 and $1,325,000 with 1 or more bedrooms and at least 3 bathrooms as our first home."
+colloquial,60,60,0,0,"need a 5 bed 1 bath apartment in miami beach fl, cant go over 850k for my family"
+missing location,60,60,60,0,"Find a five-bedroom apartment with at least 3 bathrooms under $350,000 within 5 km of downtown."
+conflicting constraints,60,60,60,0,"I want a 5-bedroom home with at least 3 bathrooms in Conroe, TX. I will spend at least $450,000 but no more than $400,000."
+out of scope,60,60,0,60,Can you recommend a good real estate lawyer?

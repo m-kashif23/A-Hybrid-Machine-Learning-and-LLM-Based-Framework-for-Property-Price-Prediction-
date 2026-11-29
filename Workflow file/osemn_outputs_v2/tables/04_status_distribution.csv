@@ -1,0 +1,4 @@
+status,records,share_pct,meaning_of_price,use_in_this_project,raw_median_price
+for_sale,1389306,62.4,asking (listing) price,recommendation inventory: filtered and ranked on observed asking price,305000.0
+sold,812009,36.47,"sold price - the RO1 target, labelled a sold-status price proxy",trains and tests the price model,344900.0
+ready_to_build,25067,1.13,no concrete price for an existing home,excluded,454209.5

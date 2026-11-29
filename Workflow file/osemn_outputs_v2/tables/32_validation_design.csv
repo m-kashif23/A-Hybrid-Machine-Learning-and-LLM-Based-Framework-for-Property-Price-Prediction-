@@ -1,0 +1,8 @@
+partition,records,zip_codes,property_groups,median_price,locality_from_city_pct,locality_from_zip3_pct,locality_from_state_or_global_pct
+development (model comparison and tuning),641922,15756,640805,349000.0,,,
+held-out test (opened after selection),166639,3939,166380,330000.0,,,
+outer fold 1 (held-out part),128385,3151,128181,349900.0,54.3,45.2,0.6
+outer fold 2 (held-out part),128385,3152,128182,340000.0,51.8,47.6,0.6
+outer fold 3 (held-out part),128384,3151,128199,359500.0,51.8,47.5,0.8
+outer fold 4 (held-out part),128384,3151,128070,345000.0,52.8,46.8,0.4
+outer fold 5 (held-out part),128384,3151,128173,340000.0,50.1,49.4,0.5
