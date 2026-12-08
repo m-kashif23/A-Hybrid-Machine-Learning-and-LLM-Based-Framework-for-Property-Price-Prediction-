@@ -1,5 +1,3 @@
 query_id,category,text,differences
 H004,complete request,"Anything for sale in ZIP 33125 for under $350,000? I would like to have at least one bedroom.","state: gold None, returned 'Florida'"
 H010,city without state,"I would like to purchase a house in Phoenix to rent. A minimum of 4 bedrooms, a max distance of 10 km from the center of the city and a price of no more than $550,000.","state: gold None, returned 'Arizona'"
-H022,complete request,"Can you find an apartment to buy in Boca Raton, Florida, ZIP 33432? I don't need more than one bedroom and I have $310,000 to spend.","bed_min: gold 1.0, returned None"
-H028,city without state,"Are there any homes you can buy in the vicinity (5 miles) of Melbourne? I'm looking for at least 3 bedrooms with a price of up to $375,000.","needs_clarification: gold False, returned True"

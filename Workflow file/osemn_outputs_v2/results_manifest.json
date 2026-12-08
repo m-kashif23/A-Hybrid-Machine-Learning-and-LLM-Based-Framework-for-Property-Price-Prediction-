@@ -984,7 +984,7 @@
         }
       ],
       "fold_inner_rmse": [
-        385038.9232225129,
+        385038.92322251276,
         355105.3953106394,
         344419.60296743416,
         365882.7281944707,
@@ -1050,7 +1050,7 @@
       "MdAPE": 32.1356,
       "RMSE_fold_sd": 46651.4893,
       "MAE_fold_sd": 7891.5135,
-      "fit_seconds_per_fold": 1.0628,
+      "fit_seconds_per_fold": 0.9971,
       "complexity": 2,
       "rank_by_RMSE": 18
     },
@@ -1066,7 +1066,7 @@
       "MdAPE": 21.4499,
       "RMSE_fold_sd": 42489.3743,
       "MAE_fold_sd": 8995.2397,
-      "fit_seconds_per_fold": 1.1523,
+      "fit_seconds_per_fold": 1.1001,
       "complexity": 2,
       "rank_by_RMSE": 17
     },
@@ -1082,7 +1082,7 @@
       "MdAPE": 23.9213,
       "RMSE_fold_sd": 38783.7905,
       "MAE_fold_sd": 8144.389,
-      "fit_seconds_per_fold": 1.1523,
+      "fit_seconds_per_fold": 1.1001,
       "complexity": 2,
       "rank_by_RMSE": 16
     },
@@ -1098,7 +1098,7 @@
       "MdAPE": 18.269,
       "RMSE_fold_sd": 30616.2322,
       "MAE_fold_sd": 6238.3524,
-      "fit_seconds_per_fold": 32.747,
+      "fit_seconds_per_fold": 25.452,
       "complexity": 3,
       "rank_by_RMSE": 6
     },
@@ -1114,7 +1114,7 @@
       "MdAPE": 17.5518,
       "RMSE_fold_sd": 34357.7633,
       "MAE_fold_sd": 6808.1038,
-      "fit_seconds_per_fold": 31.2897,
+      "fit_seconds_per_fold": 21.963,
       "complexity": 3,
       "rank_by_RMSE": 15
     },
@@ -1130,7 +1130,7 @@
       "MdAPE": 18.1007,
       "RMSE_fold_sd": 33072.5625,
       "MAE_fold_sd": 6608.0651,
-      "fit_seconds_per_fold": 31.2897,
+      "fit_seconds_per_fold": 21.963,
       "complexity": 3,
       "rank_by_RMSE": 12
     },
@@ -1146,7 +1146,7 @@
       "MdAPE": 20.0903,
       "RMSE_fold_sd": 27845.9284,
       "MAE_fold_sd": 5696.156,
-      "fit_seconds_per_fold": 3.6764,
+      "fit_seconds_per_fold": 1.8401,
       "complexity": 3,
       "rank_by_RMSE": 9
     },
@@ -1162,7 +1162,7 @@
       "MdAPE": 18.9431,
       "RMSE_fold_sd": 31009.564,
       "MAE_fold_sd": 7074.5471,
-      "fit_seconds_per_fold": 3.0995,
+      "fit_seconds_per_fold": 2.1684,
       "complexity": 3,
       "rank_by_RMSE": 14
     },
@@ -1178,7 +1178,7 @@
       "MdAPE": 19.9188,
       "RMSE_fold_sd": 30271.4022,
       "MAE_fold_sd": 7377.6049,
-      "fit_seconds_per_fold": 3.0995,
+      "fit_seconds_per_fold": 2.1684,
       "complexity": 3,
       "rank_by_RMSE": 11
     },
@@ -1194,7 +1194,7 @@
       "MdAPE": 19.4082,
       "RMSE_fold_sd": 25516.417,
       "MAE_fold_sd": 5196.476,
-      "fit_seconds_per_fold": 36.626,
+      "fit_seconds_per_fold": 32.1534,
       "complexity": 3,
       "rank_by_RMSE": 1
     },
@@ -1210,7 +1210,7 @@
       "MdAPE": 18.0806,
       "RMSE_fold_sd": 30394.6458,
       "MAE_fold_sd": 6831.2752,
-      "fit_seconds_per_fold": 38.1128,
+      "fit_seconds_per_fold": 32.5869,
       "complexity": 3,
       "rank_by_RMSE": 7
     },
@@ -1226,7 +1226,7 @@
       "MdAPE": 19.0348,
       "RMSE_fold_sd": 28962.5599,
       "MAE_fold_sd": 6518.7947,
-      "fit_seconds_per_fold": 38.1128,
+      "fit_seconds_per_fold": 32.5869,
       "complexity": 3,
       "rank_by_RMSE": 4
     },
@@ -1242,7 +1242,7 @@
       "MdAPE": 19.5162,
       "RMSE_fold_sd": 26589.2661,
       "MAE_fold_sd": 5870.9715,
-      "fit_seconds_per_fold": 32.5711,
+      "fit_seconds_per_fold": 29.4466,
       "complexity": 4,
       "rank_by_RMSE": 2
     },
@@ -1258,7 +1258,7 @@
       "MdAPE": 18.0692,
       "RMSE_fold_sd": 30233.3799,
       "MAE_fold_sd": 7074.1012,
-      "fit_seconds_per_fold": 33.7317,
+      "fit_seconds_per_fold": 31.0048,
       "complexity": 4,
       "rank_by_RMSE": 8
     },
@@ -1274,7 +1274,7 @@
       "MdAPE": 19.0079,
       "RMSE_fold_sd": 29211.1669,
       "MAE_fold_sd": 7340.2775,
-      "fit_seconds_per_fold": 33.7317,
+      "fit_seconds_per_fold": 31.0048,
       "complexity": 4,
       "rank_by_RMSE": 5
     },
@@ -1290,7 +1290,7 @@
       "MdAPE": 18.3825,
       "RMSE_fold_sd": 30232.8638,
       "MAE_fold_sd": 6161.5465,
-      "fit_seconds_per_fold": 68.0188,
+      "fit_seconds_per_fold": 49.7519,
       "complexity": 4,
       "rank_by_RMSE": 3
     },
@@ -1306,7 +1306,7 @@
       "MdAPE": 17.5905,
       "RMSE_fold_sd": 33353.5431,
       "MAE_fold_sd": 6448.3312,
-      "fit_seconds_per_fold": 64.8463,
+      "fit_seconds_per_fold": 47.3297,
       "complexity": 4,
       "rank_by_RMSE": 13
     },
@@ -1322,7 +1322,7 @@
       "MdAPE": 17.962,
       "RMSE_fold_sd": 32394.0364,
       "MAE_fold_sd": 6159.3875,
-      "fit_seconds_per_fold": 64.8463,
+      "fit_seconds_per_fold": 47.3297,
       "complexity": 4,
       "rank_by_RMSE": 10
     }
@@ -2681,12 +2681,12 @@
         "model": "Random Forest",
         "configuration": "Random Forest (tuned) | raw",
         "stage": "tuned",
-        "inner_tuning_RMSE": 368951.5262871251,
-        "outer_CV_RMSE": 333747.1822813183,
+        "inner_tuning_RMSE": 368951.526287125,
+        "outer_CV_RMSE": 333747.18228131835,
         "test_RMSE": 315864.8877725431,
         "outer_CV_MAE": 127179.20228153448,
         "test_MAE": 114460.53152921518,
-        "test_vs_CV_pct": -5.358036099823016
+        "test_vs_CV_pct": -5.358036099823038
       }
     ],
     "catboost_default_params": {
@@ -2762,10 +2762,10 @@
         "configuration": "Random Forest (tuned) | log1p",
         "segment": "<100k",
         "records": 16156,
-        "MAE": 44980.02306888824,
-        "RMSE": 77131.58428401989,
-        "MdAPE": 54.28091720834215,
-        "mean_signed_error": 38819.792215981455
+        "MAE": 44980.02306888823,
+        "RMSE": 77131.58428401977,
+        "MdAPE": 54.280917208342025,
+        "mean_signed_error": 38819.79221598145
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2774,8 +2774,8 @@
         "records": 106682,
         "MAE": 58738.61879344807,
         "RMSE": 86468.66568236882,
-        "MdAPE": 15.165307039641826,
-        "mean_signed_error": 4601.584948754882
+        "MdAPE": 15.165307039641934,
+        "mean_signed_error": 4601.584948754901
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2783,9 +2783,9 @@
         "segment": "500k-1M",
         "records": 33128,
         "MAE": 130999.03058956862,
-        "RMSE": 186219.06478037944,
-        "MdAPE": 13.94323736664205,
-        "mean_signed_error": -34778.535303707824
+        "RMSE": 186219.0647803794,
+        "MdAPE": 13.943237366641975,
+        "mean_signed_error": -34778.53530370784
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2794,8 +2794,8 @@
         "records": 10673,
         "MAE": 645851.5265410088,
         "RMSE": 1225739.847095088,
-        "MdAPE": 22.383048079389603,
-        "mean_signed_error": -486199.31345609203
+        "MdAPE": 22.383048079389383,
+        "mean_signed_error": -486199.31345609215
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -3509,12 +3509,12 @@
     "scores": [
       {
         "parser": "Rules (regular expressions)",
-        "slot_precision": 0.98,
-        "slot_recall": 0.6405228758169934,
-        "slot_F1": 0.7747035573122529,
+        "slot_precision": 0.97,
+        "slot_recall": 0.6381578947368421,
+        "slot_F1": 0.7698412698412698,
         "exact_match": 0.13333333333333333,
         "schema_valid": 1.0,
-        "clarification_F1": 0.42105263157894735,
+        "clarification_F1": 0.5,
         "scope_accuracy": 0.9333333333333333,
         "median_latency_s": null,
         "p95_latency_s": null
@@ -3522,11 +3522,11 @@
       {
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
         "slot_precision": 0.987012987012987,
-        "slot_recall": 0.9934640522875817,
-        "slot_F1": 0.990228013029316,
-        "exact_match": 0.8666666666666667,
+        "slot_recall": 1.0,
+        "slot_F1": 0.9934640522875817,
+        "exact_match": 0.9333333333333333,
         "schema_valid": 1.0,
-        "clarification_F1": 0.923076923076923,
+        "clarification_F1": 1.0,
         "scope_accuracy": 1.0,
         "median_latency_s": 1.1675,
         "p95_latency_s": 2.66185
@@ -3534,11 +3534,11 @@
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
         "slot_precision": 0.95,
-        "slot_recall": 0.9934640522875817,
-        "slot_F1": 0.9712460063897763,
-        "exact_match": 0.7666666666666667,
+        "slot_recall": 1.0,
+        "slot_F1": 0.9743589743589743,
+        "exact_match": 0.8333333333333334,
         "schema_valid": 1.0,
-        "clarification_F1": 0.8333333333333334,
+        "clarification_F1": 0.923076923076923,
         "scope_accuracy": 1.0,
         "median_latency_s": 1.5419999999999998,
         "p95_latency_s": 1.66975
@@ -3546,11 +3546,11 @@
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
         "slot_precision": 0.8994082840236687,
-        "slot_recall": 0.9934640522875817,
-        "slot_F1": 0.9440993788819876,
-        "exact_match": 0.5,
+        "slot_recall": 1.0,
+        "slot_F1": 0.9470404984423676,
+        "exact_match": 0.5666666666666667,
         "schema_valid": 1.0,
-        "clarification_F1": 0.8333333333333334,
+        "clarification_F1": 0.923076923076923,
         "scope_accuracy": 1.0,
         "median_latency_s": 1.8155000000000001,
         "p95_latency_s": 2.0632
@@ -3559,10 +3559,10 @@
     "scores_shown": [
       {
         "parser": "Rules (regular expressions)",
-        "slot_precision": 0.98,
-        "slot_recall": 0.641,
-        "slot_F1": 0.775,
-        "clarification_F1": 0.421,
+        "slot_precision": 0.97,
+        "slot_recall": 0.638,
+        "slot_F1": 0.77,
+        "clarification_F1": 0.5,
         "median_latency_s": null,
         "p95_latency_s": null,
         "exact_match_pct": 13.3,
@@ -3572,41 +3572,41 @@
       {
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
         "slot_precision": 0.987,
-        "slot_recall": 0.993,
-        "slot_F1": 0.99,
-        "clarification_F1": 0.923,
+        "slot_recall": 1.0,
+        "slot_F1": 0.993,
+        "clarification_F1": 1.0,
         "median_latency_s": 1.17,
         "p95_latency_s": 2.66,
-        "exact_match_pct": 86.7,
+        "exact_match_pct": 93.3,
         "schema_valid_pct": 100.0,
         "scope_accuracy_pct": 100.0
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
         "slot_precision": 0.95,
-        "slot_recall": 0.993,
-        "slot_F1": 0.971,
-        "clarification_F1": 0.833,
+        "slot_recall": 1.0,
+        "slot_F1": 0.974,
+        "clarification_F1": 0.923,
         "median_latency_s": 1.54,
         "p95_latency_s": 1.67,
-        "exact_match_pct": 76.7,
+        "exact_match_pct": 83.3,
         "schema_valid_pct": 100.0,
         "scope_accuracy_pct": 100.0
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
         "slot_precision": 0.899,
-        "slot_recall": 0.993,
-        "slot_F1": 0.944,
-        "clarification_F1": 0.833,
+        "slot_recall": 1.0,
+        "slot_F1": 0.947,
+        "clarification_F1": 0.923,
         "median_latency_s": 1.82,
         "p95_latency_s": 2.06,
-        "exact_match_pct": 50.0,
+        "exact_match_pct": 56.7,
         "schema_valid_pct": 100.0,
         "scope_accuracy_pct": 100.0
       }
     ],
-    "main_parser_differences": 4
+    "main_parser_differences": 2
   },
   "freeform_verified": {
     "verified": 96,
@@ -4583,7 +4583,8 @@
         "distinct_zip_codes": 4.097222222222222,
         "intra_list_diversity": 1.979911316780089
       }
-    ]
+    ],
+    "setup": "base weights with the intent profiles switched off (the declared set equals the 'Proposed, base weights (no intent profile)' ablation, not the full ranker)"
   },
   "intent_effect": {
     "example": {
@@ -4761,6 +4762,7 @@
   "labelling_sheets": {
     "relevance_listings": 100,
     "explanations": 50,
+    "explanations_round2": 50,
     "gold_label_queries": 0
   },
   "edge_cases": [
@@ -5034,26 +5036,26 @@
       },
       {
         "stage": "2. Hard filter over 1,369,937 listings",
-        "seconds": 0.1079118000343442
+        "seconds": 0.0861287999432534
       },
       {
         "stage": "3. Score components for 759 candidates",
-        "seconds": 0.014504100196063519
+        "seconds": 0.012004700023680925
       },
       {
         "stage": "4. Rank and apply the per-ZIP cap",
-        "seconds": 0.001894799992442131
+        "seconds": 0.0022112999577075243
       },
       {
         "stage": "5. Evidence object with SHAP contributions (one listing)",
-        "seconds": 0.26564059988595545
+        "seconds": 0.28212089999578893
       },
       {
         "stage": "6. Grounded explanation (LLM call, median)",
         "seconds": 1.454
       }
     ],
-    "total_s": 2.7664513001088054,
+    "total_s": 2.758965699920431,
     "note": "notebook pipeline on one machine; Section 9.2 measures the deployed app"
   },
   "human_ratings": {
@@ -5153,6 +5155,89 @@
         "4": 0,
         "5": 50
       }
+    },
+    "round2_rated": 50,
+    "round2_means": {
+      "clarity": 5.0,
+      "usefulness": 4.78,
+      "faithfulness": 4.54,
+      "hallucination": 4.54
+    },
+    "round2_distribution": {
+      "clarity": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 50
+      },
+      "usefulness": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 11,
+        "5": 39
+      },
+      "faithfulness": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 19,
+        "5": 29
+      },
+      "hallucination": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 19,
+        "5": 29
+      }
+    },
+    "rounds_both": 50,
+    "round_agreement": {
+      "clarity": {
+        "weighted_kappa": 0.0,
+        "exact_pct": 2.0,
+        "within_one_pct": 100.0
+      },
+      "usefulness": {
+        "weighted_kappa": 0.1821561338289962,
+        "exact_pct": 12.0,
+        "within_one_pct": 100.0
+      },
+      "faithfulness": {
+        "weighted_kappa": 0.22766957689724643,
+        "exact_pct": 44.0,
+        "within_one_pct": 88.0
+      },
+      "hallucination": {
+        "weighted_kappa": 0.24480805538074268,
+        "exact_pct": 46.0,
+        "within_one_pct": 86.0
+      }
+    },
+    "round2_kind": "the same author rating the same explanations again, with the full evidence object",
+    "llm_vs_round2_agreement": {
+      "clarity": {
+        "weighted_kappa": null,
+        "exact_pct": 100.0,
+        "within_one_pct": 100.0
+      },
+      "usefulness": {
+        "weighted_kappa": 0.25742574257425743,
+        "exact_pct": 82.0,
+        "within_one_pct": 100.0
+      },
+      "faithfulness": {
+        "weighted_kappa": 0.0,
+        "exact_pct": 57.99999999999999,
+        "within_one_pct": 96.0
+      },
+      "hallucination": {
+        "weighted_kappa": 0.0,
+        "exact_pct": 57.99999999999999,
+        "within_one_pct": 96.0
+      }
     }
   },
   "human_claims": {
@@ -5178,7 +5263,7 @@
   },
   "prototype": {
     "measured": true,
-    "live": true,
+    "live": false,
     "measured_on": "2026-12-08",
     "queries": 30,
     "answered": 30,
@@ -5295,7 +5380,7 @@
     "parity_largest_score_gap": 0.0,
     "inventory_listings": 1369937,
     "database": "SQLite (embedded)",
-    "note": "",
+    "note": "showing the last recorded live measurement",
     "machine": {
       "os": "Windows-11-10.0.26300-SP0",
       "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
@@ -5373,9 +5458,9 @@
       "what is still needed": "Fill labelling/relevance_human_sample.csv and save it as DataSet/human_labels/relevance_human_sample.csv"
     },
     {
-      "item": "Explanation ratings by the author and a second rater (RO4)",
-      "status in this run": "Author only",
-      "what is still needed": "Each rater fills labelling/explanation_rating_sheet.csv independently and saves it as explanation_ratings_author.csv / explanation_ratings_rater2.csv in DataSet/human_labels"
+      "item": "Explanation ratings by the author, two rounds (RO4)",
+      "status in this run": "Both rounds rated",
+      "what is still needed": "One rater, the author: labelling/explanation_rating_sheet.csv saved as explanation_ratings_author.csv, then labelling/explanation_rating_sheet_round2.csv saved as explanation_ratings_author_round2.csv in DataSet/human_labels; no second rater"
     },
     {
       "item": "Latency of the deployed prototype",

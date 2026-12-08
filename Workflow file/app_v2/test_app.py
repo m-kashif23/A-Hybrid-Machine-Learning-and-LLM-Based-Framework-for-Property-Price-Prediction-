@@ -221,3 +221,16 @@ def test_no_match_diagnosis_tells_conflict_from_no_suitable():
     assert conflict["kind"] == "conflict" and conflict["suggestions"]
     none = core.diagnose_no_match({"bed_min": 99}, search)
     assert none["kind"] == "no_suitable" and len(none["alternatives"]) > 0
+
+
+def test_limits_the_schema_cannot_hold_are_reported_not_applied():
+    said = core.unsupported_limits("Can you find an apartment to buy in Boca Raton, Florida, ZIP 33432? "
+                                   "I don't need more than one bedroom and I have $310,000 to spend.")
+    assert said == ["a maximum number of rooms"]
+    assert core.unsupported_limits("Houses in Dallas, Texas with a pool and a big yard, at least 4 bedrooms") == [
+        "a pool", "a yard or garden"]
+    for fine in ("townhouse 3 bed 2 bath max 475k", "want 3 beds min 2 bath", "a condo in Miami Beach, FL", None):
+        assert core.unsupported_limits(fine) == []
+    flags = services.Prototype.constraint_flags({"city": "Boca Raton", "budget_max": 310000.0}, text="no more than 2 bedrooms")
+    assert flags["not applied"].endswith("no field for a maximum number of rooms")
+    assert "not applied" not in services.Prototype.constraint_flags({"city": "Boca Raton"}, text="at least 2 bedrooms")

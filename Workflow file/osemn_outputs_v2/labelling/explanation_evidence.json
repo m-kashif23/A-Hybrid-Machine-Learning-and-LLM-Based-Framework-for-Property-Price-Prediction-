@@ -1,0 +1,3053 @@
+{
+ "E01": {
+  "request": {
+   "place": "New York, New York",
+   "budget_max_usd": 995000,
+   "bedrooms_min": 1,
+   "distance_limit_km": 5,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "New York City",
+   "state": "New York",
+   "zip_code": "10022",
+   "listed_price_usd": 600000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "living_area_sqft": 3300,
+   "lot_acres": null,
+   "approx_zip_distance_km": 0.4
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $995,000",
+   "has at least 1 bedrooms",
+   "ZIP centroid is within 5 km of the centre of New York, New York (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 7748900,
+   "listed_vs_estimate_pct": -92.3,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 1059000,
+   "sold_records_used_for_this_zip": 183,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 1832000
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 1322600
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 894100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E02": {
+  "request": {
+   "place": "Atlanta, Georgia",
+   "budget_max_usd": 430000,
+   "bedrooms_min": 2,
+   "distance_limit_km": null,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Atlanta",
+   "state": "Georgia",
+   "zip_code": "30318",
+   "listed_price_usd": 325000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 6,
+   "bathrooms": 6,
+   "living_area_sqft": 2772,
+   "lot_acres": 0.81,
+   "approx_zip_distance_km": 5.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $430,000",
+   "has at least 2 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 888000,
+   "listed_vs_estimate_pct": -63.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 399900,
+   "sold_records_used_for_this_zip": 227,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "bath",
+    "contribution_usd": 352800
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 109000
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": 95900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E03": {
+  "request": {
+   "place": "Palm Bay, Florida",
+   "budget_max_usd": 810000,
+   "bedrooms_min": 4,
+   "distance_limit_km": 20,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Palm Bay",
+   "state": "Florida",
+   "zip_code": "32907",
+   "listed_price_usd": 470000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 6,
+   "bathrooms": 5,
+   "living_area_sqft": 3926,
+   "lot_acres": 0.24,
+   "approx_zip_distance_km": 7.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $810,000",
+   "has at least 4 bedrooms",
+   "has at least 3 bathrooms",
+   "ZIP centroid is within 20 km of the centre of Palm Bay, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 558500,
+   "listed_vs_estimate_pct": -15.8,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 269900,
+   "sold_records_used_for_this_zip": 422,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 284300
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -211300
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 201000
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E04": {
+  "request": {
+   "place": "Memphis, Tennessee",
+   "budget_max_usd": 25000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Memphis",
+   "state": "Tennessee",
+   "zip_code": "38106",
+   "listed_price_usd": 19900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 2,
+   "living_area_sqft": null,
+   "lot_acres": 0.13,
+   "approx_zip_distance_km": 7.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $25,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Memphis, Tennessee (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 176900,
+   "listed_vs_estimate_pct": -88.8,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 64950,
+   "sold_records_used_for_this_zip": 0,
+   "price_evidence_level": "state"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -125500
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -82500
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": -62100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E05": {
+  "request": {
+   "place": "Dallas, Texas",
+   "budget_max_usd": 1050000,
+   "bedrooms_min": 5,
+   "distance_limit_km": 30,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Dallas",
+   "state": "Texas",
+   "zip_code": "75231",
+   "listed_price_usd": 1035000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 14,
+   "bathrooms": 15,
+   "living_area_sqft": 9790,
+   "lot_acres": 8.07,
+   "approx_zip_distance_km": 6.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $1,050,000",
+   "has at least 5 bedrooms",
+   "has at least 3 bathrooms",
+   "ZIP centroid is within 30 km of the centre of Dallas, Texas (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 3165200,
+   "listed_vs_estimate_pct": -67.3,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 599900,
+   "sold_records_used_for_this_zip": 121,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "bath",
+    "contribution_usd": 1007900
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 919500
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": 723500
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E06": {
+  "request": {
+   "place": "Myrtle Beach, South Carolina",
+   "budget_max_usd": 125000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Myrtle Beach",
+   "state": "South Carolina",
+   "zip_code": "29577",
+   "listed_price_usd": 109900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "living_area_sqft": 1782,
+   "lot_acres": null,
+   "approx_zip_distance_km": 0.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $125,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Myrtle Beach, South Carolina (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 376700,
+   "listed_vs_estimate_pct": -70.8,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 275000,
+   "sold_records_used_for_this_zip": 19,
+   "price_evidence_level": "city"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -264800
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": -97000
+   },
+   {
+    "feature": "loc_zip3_med",
+    "contribution_usd": -81900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E07": {
+  "request": {
+   "place": "Fort Worth, Texas",
+   "budget_max_usd": 310000,
+   "bedrooms_min": 1,
+   "distance_limit_km": null,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Fort Worth",
+   "state": "Texas",
+   "zip_code": "76104",
+   "listed_price_usd": 230000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 3,
+   "living_area_sqft": 2688,
+   "lot_acres": 0.14,
+   "approx_zip_distance_km": 6.0
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $310,000",
+   "has at least 1 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 504800,
+   "listed_vs_estimate_pct": -54.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 230000,
+   "sold_records_used_for_this_zip": 127,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -186200
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 182300
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -127100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E08": {
+  "request": {
+   "place": "Philadelphia, Pennsylvania",
+   "budget_max_usd": 400000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 20,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Philadelphia",
+   "state": "Pennsylvania",
+   "zip_code": "19121",
+   "listed_price_usd": 380000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 6,
+   "bathrooms": 5,
+   "living_area_sqft": 2764,
+   "lot_acres": 0.04,
+   "approx_zip_distance_km": 2.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $400,000",
+   "has at least 3 bedrooms",
+   "has at least 2 bathrooms",
+   "ZIP centroid is within 20 km of the centre of Philadelphia, Pennsylvania (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 810100,
+   "listed_vs_estimate_pct": -53.1,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 299900,
+   "sold_records_used_for_this_zip": 41,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "bath",
+    "contribution_usd": 305000
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -257000
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 234000
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E09": {
+  "request": {
+   "place": "Brooklyn, New York",
+   "budget_max_usd": 769000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Brooklyn",
+   "state": "New York",
+   "zip_code": "11229",
+   "listed_price_usd": 599000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2208,
+   "lot_acres": 0.08,
+   "approx_zip_distance_km": 3.5
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $769,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Brooklyn, New York (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 881900,
+   "listed_vs_estimate_pct": -32.1,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 536500,
+   "sold_records_used_for_this_zip": 164,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_zip3_med",
+    "contribution_usd": 286300
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 239500
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": -206300
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E10": {
+  "request": {
+   "place": "Lehigh Acres, Florida",
+   "budget_max_usd": 309000,
+   "bedrooms_min": 4,
+   "distance_limit_km": 25,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Lehigh Acres",
+   "state": "Florida",
+   "zip_code": "33936",
+   "listed_price_usd": 300000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "living_area_sqft": 2000,
+   "lot_acres": 0.17,
+   "approx_zip_distance_km": 6.1
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $309,000",
+   "has at least 4 bedrooms",
+   "ZIP centroid is within 25 km of the centre of Lehigh Acres, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 620300,
+   "listed_vs_estimate_pct": -51.6,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 193490,
+   "sold_records_used_for_this_zip": 154,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 400300
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -282600
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -178000
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E11": {
+  "request": {
+   "place": "Los Angeles, California",
+   "budget_max_usd": 1195000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 3,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Los Angeles",
+   "state": "California",
+   "zip_code": "90006",
+   "listed_price_usd": 1188800,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 11,
+   "bathrooms": 5,
+   "living_area_sqft": 4646,
+   "lot_acres": 0.15,
+   "approx_zip_distance_km": 0.4
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $1,195,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 3 km of the centre of Los Angeles, California (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 2038500,
+   "listed_vs_estimate_pct": -41.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 1395000,
+   "sold_records_used_for_this_zip": 95,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 884500
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 859900
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 438800
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E12": {
+  "request": {
+   "place": "Memphis, Tennessee",
+   "budget_max_usd": 145000,
+   "bedrooms_min": 2,
+   "distance_limit_km": null,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Memphis",
+   "state": "Tennessee",
+   "zip_code": "38122",
+   "listed_price_usd": 59900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": null,
+   "lot_acres": 0.11,
+   "approx_zip_distance_km": 5.3
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $145,000",
+   "has at least 2 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 290100,
+   "listed_vs_estimate_pct": -79.3,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 129900,
+   "sold_records_used_for_this_zip": 0,
+   "price_evidence_level": "state"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -229500
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -135700
+   },
+   {
+    "feature": "loc_zip3_med",
+    "contribution_usd": -85500
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E13": {
+  "request": {
+   "place": "Lehigh Acres, Florida",
+   "budget_max_usd": null,
+   "bedrooms_min": 2,
+   "distance_limit_km": 15,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Lehigh Acres",
+   "state": "Florida",
+   "zip_code": "33974",
+   "listed_price_usd": 599900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "living_area_sqft": 3113,
+   "lot_acres": 0.31,
+   "approx_zip_distance_km": 4.9
+  },
+  "matched_constraints": [
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Lehigh Acres, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1258900,
+   "listed_vs_estimate_pct": -52.3,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 20000,
+   "sold_records_used_for_this_zip": 584,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 618000
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -450700
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 429300
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E14": {
+  "request": {
+   "place": "New York City, New York",
+   "budget_max_usd": 950000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 25,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Brooklyn",
+   "state": "New York",
+   "zip_code": "11234",
+   "listed_price_usd": 875000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 6,
+   "bathrooms": 4,
+   "living_area_sqft": 3400,
+   "lot_acres": 0.09,
+   "approx_zip_distance_km": 15.8
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $950,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 25 km of the centre of New York City, New York (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1574300,
+   "listed_vs_estimate_pct": -44.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 838000,
+   "sold_records_used_for_this_zip": 121,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 478200
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": -396600
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": 323600
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E15": {
+  "request": {
+   "place": "New York, New York",
+   "budget_max_usd": 4995000,
+   "bedrooms_min": 4,
+   "distance_limit_km": 20,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "New York City",
+   "state": "New York",
+   "zip_code": "10019",
+   "listed_price_usd": 1995000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 6,
+   "bathrooms": 8,
+   "living_area_sqft": 7470,
+   "lot_acres": 0.02,
+   "approx_zip_distance_km": 1.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $4,995,000",
+   "has at least 4 bedrooms",
+   "has at least 3 bathrooms",
+   "ZIP centroid is within 20 km of the centre of New York, New York (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 14961600,
+   "listed_vs_estimate_pct": -86.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 1500000,
+   "sold_records_used_for_this_zip": 102,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 2637800
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 2523700
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 1794400
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Feature fit (living area, bedrooms, bathrooms)",
+    "Locality fit (ZIP price level against the budget, approximate distance)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E16": {
+  "request": {
+   "place": "New York, New York",
+   "budget_max_usd": 1350000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 20,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Brooklyn",
+   "state": "New York",
+   "zip_code": "11237",
+   "listed_price_usd": 1088000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 12,
+   "bathrooms": 6,
+   "living_area_sqft": 4875,
+   "lot_acres": 0.06,
+   "approx_zip_distance_km": 7.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $1,350,000",
+   "has at least 3 bedrooms",
+   "has at least 2 bathrooms",
+   "ZIP centroid is within 20 km of the centre of New York, New York (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1615200,
+   "listed_vs_estimate_pct": -32.6,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 1214500,
+   "sold_records_used_for_this_zip": 17,
+   "price_evidence_level": "city"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 740700
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 670400
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": -640100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E17": {
+  "request": {
+   "place": "Palm Bay, Florida",
+   "budget_max_usd": 320000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 30,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Palm Bay",
+   "state": "Florida",
+   "zip_code": "32909",
+   "listed_price_usd": 288400,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2265,
+   "lot_acres": 0.23,
+   "approx_zip_distance_km": 6.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $320,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 30 km of the centre of Palm Bay, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 358700,
+   "listed_vs_estimate_pct": -19.6,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 217500,
+   "sold_records_used_for_this_zip": 655,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 190200
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -156600
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -134200
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E18": {
+  "request": {
+   "place": "Saint Louis, Missouri",
+   "budget_max_usd": 415000,
+   "bedrooms_min": 4,
+   "distance_limit_km": 25,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Saint Louis",
+   "state": "Missouri",
+   "zip_code": "63109",
+   "listed_price_usd": 389900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 8,
+   "bathrooms": 4,
+   "living_area_sqft": 3864,
+   "lot_acres": 0.15,
+   "approx_zip_distance_km": 3.9
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $415,000",
+   "has at least 4 bedrooms",
+   "has at least 2 bathrooms",
+   "ZIP centroid is within 25 km of the centre of Saint Louis, Missouri (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 594400,
+   "listed_vs_estimate_pct": -34.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 249900,
+   "sold_records_used_for_this_zip": 203,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 535500
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -333100
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 251700
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E19": {
+  "request": {
+   "place": "Miami, Florida",
+   "budget_max_usd": 370000,
+   "bedrooms_min": 1,
+   "distance_limit_km": null,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Miami",
+   "state": "Florida",
+   "zip_code": "33142",
+   "listed_price_usd": 335000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "living_area_sqft": 1615,
+   "lot_acres": 0.12,
+   "approx_zip_distance_km": 5.0
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $370,000",
+   "has at least 1 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 597900,
+   "listed_vs_estimate_pct": -44.0,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 370000,
+   "sold_records_used_for_this_zip": 90,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 228700
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -225700
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 48200
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E20": {
+  "request": {
+   "place": "Palm Bay, Florida",
+   "budget_max_usd": 100000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Palm Bay",
+   "state": "Florida",
+   "zip_code": "32907",
+   "listed_price_usd": 70000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "living_area_sqft": 1474,
+   "lot_acres": 0.26,
+   "approx_zip_distance_km": 7.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $100,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Palm Bay, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 229100,
+   "listed_vs_estimate_pct": -69.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 269900,
+   "sold_records_used_for_this_zip": 422,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -220300
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 187400
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -112700
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E21": {
+  "request": {
+   "place": "Los Angeles, California",
+   "budget_max_usd": 1398000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 20,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": [
+    "at least 3 bedrooms, implied by the family intent (no bedroom count was given)"
+   ]
+  },
+  "listing": {
+   "city": "Los Angeles",
+   "state": "California",
+   "zip_code": "90006",
+   "listed_price_usd": 1250000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 8,
+   "bathrooms": 6,
+   "living_area_sqft": 4164,
+   "lot_acres": 0.17,
+   "approx_zip_distance_km": 0.4
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $1,398,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 20 km of the centre of Los Angeles, California (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1801200,
+   "listed_vs_estimate_pct": -30.6,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 1395000,
+   "sold_records_used_for_this_zip": 95,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 989200
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 482600
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 471800
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E22": {
+  "request": {
+   "place": "Saint Louis, Missouri",
+   "budget_max_usd": 190000,
+   "bedrooms_min": 5,
+   "distance_limit_km": null,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Saint Louis",
+   "state": "Missouri",
+   "zip_code": "63115",
+   "listed_price_usd": 14700,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 12,
+   "bathrooms": 12,
+   "living_area_sqft": 10935,
+   "lot_acres": 0.21,
+   "approx_zip_distance_km": 8.3
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $190,000",
+   "has at least 5 bedrooms",
+   "has at least 4 bathrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1366200,
+   "listed_vs_estimate_pct": -98.9,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 57250,
+   "sold_records_used_for_this_zip": 46,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "bath",
+    "contribution_usd": 841900
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -630300
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 500500
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E23": {
+  "request": {
+   "place": "Orlando, Florida",
+   "budget_max_usd": 400000,
+   "bedrooms_min": 3,
+   "distance_limit_km": null,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Orlando",
+   "state": "Florida",
+   "zip_code": "32805",
+   "listed_price_usd": 365000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 2,
+   "living_area_sqft": 2787,
+   "lot_acres": 0.33,
+   "approx_zip_distance_km": 3.7
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $400,000",
+   "has at least 3 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 632700,
+   "listed_vs_estimate_pct": -42.3,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 222500,
+   "sold_records_used_for_this_zip": 91,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -175900
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 158000
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 121600
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E24": {
+  "request": {
+   "place": "Jacksonville, Florida",
+   "budget_max_usd": 298000,
+   "bedrooms_min": 5,
+   "distance_limit_km": null,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Jacksonville",
+   "state": "Florida",
+   "zip_code": "32206",
+   "listed_price_usd": 215000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 8,
+   "bathrooms": 4,
+   "living_area_sqft": 2884,
+   "lot_acres": null,
+   "approx_zip_distance_km": 6.7
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $298,000",
+   "has at least 5 bedrooms",
+   "has at least 4 bathrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 344300,
+   "listed_vs_estimate_pct": -37.6,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 142500,
+   "sold_records_used_for_this_zip": 132,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -358100
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -311500
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 239900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E25": {
+  "request": {
+   "place": "Brooklyn, New York",
+   "budget_max_usd": 925000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Brooklyn",
+   "state": "New York",
+   "zip_code": "11226",
+   "listed_price_usd": 900000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 3034,
+   "lot_acres": 0.11,
+   "approx_zip_distance_km": 2.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $925,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Brooklyn, New York (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1553100,
+   "listed_vs_estimate_pct": -42.1,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 735000,
+   "sold_records_used_for_this_zip": 45,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 514600
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": -301700
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": 267900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E26": {
+  "request": {
+   "place": "Louisville, Kentucky",
+   "budget_max_usd": 575000,
+   "bedrooms_min": 5,
+   "distance_limit_km": 30,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Louisville",
+   "state": "Kentucky",
+   "zip_code": "40205",
+   "listed_price_usd": 549000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 5,
+   "living_area_sqft": 4421,
+   "lot_acres": 0.31,
+   "approx_zip_distance_km": 3.7
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $575,000",
+   "has at least 5 bedrooms",
+   "has at least 3 bathrooms",
+   "ZIP centroid is within 30 km of the centre of Louisville, Kentucky (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 498200,
+   "listed_vs_estimate_pct": 10.2,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 374000,
+   "sold_records_used_for_this_zip": 0,
+   "price_evidence_level": "state"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 426400
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -400900
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 258100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Space fit (living area and lot size)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E27": {
+  "request": {
+   "place": "Philadelphia, Pennsylvania",
+   "budget_max_usd": null,
+   "bedrooms_min": 2,
+   "distance_limit_km": 15,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Philadelphia",
+   "state": "Pennsylvania",
+   "zip_code": "19122",
+   "listed_price_usd": 560000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 6,
+   "living_area_sqft": 4800,
+   "lot_acres": 0.02,
+   "approx_zip_distance_km": 0.8
+  },
+  "matched_constraints": [
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Philadelphia, Pennsylvania (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1697300,
+   "listed_vs_estimate_pct": -67.0,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 375000,
+   "sold_records_used_for_this_zip": 40,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 796800
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -512800
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 496800
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E28": {
+  "request": {
+   "place": "Richmond, Virginia",
+   "budget_max_usd": 328000,
+   "bedrooms_min": 2,
+   "distance_limit_km": null,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Richmond",
+   "state": "Virginia",
+   "zip_code": "23222",
+   "listed_price_usd": 229900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 2,
+   "living_area_sqft": 1944,
+   "lot_acres": 0.11,
+   "approx_zip_distance_km": 5.7
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $328,000",
+   "has at least 2 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 336400,
+   "listed_vs_estimate_pct": -31.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 277450,
+   "sold_records_used_for_this_zip": 208,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": -82900
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 66900
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": -63100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E29": {
+  "request": {
+   "place": "Orlando, Florida",
+   "budget_max_usd": 300000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Orlando",
+   "state": "Florida",
+   "zip_code": "32805",
+   "listed_price_usd": 247000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "living_area_sqft": 2433,
+   "lot_acres": 0.37,
+   "approx_zip_distance_km": 3.7
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $300,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Orlando, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 575200,
+   "listed_vs_estimate_pct": -57.1,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 222500,
+   "sold_records_used_for_this_zip": 91,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -113700
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 103200
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 79400
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E30": {
+  "request": {
+   "place": "Cape Coral, Florida",
+   "budget_max_usd": 329000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 30,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Cape Coral",
+   "state": "Florida",
+   "zip_code": "33909",
+   "listed_price_usd": 305990,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 3,
+   "living_area_sqft": 2274,
+   "lot_acres": 0.24,
+   "approx_zip_distance_km": 7.9
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $329,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 30 km of the centre of Cape Coral, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 412900,
+   "listed_vs_estimate_pct": -25.9,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 174200,
+   "sold_records_used_for_this_zip": 289,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 381400
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -351600
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -221400
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Feature fit (living area, bedrooms, bathrooms)",
+    "Locality fit (ZIP price level against the budget, approximate distance)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E31": {
+  "request": {
+   "place": "New Orleans, Louisiana",
+   "budget_max_usd": 244000,
+   "bedrooms_min": 1,
+   "distance_limit_km": null,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "New Orleans",
+   "state": "Louisiana",
+   "zip_code": "70117",
+   "listed_price_usd": 215000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 4,
+   "living_area_sqft": 2396,
+   "lot_acres": 0.12,
+   "approx_zip_distance_km": 3.9
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $244,000",
+   "has at least 1 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 464600,
+   "listed_vs_estimate_pct": -53.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 250000,
+   "sold_records_used_for_this_zip": 1,
+   "price_evidence_level": "city"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -205300
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 103100
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 103100
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E32": {
+  "request": {
+   "place": "Atlanta, Georgia",
+   "budget_max_usd": 299000,
+   "bedrooms_min": 1,
+   "distance_limit_km": null,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Atlanta",
+   "state": "Georgia",
+   "zip_code": "30314",
+   "listed_price_usd": 249900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 5052,
+   "lot_acres": 0.34,
+   "approx_zip_distance_km": 5.0
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $299,000",
+   "has at least 1 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1262200,
+   "listed_vs_estimate_pct": -80.2,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 269950,
+   "sold_records_used_for_this_zip": 115,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 646700
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 240500
+   },
+   {
+    "feature": "house_size",
+    "contribution_usd": 140800
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E33": {
+  "request": {
+   "place": "Orlando, Florida",
+   "budget_max_usd": 389000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 30,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Orlando",
+   "state": "Florida",
+   "zip_code": "32835",
+   "listed_price_usd": 370000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2648,
+   "lot_acres": 0.22,
+   "approx_zip_distance_km": 11.0
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $389,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 30 km of the centre of Orlando, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 561200,
+   "listed_vs_estimate_pct": -34.1,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 299450,
+   "sold_records_used_for_this_zip": 247,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -181500
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 179600
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 172000
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E34": {
+  "request": {
+   "place": "Fort Myers, Florida",
+   "budget_max_usd": 420000,
+   "bedrooms_min": 4,
+   "distance_limit_km": 25,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Fort Myers",
+   "state": "Florida",
+   "zip_code": "33916",
+   "listed_price_usd": 400000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 6,
+   "bathrooms": 5,
+   "living_area_sqft": 4205,
+   "lot_acres": 0.3,
+   "approx_zip_distance_km": 9.3
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $420,000",
+   "has at least 4 bedrooms",
+   "ZIP centroid is within 25 km of the centre of Fort Myers, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1502600,
+   "listed_vs_estimate_pct": -73.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 325000,
+   "sold_records_used_for_this_zip": 40,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 548100
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 470900
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 457700
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E35": {
+  "request": {
+   "place": "Phoenix, Arizona",
+   "budget_max_usd": 400000,
+   "bedrooms_min": 1,
+   "distance_limit_km": 5,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Phoenix",
+   "state": "Arizona",
+   "zip_code": "85017",
+   "listed_price_usd": 359000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "living_area_sqft": 2159,
+   "lot_acres": 0.16,
+   "approx_zip_distance_km": 4.1
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $400,000",
+   "has at least 1 bedrooms",
+   "ZIP centroid is within 5 km of the centre of Phoenix, Arizona (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 743500,
+   "listed_vs_estimate_pct": -51.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 341000,
+   "sold_records_used_for_this_zip": 72,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "bath",
+    "contribution_usd": 105900
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -90500
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 70200
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E36": {
+  "request": {
+   "place": "Denver, Colorado",
+   "budget_max_usd": 623000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 20,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Thornton",
+   "state": "Colorado",
+   "zip_code": "80233",
+   "listed_price_usd": 550000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 4,
+   "living_area_sqft": 2800,
+   "lot_acres": 0.18,
+   "approx_zip_distance_km": 18.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $623,000",
+   "has at least 2 bedrooms",
+   "has at least 2 bathrooms",
+   "ZIP centroid is within 20 km of the centre of Denver, Colorado (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 629900,
+   "listed_vs_estimate_pct": -12.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 499000,
+   "sold_records_used_for_this_zip": 13,
+   "price_evidence_level": "city"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 101000
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 94800
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": -89500
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Feature fit (living area, bedrooms, bathrooms)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E37": {
+  "request": {
+   "place": "Detroit, Michigan",
+   "budget_max_usd": 145000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 25,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Detroit",
+   "state": "Michigan",
+   "zip_code": "48206",
+   "listed_price_usd": 30000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 14,
+   "bathrooms": 14,
+   "living_area_sqft": 10932,
+   "lot_acres": 0.15,
+   "approx_zip_distance_km": 1.9
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $145,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 25 km of the centre of Detroit, Michigan (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 517700,
+   "listed_vs_estimate_pct": -94.2,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 89900,
+   "sold_records_used_for_this_zip": 0,
+   "price_evidence_level": "state"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "bath",
+    "contribution_usd": 668500
+   },
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -460700
+   },
+   {
+    "feature": "lot_to_house_ratio",
+    "contribution_usd": 452900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E38": {
+  "request": {
+   "place": "Palm Bay, Florida",
+   "budget_max_usd": 243000,
+   "bedrooms_min": 3,
+   "distance_limit_km": null,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Palm Bay",
+   "state": "Florida",
+   "zip_code": "32909",
+   "listed_price_usd": 223990,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "living_area_sqft": 1552,
+   "lot_acres": 0.26,
+   "approx_zip_distance_km": 6.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $243,000",
+   "has at least 3 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 231500,
+   "listed_vs_estimate_pct": -3.2,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 217500,
+   "sold_records_used_for_this_zip": 655,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -193900
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 116400
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -114300
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Space fit (living area and lot size)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E39": {
+  "request": {
+   "place": "Naples, Florida",
+   "budget_max_usd": 439000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 3,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Naples",
+   "state": "Florida",
+   "zip_code": "34116",
+   "listed_price_usd": 399900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 1800,
+   "lot_acres": 0.24,
+   "approx_zip_distance_km": 2.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $439,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 3 km of the centre of Naples, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 579700,
+   "listed_vs_estimate_pct": -31.0,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 439000,
+   "sold_records_used_for_this_zip": 74,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 321000
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -260100
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 64200
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Feature fit (living area, bedrooms, bathrooms)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E40": {
+  "request": {
+   "place": "Fort Myers, Florida",
+   "budget_max_usd": 389000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 20,
+   "purchase_intent": "unspecified",
+   "intent_profile": "unspecified",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Fort Myers",
+   "state": "Florida",
+   "zip_code": "33916",
+   "listed_price_usd": 299900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 2,
+   "living_area_sqft": 2353,
+   "lot_acres": 0.38,
+   "approx_zip_distance_km": 9.3
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $389,000",
+   "has at least 2 bedrooms",
+   "has at least 2 bathrooms",
+   "ZIP centroid is within 20 km of the centre of Fort Myers, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 588000,
+   "listed_vs_estimate_pct": -49.0,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 325000,
+   "sold_records_used_for_this_zip": 40,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -351200
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 323400
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 146900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E41": {
+  "request": {
+   "place": "Miami, Florida",
+   "budget_max_usd": 535000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 30,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Miami",
+   "state": "Florida",
+   "zip_code": "33125",
+   "listed_price_usd": 515000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2811,
+   "lot_acres": 0.19,
+   "approx_zip_distance_km": 2.1
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $535,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 30 km of the centre of Miami, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 1035600,
+   "listed_vs_estimate_pct": -50.3,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 479900,
+   "sold_records_used_for_this_zip": 88,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 545300
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -469700
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 365600
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E42": {
+  "request": {
+   "place": "Ocala, Florida",
+   "budget_max_usd": 364000,
+   "bedrooms_min": 4,
+   "distance_limit_km": 25,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Ocala",
+   "state": "Florida",
+   "zip_code": "34471",
+   "listed_price_usd": 349900,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 3,
+   "living_area_sqft": 2901,
+   "lot_acres": 0.3,
+   "approx_zip_distance_km": 8.3
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $364,000",
+   "has at least 4 bedrooms",
+   "has at least 2 bathrooms",
+   "ZIP centroid is within 25 km of the centre of Ocala, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 431000,
+   "listed_vs_estimate_pct": -18.8,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 272000,
+   "sold_records_used_for_this_zip": 140,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -220900
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 145400
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -134900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Space fit (living area and lot size)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E43": {
+  "request": {
+   "place": "Naples, Florida",
+   "budget_max_usd": 599000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 25,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Naples",
+   "state": "Florida",
+   "zip_code": "34116",
+   "listed_price_usd": 599000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2364,
+   "lot_acres": 1.14,
+   "approx_zip_distance_km": 2.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $599,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 25 km of the centre of Naples, Florida (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 806900,
+   "listed_vs_estimate_pct": -25.8,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 439000,
+   "sold_records_used_for_this_zip": 74,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "latitude",
+    "contribution_usd": 329600
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -274700
+   },
+   {
+    "feature": "cbd_distance_km",
+    "contribution_usd": 100900
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E44": {
+  "request": {
+   "place": "Phoenix, Arizona",
+   "budget_max_usd": 555000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 20,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "family",
+   "implied_requirements": [
+    "at least 3 bedrooms, implied by the family intent (no bedroom count was given)"
+   ]
+  },
+  "listing": {
+   "city": "Phoenix",
+   "state": "Arizona",
+   "zip_code": "85017",
+   "listed_price_usd": 550000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 10,
+   "bathrooms": 5,
+   "living_area_sqft": 4290,
+   "lot_acres": 0.14,
+   "approx_zip_distance_km": 4.1
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $555,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 20 km of the centre of Phoenix, Arizona (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 938600,
+   "listed_vs_estimate_pct": -41.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 341000,
+   "sold_records_used_for_this_zip": 72,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 511900
+   },
+   {
+    "feature": "bath",
+    "contribution_usd": 261800
+   },
+   {
+    "feature": "house_size",
+    "contribution_usd": -106300
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Benchmark fit (listed price against the model estimate)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E45": {
+  "request": {
+   "place": "Indianapolis, Indiana",
+   "budget_max_usd": 250000,
+   "bedrooms_min": 1,
+   "distance_limit_km": 10,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Indianapolis",
+   "state": "Indiana",
+   "zip_code": "46201",
+   "listed_price_usd": 200000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2932,
+   "lot_acres": 0.14,
+   "approx_zip_distance_km": 1.2
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $250,000",
+   "has at least 1 bedrooms",
+   "ZIP centroid is within 10 km of the centre of Indianapolis, Indiana (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 213300,
+   "listed_vs_estimate_pct": -6.2,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 175000,
+   "sold_records_used_for_this_zip": 0,
+   "price_evidence_level": "state"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -313300
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 164100
+   },
+   {
+    "feature": "loc_zip3_med",
+    "contribution_usd": -132400
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E46": {
+  "request": {
+   "place": "Phoenix, Arizona",
+   "budget_max_usd": 529000,
+   "bedrooms_min": 1,
+   "distance_limit_km": 10,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Phoenix",
+   "state": "Arizona",
+   "zip_code": "85013",
+   "listed_price_usd": 490000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 2190,
+   "lot_acres": 0.15,
+   "approx_zip_distance_km": 0.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $529,000",
+   "has at least 1 bedrooms",
+   "ZIP centroid is within 10 km of the centre of Phoenix, Arizona (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 631700,
+   "listed_vs_estimate_pct": -22.4,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 485000,
+   "sold_records_used_for_this_zip": 98,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 91300
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 74700
+   },
+   {
+    "feature": "loc_state_med",
+    "contribution_usd": -38600
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E47": {
+  "request": {
+   "place": "Sacramento, California",
+   "budget_max_usd": 499000,
+   "bedrooms_min": 2,
+   "distance_limit_km": null,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Sacramento",
+   "state": "California",
+   "zip_code": "95820",
+   "listed_price_usd": 364000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 4,
+   "bathrooms": 3,
+   "living_area_sqft": 1966,
+   "lot_acres": 0.4,
+   "approx_zip_distance_km": 5.1
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $499,000",
+   "has at least 2 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 753700,
+   "listed_vs_estimate_pct": -51.7,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 427000,
+   "sold_records_used_for_this_zip": 238,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": 118100
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": -115800
+   },
+   {
+    "feature": "city_centre_distance_km",
+    "contribution_usd": 49500
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E48": {
+  "request": {
+   "place": "San Antonio, Texas",
+   "budget_max_usd": 330000,
+   "bedrooms_min": 3,
+   "distance_limit_km": 25,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "San Antonio",
+   "state": "Texas",
+   "zip_code": "78245",
+   "listed_price_usd": 315500,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 3,
+   "living_area_sqft": 2539,
+   "lot_acres": 0.11,
+   "approx_zip_distance_km": 18.6
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $330,000",
+   "has at least 3 bedrooms",
+   "ZIP centroid is within 25 km of the centre of San Antonio, Texas (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 510400,
+   "listed_vs_estimate_pct": -38.2,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 350000,
+   "sold_records_used_for_this_zip": 7,
+   "price_evidence_level": "city"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "longitude",
+    "contribution_usd": -195500
+   },
+   {
+    "feature": "latitude",
+    "contribution_usd": 174600
+   },
+   {
+    "feature": "acre_lot",
+    "contribution_usd": -77600
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E49": {
+  "request": {
+   "place": "Kansas City, Missouri",
+   "budget_max_usd": 210000,
+   "bedrooms_min": 2,
+   "distance_limit_km": 15,
+   "purchase_intent": "owner_occupier",
+   "intent_profile": "owner_occupier",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Kansas City",
+   "state": "Missouri",
+   "zip_code": "64124",
+   "listed_price_usd": 200000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 5,
+   "bathrooms": 3,
+   "living_area_sqft": 3150,
+   "lot_acres": 0.12,
+   "approx_zip_distance_km": 2.5
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $210,000",
+   "has at least 2 bedrooms",
+   "ZIP centroid is within 15 km of the centre of Kansas City, Missouri (approximate ZIP-level distance)"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 272600,
+   "listed_vs_estimate_pct": -26.6,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": true,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 178500,
+   "sold_records_used_for_this_zip": 0,
+   "price_evidence_level": "state"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -346400
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": 244100
+   },
+   {
+    "feature": "loc_zip3_med",
+    "contribution_usd": -115000
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Locality fit (ZIP price level against the budget, approximate distance)",
+    "Feature fit (living area, bedrooms, bathrooms)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ },
+ "E50": {
+  "request": {
+   "place": "Ocala, Florida",
+   "budget_max_usd": 45000,
+   "bedrooms_min": 1,
+   "distance_limit_km": null,
+   "purchase_intent": "investment",
+   "intent_profile": "investment",
+   "implied_requirements": []
+  },
+  "listing": {
+   "city": "Ocala",
+   "state": "Florida",
+   "zip_code": "34476",
+   "listed_price_usd": 45000,
+   "listed_price_note": "listed price (observation date unknown)",
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "living_area_sqft": 1056,
+   "lot_acres": null,
+   "approx_zip_distance_km": 2.7
+  },
+  "matched_constraints": [
+   "listed price is at or below the budget of $45,000",
+   "has at least 1 bedrooms"
+  ],
+  "price_model": {
+   "sold_status_estimate_usd": 110000,
+   "listed_vs_estimate_pct": -59.1,
+   "typical_model_error_pct": 18.6,
+   "high_error_segment": false,
+   "meaning": "a model estimate of a sold-status price (proxy, 2021-2022), not a verified transaction price or a current market value"
+  },
+  "locality": {
+   "zip_median_listed_usd": 299000,
+   "sold_records_used_for_this_zip": 130,
+   "price_evidence_level": "ZIP"
+  },
+  "largest_price_contributions": [
+   {
+    "feature": "loc_city_med",
+    "contribution_usd": -149900
+   },
+   {
+    "feature": "longitude",
+    "contribution_usd": -79100
+   },
+   {
+    "feature": "size_vs_city",
+    "contribution_usd": -72600
+   }
+  ],
+  "ranking": {
+   "strongest_factors": [
+    "Benchmark fit (listed price against the model estimate)",
+    "Data confidence (sold records behind the ZIP code, listing completeness)"
+   ]
+  },
+  "data_notice": "Prices are based on 2021\u20132022 sold-status records (a proxy, not verified transaction prices) and listings with unknown observation dates. They do not reflect current market prices or current availability."
+ }
+}

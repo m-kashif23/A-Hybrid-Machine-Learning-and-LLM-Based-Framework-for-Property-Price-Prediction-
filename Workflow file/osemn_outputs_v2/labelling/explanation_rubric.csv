@@ -1,0 +1,5 @@
+criterion,1 (anchor),3 (anchor),5 (anchor)
+clarity,Confusing or hard to follow; the reader cannot tell why the home was suggested.,"Understandable, but needs re-reading or uses unexplained terms.","Clear on first reading, in plain language."
+usefulness,Does not help the buyer decide whether to look at the listing.,Gives some relevant reasons but misses an important trade-off or caveat.,"Gives the main reasons for and against the listing in relation to the request, including the caveat on the estimate."
+faithfulness,Several statements contradict the listing facts or go beyond them.,Mostly consistent with the listing facts; one minor inaccuracy or overstatement.,Every statement matches the listing facts shown.
+hallucination,"Invents several facts (for example amenities, schools, trends, advice).",One invented or unverifiable statement.,No invented or unverifiable statement.

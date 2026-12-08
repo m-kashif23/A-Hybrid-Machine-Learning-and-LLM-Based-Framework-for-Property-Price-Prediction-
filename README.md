@@ -39,6 +39,23 @@ unknown. They are not current market prices or availability.
 | `Workflow file/labelling_app/` | Streamlit app for the human labels: free-form query checks, relevance labels, claim labels, explanation ratings. |
 | `Workflow file/figures/final_report/` | Figures used in the report. |
 | `DataSet/` | Small inputs: the US Census 2023 ZCTA gazetteer and the 96 free-form test queries. |
+| `DataSet/human_labels/` | The human evidence the notebook reads (see below). |
+| `Workflow file/osemn_outputs_v2/labelling/` | The rating sheets as the rater saw them, their answer keys, the rubric, and the evidence object behind each rated explanation. |
+
+## Human evidence
+
+Every human judgement in the study was made by the researcher (rater code R1). The notebook reads these files
+and scores them on every run.
+
+| File | What it holds |
+|---|---|
+| `DataSet/freeform_queries_assistant_drafted.csv` | The 96 AI-drafted free-form queries with their gold labels; `gold_checked_by_researcher` is True for every query the researcher checked (all 96). |
+| `DataSet/human_labels/human_queries.csv` | The 30 requests the researcher wrote, with the researcher's gold labels. A limit the query schema cannot hold (for example a maximum number of bedrooms) is left empty. |
+| `DataSet/human_labels/relevance_human_sample.csv` | The researcher's relevance grades (0 to 3) and notes for 100 recommended listings (RO3). |
+| `DataSet/human_labels/explanation_ratings_author.csv` | First round of rubric ratings of the 50 grounded explanations (RO4), made on `labelling/explanation_rating_sheet.csv`, which showed a summary of the listing facts. |
+| `DataSet/human_labels/explanation_ratings_author_round2.csv` | Second round by the same person, made on `labelling/explanation_rating_sheet_round2.csv`, which showed the full evidence object (with the SHAP contributions) in a new order with new codes (S01 to S50; `item_code` keeps them). It is a repeat rating, not a second rater. |
+| `Workflow file/osemn_outputs_v2/labelling/*_key.csv` | Answer keys: which recommendation each rated item came from, and the rule's relevance grade for each listing. |
+| `Workflow file/osemn_outputs_v2/labelling/explanation_evidence.json` | The evidence object each grounded explanation was written from, by item ID. |
 
 ## Not in this repository
 
@@ -47,15 +64,16 @@ unknown. They are not current market prices or availability.
 - **Generated files the apps need**, such as `property.db`, `inventory_matrix.npz` and `price_model.joblib`.
   They are built from the dataset, so run the notebook once to create them.
 - **API keys.** Nothing in this repository contains a key. See below for where to put yours.
-- **Human labels and blinded labelling sheets.** Publishing them would reveal the answer keys to raters.
 
 ## Running it
 
-Python 3.14 was used.
+Python 3.14.3 was used. `requirements.txt` pins the exact library versions that produced the reported results:
 
 ```bash
-pip install -r requirements-notebook.txt
+pip install -r requirements.txt
 ```
+
+`requirements-notebook.txt` and the per-app `requirements.txt` files accept newer versions.
 
 **Language-model key.** Set `OPENAI_API_KEY` in your environment. For the apps you can instead copy
 `Workflow file/app_v2/secrets.toml.example` to `app_v2/.streamlit/secrets.toml`, or

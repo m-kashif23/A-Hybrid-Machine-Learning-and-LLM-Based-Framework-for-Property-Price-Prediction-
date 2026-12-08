@@ -34,7 +34,7 @@ def scratch(monkeypatch, tmp_path):
     shutil.copy(REAL_FREEFORM, tmp_path / "freeform.csv")
     finish = tmp_path / "finish"
     finish.mkdir()
-    for book in (wb.RO3_BOOK, wb.RO4_R1_BOOK):
+    for book in (wb.RO3_BOOK, wb.RO4_R1_BOOK, wb.RO4_ROUND2_BOOK):
         if (REAL_FINISH / book).is_file():
             shutil.copy(REAL_FINISH / book, finish / book)
     monkeypatch.setenv("HP_LABELLING_DIR", str(sheets))
@@ -43,7 +43,8 @@ def scratch(monkeypatch, tmp_path):
     monkeypatch.setenv("HP_FINISH_DIR", str(finish))
     # the copies start blank, whatever has been rated in the real workbooks so far
     for book, key, columns in [(wb.RO3_BOOK, "item_code", ["human_relevance_0_3", "notes"]),
-                               (wb.RO4_R1_BOOK, "item_id", [*V2_CRITERIA, "comments"])]:
+                               (wb.RO4_R1_BOOK, "item_id", [*V2_CRITERIA, "comments"]),
+                               (wb.RO4_ROUND2_BOOK, "item_code", [*V2_CRITERIA, "comments"])]:
         if (finish / book).is_file():
             keys = pd.read_excel(finish / book, sheet_name="Ratings")[key]
             wb.write_ratings(book, key, {k: dict.fromkeys(columns) for k in keys})
@@ -62,7 +63,8 @@ def run_page(name):
 
 
 @pytest.mark.parametrize("name", ["overview", "relevance", "claims_author", "claims_second", "ratings",
-                                  "freeform_check", "own_queries", "v2_relevance", "v2_explanations"])
+                                  "freeform_check", "own_queries", "v2_relevance", "v2_explanations",
+                                  "v2_explanations_round2"])
 def test_every_page_loads(name):
     at = run_page(name)
     assert not at.exception, at.exception
@@ -236,3 +238,25 @@ def test_older_pages_are_marked():
     at = run_page("claims_author")
     assert any("older version of the study" in w.value for w in at.warning)
     assert not any("older version of the study" in w.value for w in run_page("v2_relevance").warning)
+
+
+@pytest.mark.skipif(not (REAL_FINISH / wb.RO4_ROUND2_BOOK).is_file(), reason="no second-round RO4 workbook")
+def test_second_round_scores_go_into_their_own_workbook(scratch):
+    at = run_page("v2_explanations_round2")
+    item = at.selectbox(key="r2_explanation").value
+    assert item.startswith("S")
+    assert "Largest contributions to the estimate (SHAP):" in at.info[0].proto.body
+    for column, value in V2_CRITERIA.items():
+        at.button_group(key=f"r2_{column}_{item}").set_value(value).run()
+    at.text_input(key=f"r2_comment_{item}").set_value("names the SHAP contributions correctly").run()
+    assert not at.exception
+    book = pd.read_excel(scratch / "finish" / wb.RO4_ROUND2_BOOK, sheet_name="Ratings").set_index("item_code")
+    assert {c: int(book.loc[item, c]) for c in V2_CRITERIA} == V2_CRITERIA
+    assert book.loc[item, "comments"] == "names the SHAP contributions correctly" and book.loc[item, "rater_id"] == "R1"
+    first = pd.read_excel(scratch / "finish" / wb.RO4_R1_BOOK, sheet_name="Ratings")
+    assert first[list(V2_CRITERIA)].isna().all().all(), "a second-round score went into the first-round workbook"
+    workbook = openpyxl.load_workbook(scratch / "finish" / wb.RO4_ROUND2_BOOK)
+    assert [str(v.sqref) for v in workbook["Ratings"].data_validations.dataValidation] == ["E2:H51"]
+    assert "1 of 50 explanations complete" in at.get("progress")[0].proto.text
+    progress = run_page("overview").dataframe[0].value.set_index("Task")
+    assert int(progress.loc["Re-rate explanations (RO4, second round)", "Done"]) == 1

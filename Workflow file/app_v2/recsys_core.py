@@ -231,6 +231,33 @@ def _without(slots, group):
     return out
 
 
+# Limits the query schema cannot hold: it has minimum bedrooms and bathrooms but no maximum, and no field for
+# features. The parser does not extract them (rule 1 of its instructions) and the gold labels leave them empty;
+# these patterns let the application tell the buyer that such a limit was read but not applied.
+UNSUPPORTED_LIMITS = [
+    (r"(?:\bno|\bnot|n't)\s+(?:need|want)?\s*more than\s+\w+\s+(?:bed|bath)|\bat most\s+\w+\s+(?:bed|bath)"
+     r"|\bmaximum of\s+\w+\s+(?:bed|bath)|\b(?:fewer|less) than\s+\w+\s+(?:bed|bath)|\bup to\s+\w+\s+(?:bed|bath)"
+     r"|\b(?:bed|bath)(?:room)?s?\s+(?:max(?:imum)?|at most|or fewer|or less)\b(?!\s*\$?\d)", "a maximum number of rooms"),
+    (r"\b\d[\d,]*\s*(?:square f(?:ee|oo)t|sq\.?\s?ft)\b", "a living-area size"),
+    (r"\bpool\b", "a pool"),
+    (r"\byard\b|\bgarden\b", "a yard or garden"),
+    (r"\bgarage\b|\bparking\b", "a garage or parking"),
+    (r"\bschools?\b", "schools"),
+    (r"\b(?:near|close to|by|on) the (?:beach|water|ocean|sea|lake)\b|\bwaterfront\b", "being near water"),
+    (r"\bquiet\b|\bsafe(?:ty)?\b|\bwalkable\b", "the character of the neighbourhood"),
+    (r"\bcommute\b|\bwhere I work\b|\bnear (?:my )?(?:work|office|job)\b", "a commute"),
+    (r"\bnew(?:ly)?[ -](?:build|built|construction)\b|\bbuilt (?:after|since|in)\b", "the year built"),
+    (r"\bpets?\b", "pets"),
+]
+
+
+def unsupported_limits(text):
+    """Limits stated in a request that the search cannot apply, in plain words (an empty list when none)."""
+    if not text:
+        return []
+    return [label for pattern, label in UNSUPPORTED_LIMITS if re.search(pattern, text, re.I)]
+
+
 def clarification_message(slots):
     """The question to ask when the request cannot be searched as it stands (ambiguous or inconsistent)."""
     problems = []

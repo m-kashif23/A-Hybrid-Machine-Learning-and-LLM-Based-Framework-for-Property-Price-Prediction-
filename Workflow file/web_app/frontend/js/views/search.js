@@ -312,6 +312,7 @@ function buildFind(pane, states, ctx) {
       h("div", { class: "panel stack" }, head,
         h("p", { class: "caption" }, h("strong", null, `Ranking profile: ${PROFILE_NAMES[d.profile] || d.profile}. `), d.profile_summary || "", d.profile_notes && d.profile_notes.length ? ` Added: ${d.profile_notes.join("; ")}.` : ""),
         d.message ? notice(d.message, { title: "One requirement was adjusted." }) : null,
+        d.constraint_flags && d.constraint_flags["not applied"] ? notice(`Your request mentions ${d.constraint_flags["not applied"].split("no field for ")[1]}, which the search cannot check, so the listings below were not filtered by it.`, { title: "Read but not applied." }) : null,
         h("p", { class: "caption" }, `${fmt.int(d.candidates)} of ${fmt.int(d.inventory_rows)} listings satisfy every requirement. Answered in ${fmt.seconds(t.total_s)}; hover the bar for each stage.`),
         timeline, h("div", { class: "legend", style: { marginBottom: 0 } }, h("span", { class: "legend__item" }, h("i", { class: "legend__swatch", style: { background: "var(--series-1)" } }), "Language-model calls"),
           h("span", { class: "legend__item" }, h("i", { class: "legend__swatch", style: { background: "var(--series-muted)" } }), "Local computation"))),

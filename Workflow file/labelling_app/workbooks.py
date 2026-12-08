@@ -14,6 +14,7 @@ import labels_io as io
 
 RO3_BOOK = "01 RO3 Relevance ratings - you.xlsx"
 RO4_R1_BOOK = "02 RO4 Explanation ratings - you (R1).xlsx"
+RO4_ROUND2_BOOK = "05 RO4 Explanation ratings - you, second round (full evidence).xlsx"
 RATINGS_TAB, GUIDE_TAB = "Ratings", "How to rate"
 
 

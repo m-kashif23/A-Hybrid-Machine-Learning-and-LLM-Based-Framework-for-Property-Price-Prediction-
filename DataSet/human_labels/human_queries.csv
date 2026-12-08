@@ -1,0 +1,31 @@
+query_id,category,text,gold_city,gold_state,gold_zip_code,gold_budget_min,gold_budget_max,gold_bed_min,gold_bath_min,gold_property_type,gold_distance_km,gold_purchase_intent,gold_needs_clarification,gold_in_scope
+H001,complete request,"I need a house for sale in Jacksonville, FL, 32219. I would like at least three bedrooms, two bathrooms and can afford up to $320,000.",Jacksonville,Florida,32219,,320000,3,2,house,,unspecified,False,True
+H002,complete request,"I want to find a condo in Tampa, FL, 33606, within 4 miles of it. What’s for sale for $475,000 or less?",Tampa,Florida,33606,,475000,,,condo,6.4,unspecified,False,True
+H003,complete request,"Find Orlando, FL 32803 town homes for sale that have 2 bedrooms or more. My budget is $300,000 to $425,000.",Orlando,Florida,32803,300000,425000,2,,townhouse,,unspecified,False,True
+H004,complete request,"Anything for sale in ZIP 33125 for under $350,000? I would like to have at least one bedroom.",,,33125,,350000,1,,,,unspecified,False,True
+H005,complete request,"Our new location is Sarasota, FL 34231, and we will live in the home. Within 8 km of the city center are there houses for sale that have 3 bedrooms for a price of under $550,000?",Sarasota,Florida,34231,,550000,3,,house,8.0,owner_occupier,False,True
+H006,complete request,"Are there any houses for sale in Pensacola, FL, ZIP 32503, between $210,000 and $315,000? Need two or more bathrooms.",Pensacola,Florida,32503,210000,315000,,2,house,,unspecified,False,True
+H007,missing location,searching for 3 bedroom house for under 400k close to good schools.,,,,,400000,3,,house,,unspecified,True,True
+H008,conflicting constraints,"I am interested in purchasing a 2 Bed Condo in Orlando, FL. My minimum is $500,000, but my maximum is $350,000.",Orlando,Florida,,500000,350000,2,,condo,,unspecified,True,True
+H009,out of scope,"How much would my monthly mortgage payment be on a $300,000 house?",,,,,,,,,,unspecified,False,False
+H010,city without state,"I would like to purchase a house in Phoenix to rent. A minimum of 4 bedrooms, a max distance of 10 km from the center of the city and a price of no more than $550,000.",Phoenix,,,,550000,4,,house,10.0,investment,False,True
+H011,complete request,"I’m looking to buy a townhouse to live in near Gainesville, Florida, ZIP 32608. Would you be able to find something in a 6 km radius and under $295,000?",Gainesville,Florida,32608,,295000,,,townhouse,6.0,owner_occupier,False,True
+H012,complete request,"Are there any houses for sale in ZIP 32303 with 4 bedrooms or more? I can go up to $380,000.",,,32303,,380000,4,,house,,unspecified,False,True
+H013,complete request,"I’d like to buy a condo as an investment near Fort Lauderdale, FL, ZIP 33304. What opportunities are available in a 3 mile radius for less than $360,000?",Fort Lauderdale,Florida,33304,,360000,,,condo,4.8,investment,False,True
+H014,complete request,"Cape Coral FL 33904 home for sale of at least 3 bedrooms and 2 bathrooms? My ceiling is $500,000.",Cape Coral,Florida,33904,,500000,3,2,,,unspecified,False,True
+H015,complete request,"Could you look within 10 km of Ocala, FL, ZIP 34471, for a place to buy under $260,000? I want to have a minimum of three bedrooms.",Ocala,Florida,34471,,260000,3,,,10.0,unspecified,False,True
+H016,complete request,"Looking for a condo in Saint Petersburg, FL 33704 two bedrooms or more. What’s for sale between $350,000 and $500,000?",Saint Petersburg,Florida,33704,350000,500000,2,,condo,,unspecified,False,True
+H017,city without state,"Do you know of any townhouses for sale in Clearwater? I need at least two bedrooms and I want to stick to a price range of $340,000 or less.",Clearwater,,,,340000,2,,townhouse,,unspecified,False,True
+H018,out of scope,Is there a way for me to find a 2 bedroom rental in Tampa for under $1900/month?,,,,,,,,,,unspecified,False,False
+H019,conflicting constraints,"Search for homes for sale in ZIP 32244 – 3+ Bedrooms. Set the minimum to $340,000 and the maximum to $295,000.",,,32244,340000,295000,3,,,,unspecified,True,True
+H020,missing location,"I’m ready to buy a condo to live in. The most I can pay is $340,000 and I want at least two bathrooms.",,,,,340000,,2,condo,,owner_occupier,True,True
+H021,complete request,"What houses are for sale within 7 miles of Naples, FL, ZIP 34102, for $850,000 or less? We would need to have three bedrooms at least.",Naples,Florida,34102,,850000,3,,house,11.3,unspecified,False,True
+H022,complete request,"Can you find an apartment to buy in Boca Raton, Florida, ZIP 33432? I don't need more than one bedroom and I have $310,000 to spend.",Boca Raton,Florida,33432,,310000,,,apartment,,unspecified,False,True
+H023,complete request,"I would like to purchase a townhouse close to West Palm Beach, FL 33401. Are there any listings in the area within 5 km that are under $450k and have 2 bathrooms?",West Palm Beach,Florida,33401,,450000,,2,townhouse,5.0,unspecified,False,True
+H024,complete request,"We’re looking for a house in Delray Beach, Florida, ZIP 33444. What’s for sale within 4 miles for $400,000 to $600,000?",Delray Beach,Florida,33444,400000,600000,,,house,6.4,unspecified,False,True
+H025,complete request,Show me homes to buy within 5 km of ZIP 34741. I require 4 bedrooms and the price range is $390K or less.,,,34741,,390000,4,,,5.0,unspecified,False,True
+H026,complete request,"What condos can I buy within 3 km of Daytona Beach, Florida, ZIP 32118? Two or more bedrooms; preferably less than $330k.",Daytona Beach,Florida,32118,,330000,2,,condo,3.0,unspecified,False,True
+H027,missing location,"I want to see townhouses for sale in Florida that are under $310,000 and have at least 2 bedrooms.",,Florida,,,310000,2,,townhouse,,unspecified,True,True
+H028,city without state,"Are there any homes you can buy in the vicinity (5 miles) of Melbourne? I'm looking for at least 3 bedrooms with a price of up to $375,000.",Melbourne,,,,375000,3,,,8.0,unspecified,True,True
+H029,conflicting constraints,"Can you find a home to buy within 8 km of Gainesville, Florida? I want to spend at least $420,000, but my absolute limit is $365,000.",Gainesville,Florida,,420000,365000,,,,8.0,unspecified,True,True
+H030,out of scope,Can you prepare a list of food items for 5 simple weeknight meals?,,,,,,,,,,unspecified,False,False

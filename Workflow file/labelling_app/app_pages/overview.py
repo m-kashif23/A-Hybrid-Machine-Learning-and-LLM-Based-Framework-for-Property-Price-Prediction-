@@ -72,11 +72,17 @@ if explanation_book is not None:
     criteria = ["clarity_1_5", "usefulness_1_5", "faithfulness_1_5", "hallucination_1_5"]
     complete = int(explanation_book[criteria].apply(pd.to_numeric, errors="coerce").notna().all(axis=1).sum())
     rows.append(("Rate explanations (RO4, your copy)", complete, len(explanation_book), "You (R1), in your RO4 workbook"))
+second_round = wb.read_ratings(wb.RO4_ROUND2_BOOK)
+if second_round is not None:
+    criteria = ["clarity_1_5", "usefulness_1_5", "faithfulness_1_5", "hallucination_1_5"]
+    complete = int(second_round[criteria].apply(pd.to_numeric, errors="coerce").notna().all(axis=1).sum())
+    rows.append(("Re-rate explanations (RO4, second round)", complete, len(second_round),
+                 "You (R1) again, with the full evidence, in workbook 05"))
 
 table = pd.DataFrame(rows, columns=["Task", "Done", "Total", "Who"])
 table["Progress"] = [d / t if t else None for d, t in zip(table["Done"], table["Total"])]
 REPORT_TASKS = {"Free-form gold labels checked", "Your own queries", "Rate listings (RO3)",
-                "Rate explanations (RO4, your copy)"}
+                "Rate explanations (RO4, your copy)", "Re-rate explanations (RO4, second round)"}
 table.insert(1, "Used by the report", table["Task"].isin(REPORT_TASKS))
 table = table.sort_values("Used by the report", ascending=False, kind="stable")
 st.dataframe(table, hide_index=True, alt="Progress of each labelling task, and whether the report uses it",

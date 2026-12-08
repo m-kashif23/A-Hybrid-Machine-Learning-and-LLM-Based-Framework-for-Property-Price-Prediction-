@@ -36,6 +36,10 @@ page = st.navigation(
             st.Page("app_pages/v2_explanations.py", title="Rate explanations (RO4, your copy)",
                     icon=":material/star_rate:",
                     help="Rate 50 explanations on four criteria from 1 to 5. Saves into your RO4 workbook (R1)."),
+            st.Page("app_pages/v2_explanations_round2.py", title="Re-rate explanations (RO4, second round)",
+                    icon=":material/replay:",
+                    help="Rate the same 50 explanations again with the full evidence. Saves into the second-round "
+                         "workbook (05)."),
         ],
         "Older study (not used by the report)": older_study,
     },

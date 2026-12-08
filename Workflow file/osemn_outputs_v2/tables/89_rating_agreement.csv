@@ -3,3 +3,11 @@ author vs LLM judge,clarity,0.0,2.0,100.0
 author vs LLM judge,usefulness,0.024767801857585092,4.0,90.0
 author vs LLM judge,faithfulness,0.0,14.000000000000002,72.0
 author vs LLM judge,hallucination,0.0,16.0,72.0
+author round 1 vs round 2 (same person),clarity,0.0,2.0,100.0
+author round 1 vs round 2 (same person),usefulness,0.1821561338289962,12.0,100.0
+author round 1 vs round 2 (same person),faithfulness,0.22766957689724643,44.0,88.0
+author round 1 vs round 2 (same person),hallucination,0.24480805538074268,46.0,86.0
+author round 2 vs LLM judge,clarity,,100.0,100.0
+author round 2 vs LLM judge,usefulness,0.25742574257425743,82.0,100.0
+author round 2 vs LLM judge,faithfulness,0.0,57.99999999999999,96.0
+author round 2 vs LLM judge,hallucination,0.0,57.99999999999999,96.0

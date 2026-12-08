@@ -4,6 +4,7 @@
 !/.gitignore
 !/README.md
 !/requirements-notebook.txt
+!/requirements.txt
 
 # Small public inputs (the Kaggle listings file is NOT included; see README)
 !/DataSet/
@@ -11,6 +12,14 @@
 !/DataSet/2023_Gaz_zcta_national.txt
 !/DataSet/freeform_queries_assistant_drafted.csv
 !/DataSet/usgs_zip_facilities.csv
+
+# Human evidence: the researcher's queries and labels, and both rounds of explanation ratings
+!/DataSet/human_labels/
+/DataSet/human_labels/*
+!/DataSet/human_labels/human_queries.csv
+!/DataSet/human_labels/relevance_human_sample.csv
+!/DataSet/human_labels/explanation_ratings_author.csv
+!/DataSet/human_labels/explanation_ratings_author_round2.csv
 
 # Code and notebook
 !/Workflow file/
@@ -30,6 +39,18 @@
 /Workflow file/osemn_outputs_v2/prototype/*
 !/Workflow file/osemn_outputs_v2/prototype/bundle.json
 !/Workflow file/osemn_outputs_v2/prototype/latency_measurement.json
+
+# Rating sheets as the raters saw them, their answer keys, and the evidence behind each explanation
+!/Workflow file/osemn_outputs_v2/labelling/
+/Workflow file/osemn_outputs_v2/labelling/*
+!/Workflow file/osemn_outputs_v2/labelling/explanation_rubric.csv
+!/Workflow file/osemn_outputs_v2/labelling/explanation_rating_sheet.csv
+!/Workflow file/osemn_outputs_v2/labelling/explanation_rating_key.csv
+!/Workflow file/osemn_outputs_v2/labelling/explanation_rating_sheet_round2.csv
+!/Workflow file/osemn_outputs_v2/labelling/explanation_rating_round2_key.csv
+!/Workflow file/osemn_outputs_v2/labelling/explanation_evidence.json
+!/Workflow file/osemn_outputs_v2/labelling/relevance_human_sample.csv
+!/Workflow file/osemn_outputs_v2/labelling/relevance_human_sample_key.csv
 
 # Report figures (used in the README)
 !/Workflow file/figures/

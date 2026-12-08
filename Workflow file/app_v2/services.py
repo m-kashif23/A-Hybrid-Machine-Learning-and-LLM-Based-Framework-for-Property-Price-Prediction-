@@ -399,7 +399,8 @@ class Prototype:
             profile = core.resolve_profile(slots, None if manual_slots is not None else text, household_family)
             effective, notes = core.apply_profile_filters(slots, profile)
             result.update(profile=profile, profile_notes=notes, effective_slots=effective,
-                          constraint_flags=self.constraint_flags(effective, profile, notes))
+                          constraint_flags=self.constraint_flags(effective, profile, notes,
+                                                                 None if manual_slots is not None else text))
             t = time.perf_counter()
             found = self.hard_filter(effective)
             timings["filter_s"] = time.perf_counter() - t
@@ -430,8 +431,11 @@ class Prototype:
         return result
 
     @staticmethod
-    def constraint_flags(slots, profile="unspecified", notes=()):
-        """How each stated requirement was used: a hard filter, a ranking change, or parsed but not applied."""
+    def constraint_flags(slots, profile="unspecified", notes=(), text=None):
+        """How each stated requirement was used: a hard filter, a ranking change, or parsed but not applied.
+
+        A limit the query schema cannot hold (a maximum number of rooms, a pool, schools ...) is not extracted by
+        the parser; when the request states one, the flags say it was read but not applied."""
         flags = {}
         if slots.get("zip_code") or slots.get("city"):
             flags["location"] = "hard filter (ZIP code, or city and state)"
@@ -442,6 +446,10 @@ class Prototype:
             flags["implied by intent"] = note
         if slots.get("property_type"):
             flags["property_type"] = "parsed, not applied: the data has no property-type field"
+        unsupported = core.unsupported_limits(text)
+        if unsupported:
+            flags["not applied"] = ("read in the request but not applied, because the search has no field for "
+                                    + "; ".join(unsupported))
         flags["intent profile"] = f"{profile}: {core.INTENT_PROFILES[profile]['summary']}"
         flags["ranking"] = "soft: weighted, min-max normalised components (see the ranking table)"
         return flags
