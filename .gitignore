@@ -10,6 +10,7 @@
 /DataSet/*
 !/DataSet/2023_Gaz_zcta_national.txt
 !/DataSet/freeform_queries_assistant_drafted.csv
+!/DataSet/usgs_zip_facilities.csv
 
 # Code and notebook
 !/Workflow file/

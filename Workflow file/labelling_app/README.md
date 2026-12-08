@@ -19,7 +19,7 @@ Then open http://localhost:8502. No API key is needed.
 
 | Page | Who | Saved to |
 |---|---|---|
-| Listing relevance | the researcher (or other judges) | `relevance_labels.csv` |
+| Listing relevance | the researcher (or other judges) | `refined_relevance_labels.csv` |
 | Claims: author | the researcher | `claim_labels.csv` (`author_label`) |
 | Claims: second rater | a different person, without seeing the author's labels | `claim_labels.csv` (`second_rater_label`) |
 | Explanation ratings (clarity, usefulness, factual grounding against the evidence shown, uncertainty) | the researcher (or other readers) | `explanation_ratings.csv` |
@@ -28,6 +28,10 @@ Then open http://localhost:8502. No API key is needed.
 
 The app never shows which ranking method or explanation variant produced an item, and it never
 fills in a label by itself.
+
+Listing relevance uses the more specific R01–R06 criteria within the existing candidate lists.
+It uses the study's location database in `../osemn_outputs/prototype/property.db` for distance
+checks. The notebook's original study uses the separately saved `relevance_labels.csv`.
 
 ## Keep the sheets fixed while labelling
 

@@ -10,34 +10,41 @@ import streamlit as st
 
 st.set_page_config(page_title="Labelling", page_icon=":material/fact_check:", layout="wide")
 
+older_study = [
+    st.Page("app_pages/relevance.py", title="Listing relevance", icon=":material/format_list_numbered:",
+            help="Older study: score how well each listing suits a request, 0 to 3. Not used by the report."),
+    st.Page("app_pages/claims_author.py", title="Claims: author", icon=":material/rule:",
+            help="Older study: label each claim against its evidence object. Not used by the report."),
+    st.Page("app_pages/claims_second.py", title="Claims: second rater", icon=":material/group:",
+            help="Older study: the claims task for a second person. Not used by the report."),
+    st.Page("app_pages/ratings.py", title="Explanation ratings", icon=":material/star_rate:",
+            help="Older study: rate the older explanations 1 to 5. Not used by the report."),
+]
 page = st.navigation(
     {
         "": [
             st.Page("app_pages/overview.py", title="Start here", icon=":material/home:", default=True,
                     help="What to label, how far each task has got, and where the labels are saved."),
         ],
-        "Ranking (RO3)": [
-            st.Page("app_pages/relevance.py", title="Listing relevance", icon=":material/format_list_numbered:",
-                    help="Score how well each listing suits a request, 0 to 3. The ranking method is hidden."),
-        ],
-        "Explanations (RO4)": [
-            st.Page("app_pages/claims_author.py", title="Claims: author", icon=":material/rule:",
-                    help="Label each claim as supported, unsupported or not factual against its evidence object."),
-            st.Page("app_pages/claims_second.py", title="Claims: second rater", icon=":material/group:",
-                    help="For a second person: the same task on a fixed 20% sample, without the author's labels."),
-            st.Page("app_pages/ratings.py", title="Explanation ratings", icon=":material/star_rate:",
-                    help="Rate each explanation for clarity, usefulness, factual grounding and uncertainty, "
-                         "1 to 5."),
-        ],
-        "Parser (RO2)": [
-            st.Page("app_pages/freeform_check.py", title="Check free-form labels", icon=":material/spellcheck:",
+        "For the report (notebook v2)": [
+            st.Page("app_pages/freeform_check.py", title="Check free-form labels (RO2)", icon=":material/spellcheck:",
                     help="Read the 96 assistant-drafted queries, correct any gold value, and mark each as checked."),
-            st.Page("app_pages/own_queries.py", title="Write your own queries", icon=":material/edit_note:",
+            st.Page("app_pages/own_queries.py", title="Write your own queries (RO2)", icon=":material/edit_note:",
                     help="Write home-buying requests in your own words, with the correct value of every field."),
+            st.Page("app_pages/v2_relevance.py", title="Rate listings (RO3)", icon=":material/format_list_numbered:",
+                    help="Score 100 listings for 10 buyers from 0 to 3. Saves into the RO3 workbook."),
+            st.Page("app_pages/v2_explanations.py", title="Rate explanations (RO4, your copy)",
+                    icon=":material/star_rate:",
+                    help="Rate 50 explanations on four criteria from 1 to 5. Saves into your RO4 workbook (R1)."),
         ],
+        "Older study (not used by the report)": older_study,
     },
     position="sidebar",
 )
 
 st.title(page.title, anchor=False)
+if page.url_path in {p.url_path for p in older_study}:
+    st.warning("This page belongs to the older version of the study. Notebook v2, which produces every number in "
+               "the report, does not read these labels. Use the pages under “For the report” instead.",
+               icon=":material/history:")
 page.run()

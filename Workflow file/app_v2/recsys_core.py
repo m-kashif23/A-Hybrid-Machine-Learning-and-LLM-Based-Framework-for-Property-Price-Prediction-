@@ -245,6 +245,31 @@ def clarification_message(slots):
     return "Could you say a little more about what you need (location, budget, bedrooms)?"
 
 
+def room_relaxation(slots, rest):
+    """The lower room minimum(s) to suggest when the room requirements cannot be met together with the others.
+
+    `rest` holds the listings that meet every requirement except the room minimums. The suggestion names the
+    largest minimums that at least one of them meets (the listing with the most bedrooms, then bathrooms), and how
+    many listings would then qualify."""
+    wanted = [(f, unit) for f, unit in (("bed_min", "bedroom"), ("bath_min", "bathroom")) if slots.get(f) is not None]
+    cols = [{"bed_min": "bed", "bath_min": "bath"}[f] for f, _ in wanted]
+    rooms = rest.dropna(subset=cols) if len(rest) else rest
+    if not wanted or not len(rooms):
+        return None
+    best = rooms.sort_values(cols, ascending=False, kind="stable").iloc[0]
+    parts, keep = [], pd.Series(True, index=rooms.index)
+    for (field, unit), col in zip(wanted, cols):
+        level = int(min(best[col], slots[field]))
+        keep &= rooms[col] >= level
+        if level < slots[field]:
+            parts.append(f"{level} {unit}{'' if level == 1 else 's'}")
+    if not parts:
+        return None
+    n = int(keep.sum())
+    return (f"lower the minimum{'s' if len(parts) > 1 else ''} to {' and '.join(parts)} ({n} "
+            f"listing{'' if n == 1 else 's'} meeting the other requirements would then qualify)")
+
+
 def diagnose_no_match(slots, search, n_alternatives=5):
     """Explain an empty result. `search(slots)` returns the listings passing the hard filter.
 
@@ -278,10 +303,9 @@ def diagnose_no_match(slots, search, n_alternatives=5):
             suggestions.append(f"raise the maximum budget to about ${need:,.0f} "
                                f"({n} listing(s) would qualify within 10% of that)")
     if "rooms" in active:
-        rest = search(_without(slots, "rooms"))
-        if len(rest) and rest["bed"].notna().any():
-            suggestions.append(f"accept {int(rest['bed'].max())} bedroom(s) at most, which is what "
-                               f"{len(rest)} listing(s) meeting the other requirements offer")
+        suggestion = room_relaxation(slots, search(_without(slots, "rooms")))
+        if suggestion:
+            suggestions.append(suggestion)
     if "distance" in active:
         rest = search(_without(slots, "distance"))
         if len(rest):

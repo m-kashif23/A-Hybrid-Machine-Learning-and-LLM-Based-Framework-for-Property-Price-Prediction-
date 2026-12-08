@@ -985,7 +985,7 @@
       ],
       "fold_inner_rmse": [
         385038.9232225129,
-        355105.39531063946,
+        355105.3953106394,
         344419.60296743416,
         365882.7281944707,
         394310.98174056807
@@ -1050,7 +1050,7 @@
       "MdAPE": 32.1356,
       "RMSE_fold_sd": 46651.4893,
       "MAE_fold_sd": 7891.5135,
-      "fit_seconds_per_fold": 1.0117,
+      "fit_seconds_per_fold": 1.0628,
       "complexity": 2,
       "rank_by_RMSE": 18
     },
@@ -1066,7 +1066,7 @@
       "MdAPE": 21.4499,
       "RMSE_fold_sd": 42489.3743,
       "MAE_fold_sd": 8995.2397,
-      "fit_seconds_per_fold": 1.1299,
+      "fit_seconds_per_fold": 1.1523,
       "complexity": 2,
       "rank_by_RMSE": 17
     },
@@ -1082,7 +1082,7 @@
       "MdAPE": 23.9213,
       "RMSE_fold_sd": 38783.7905,
       "MAE_fold_sd": 8144.389,
-      "fit_seconds_per_fold": 1.1299,
+      "fit_seconds_per_fold": 1.1523,
       "complexity": 2,
       "rank_by_RMSE": 16
     },
@@ -1098,7 +1098,7 @@
       "MdAPE": 18.269,
       "RMSE_fold_sd": 30616.2322,
       "MAE_fold_sd": 6238.3524,
-      "fit_seconds_per_fold": 24.4621,
+      "fit_seconds_per_fold": 32.747,
       "complexity": 3,
       "rank_by_RMSE": 6
     },
@@ -1114,7 +1114,7 @@
       "MdAPE": 17.5518,
       "RMSE_fold_sd": 34357.7633,
       "MAE_fold_sd": 6808.1038,
-      "fit_seconds_per_fold": 23.4762,
+      "fit_seconds_per_fold": 31.2897,
       "complexity": 3,
       "rank_by_RMSE": 15
     },
@@ -1130,7 +1130,7 @@
       "MdAPE": 18.1007,
       "RMSE_fold_sd": 33072.5625,
       "MAE_fold_sd": 6608.0651,
-      "fit_seconds_per_fold": 23.4762,
+      "fit_seconds_per_fold": 31.2897,
       "complexity": 3,
       "rank_by_RMSE": 12
     },
@@ -1146,7 +1146,7 @@
       "MdAPE": 20.0903,
       "RMSE_fold_sd": 27845.9284,
       "MAE_fold_sd": 5696.156,
-      "fit_seconds_per_fold": 1.7312,
+      "fit_seconds_per_fold": 3.6764,
       "complexity": 3,
       "rank_by_RMSE": 9
     },
@@ -1162,7 +1162,7 @@
       "MdAPE": 18.9431,
       "RMSE_fold_sd": 31009.564,
       "MAE_fold_sd": 7074.5471,
-      "fit_seconds_per_fold": 1.8801,
+      "fit_seconds_per_fold": 3.0995,
       "complexity": 3,
       "rank_by_RMSE": 14
     },
@@ -1178,7 +1178,7 @@
       "MdAPE": 19.9188,
       "RMSE_fold_sd": 30271.4022,
       "MAE_fold_sd": 7377.6049,
-      "fit_seconds_per_fold": 1.8801,
+      "fit_seconds_per_fold": 3.0995,
       "complexity": 3,
       "rank_by_RMSE": 11
     },
@@ -1194,7 +1194,7 @@
       "MdAPE": 19.4082,
       "RMSE_fold_sd": 25516.417,
       "MAE_fold_sd": 5196.476,
-      "fit_seconds_per_fold": 27.9808,
+      "fit_seconds_per_fold": 36.626,
       "complexity": 3,
       "rank_by_RMSE": 1
     },
@@ -1210,7 +1210,7 @@
       "MdAPE": 18.0806,
       "RMSE_fold_sd": 30394.6458,
       "MAE_fold_sd": 6831.2752,
-      "fit_seconds_per_fold": 30.4945,
+      "fit_seconds_per_fold": 38.1128,
       "complexity": 3,
       "rank_by_RMSE": 7
     },
@@ -1226,7 +1226,7 @@
       "MdAPE": 19.0348,
       "RMSE_fold_sd": 28962.5599,
       "MAE_fold_sd": 6518.7947,
-      "fit_seconds_per_fold": 30.4945,
+      "fit_seconds_per_fold": 38.1128,
       "complexity": 3,
       "rank_by_RMSE": 4
     },
@@ -1242,7 +1242,7 @@
       "MdAPE": 19.5162,
       "RMSE_fold_sd": 26589.2661,
       "MAE_fold_sd": 5870.9715,
-      "fit_seconds_per_fold": 22.0761,
+      "fit_seconds_per_fold": 32.5711,
       "complexity": 4,
       "rank_by_RMSE": 2
     },
@@ -1258,7 +1258,7 @@
       "MdAPE": 18.0692,
       "RMSE_fold_sd": 30233.3799,
       "MAE_fold_sd": 7074.1012,
-      "fit_seconds_per_fold": 24.9463,
+      "fit_seconds_per_fold": 33.7317,
       "complexity": 4,
       "rank_by_RMSE": 8
     },
@@ -1274,7 +1274,7 @@
       "MdAPE": 19.0079,
       "RMSE_fold_sd": 29211.1669,
       "MAE_fold_sd": 7340.2775,
-      "fit_seconds_per_fold": 24.9463,
+      "fit_seconds_per_fold": 33.7317,
       "complexity": 4,
       "rank_by_RMSE": 5
     },
@@ -1290,7 +1290,7 @@
       "MdAPE": 18.3825,
       "RMSE_fold_sd": 30232.8638,
       "MAE_fold_sd": 6161.5465,
-      "fit_seconds_per_fold": 49.5665,
+      "fit_seconds_per_fold": 68.0188,
       "complexity": 4,
       "rank_by_RMSE": 3
     },
@@ -1306,7 +1306,7 @@
       "MdAPE": 17.5905,
       "RMSE_fold_sd": 33353.5431,
       "MAE_fold_sd": 6448.3312,
-      "fit_seconds_per_fold": 47.4321,
+      "fit_seconds_per_fold": 64.8463,
       "complexity": 4,
       "rank_by_RMSE": 13
     },
@@ -1322,7 +1322,7 @@
       "MdAPE": 17.962,
       "RMSE_fold_sd": 32394.0364,
       "MAE_fold_sd": 6159.3875,
-      "fit_seconds_per_fold": 47.4321,
+      "fit_seconds_per_fold": 64.8463,
       "complexity": 4,
       "rank_by_RMSE": 10
     }
@@ -2682,11 +2682,11 @@
         "configuration": "Random Forest (tuned) | raw",
         "stage": "tuned",
         "inner_tuning_RMSE": 368951.5262871251,
-        "outer_CV_RMSE": 333747.18228131835,
+        "outer_CV_RMSE": 333747.1822813183,
         "test_RMSE": 315864.8877725431,
-        "outer_CV_MAE": 127179.20228153451,
+        "outer_CV_MAE": 127179.20228153448,
         "test_MAE": 114460.53152921518,
-        "test_vs_CV_pct": -5.358036099823038
+        "test_vs_CV_pct": -5.358036099823016
       }
     ],
     "catboost_default_params": {
@@ -2762,10 +2762,10 @@
         "configuration": "Random Forest (tuned) | log1p",
         "segment": "<100k",
         "records": 16156,
-        "MAE": 44980.02306888823,
-        "RMSE": 77131.58428401986,
-        "MdAPE": 54.28091720834216,
-        "mean_signed_error": 38819.79221598145
+        "MAE": 44980.02306888824,
+        "RMSE": 77131.58428401989,
+        "MdAPE": 54.28091720834215,
+        "mean_signed_error": 38819.792215981455
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2774,8 +2774,8 @@
         "records": 106682,
         "MAE": 58738.61879344807,
         "RMSE": 86468.66568236882,
-        "MdAPE": 15.165307039641524,
-        "mean_signed_error": 4601.584948754891
+        "MdAPE": 15.165307039641826,
+        "mean_signed_error": 4601.584948754882
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2783,9 +2783,9 @@
         "segment": "500k-1M",
         "records": 33128,
         "MAE": 130999.03058956862,
-        "RMSE": 186219.0647803794,
-        "MdAPE": 13.943237366641895,
-        "mean_signed_error": -34778.535303707846
+        "RMSE": 186219.06478037944,
+        "MdAPE": 13.94323736664205,
+        "mean_signed_error": -34778.535303707824
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2794,8 +2794,8 @@
         "records": 10673,
         "MAE": 645851.5265410088,
         "RMSE": 1225739.847095088,
-        "MdAPE": 22.383048079389184,
-        "mean_signed_error": -486199.3134560922
+        "MdAPE": 22.383048079389603,
+        "mean_signed_error": -486199.31345609203
       },
       {
         "model": "Random Forest (lowest CV MAE)",
@@ -2805,7 +2805,7 @@
         "MAE": 109373.91493568134,
         "RMSE": 329372.87144641404,
         "MdAPE": 16.5830172421688,
-        "mean_signed_error": -31344.821689482298
+        "mean_signed_error": -31344.821689482284
       }
     ],
     "zip_vs_state": [
@@ -3269,14 +3269,14 @@
       "conflicting constraints": 10,
       "out of scope": 15
     },
-    "source": "drafted by an AI assistant; researcher has checked 2 of the 96 sets of gold labels",
-    "checked_by_researcher": 2,
+    "source": "drafted by an AI assistant; researcher has checked every gold label",
+    "checked_by_researcher": 96,
     "scores": [
       {
         "parser": "Rules (regular expressions)",
         "slot_precision": 0.9658385093167702,
-        "slot_recall": 0.7084282460136674,
-        "slot_F1": 0.8173455978975033,
+        "slot_recall": 0.7100456621004566,
+        "slot_F1": 0.8184210526315789,
         "exact_match": 0.21875,
         "schema_valid": 1.0,
         "clarification_F1": 0.5,
@@ -3287,9 +3287,9 @@
       {
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
         "slot_precision": 0.9820627802690582,
-        "slot_recall": 0.9977220956719818,
-        "slot_F1": 0.9898305084745762,
-        "exact_match": 0.90625,
+        "slot_recall": 1.0,
+        "slot_F1": 0.9909502262443438,
+        "exact_match": 0.9166666666666666,
         "schema_valid": 1.0,
         "clarification_F1": 0.9767441860465117,
         "scope_accuracy": 1.0,
@@ -3299,9 +3299,9 @@
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
         "slot_precision": 0.9377682403433476,
-        "slot_recall": 0.9954441913439636,
-        "slot_F1": 0.9657458563535912,
-        "exact_match": 0.8125,
+        "slot_recall": 0.997716894977169,
+        "slot_F1": 0.9668141592920355,
+        "exact_match": 0.8229166666666666,
         "schema_valid": 1.0,
         "clarification_F1": 0.9523809523809523,
         "scope_accuracy": 1.0,
@@ -3311,8 +3311,8 @@
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
         "slot_precision": 0.9085239085239085,
-        "slot_recall": 0.9954441913439636,
-        "slot_F1": 0.95,
+        "slot_recall": 0.997716894977169,
+        "slot_F1": 0.9510337323177366,
         "exact_match": 0.65625,
         "schema_valid": 1.0,
         "clarification_F1": 0.9523809523809523,
@@ -3325,8 +3325,8 @@
       {
         "parser": "Rules (regular expressions)",
         "slot_precision": 0.966,
-        "slot_recall": 0.708,
-        "slot_F1": 0.817,
+        "slot_recall": 0.71,
+        "slot_F1": 0.818,
         "clarification_F1": 0.5,
         "median_latency_s": null,
         "p95_latency_s": null,
@@ -3337,32 +3337,32 @@
       {
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
         "slot_precision": 0.982,
-        "slot_recall": 0.998,
-        "slot_F1": 0.99,
+        "slot_recall": 1.0,
+        "slot_F1": 0.991,
         "clarification_F1": 0.977,
         "median_latency_s": 1.05,
         "p95_latency_s": 2.38,
-        "exact_match_pct": 90.6,
+        "exact_match_pct": 91.7,
         "schema_valid_pct": 100.0,
         "scope_accuracy_pct": 100.0
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
         "slot_precision": 0.938,
-        "slot_recall": 0.995,
-        "slot_F1": 0.966,
+        "slot_recall": 0.998,
+        "slot_F1": 0.967,
         "clarification_F1": 0.952,
         "median_latency_s": 1.12,
         "p95_latency_s": 1.4,
-        "exact_match_pct": 81.2,
+        "exact_match_pct": 82.3,
         "schema_valid_pct": 100.0,
         "scope_accuracy_pct": 100.0
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
         "slot_precision": 0.909,
-        "slot_recall": 0.995,
-        "slot_F1": 0.95,
+        "slot_recall": 0.998,
+        "slot_F1": 0.951,
         "clarification_F1": 0.952,
         "median_latency_s": 1.3,
         "p95_latency_s": 3.48,
@@ -3406,7 +3406,7 @@
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
         "category": "complete request",
         "queries": 56,
-        "exact_match": 0.9464285714285714
+        "exact_match": 0.9642857142857143
       },
       {
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
@@ -3436,7 +3436,7 @@
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
         "category": "complete request",
         "queries": 56,
-        "exact_match": 0.9285714285714286
+        "exact_match": 0.9464285714285714
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
@@ -3494,97 +3494,193 @@
       }
     ],
     "llm_vs_rules_exact_match": [
-      0.6875,
-      0.59375,
-      0.78125
+      0.6979166666666666,
+      0.6041666666666666,
+      0.7916666666666666
     ],
-    "llm_vs_rules_reading": "the main LLM parser raises exact match by 68.8 points (95% CI 59.4 to 78.1)",
-    "main_parser_differences": 9,
+    "llm_vs_rules_reading": "the main LLM parser raises exact match by 69.8 points (95% CI 60.4 to 79.2)",
+    "main_parser_differences": 8,
     "hardest_category": "city without state"
   },
   "human_queries": {
-    "provided": false
-  },
-  "freeform_verified": {
-    "verified": 2,
-    "total": 96,
-    "corrections_applied": 0,
-    "reportable": false,
+    "provided": true,
+    "ready": true,
+    "queries": 30,
     "scores": [
       {
         "parser": "Rules (regular expressions)",
-        "slot_precision": 1.0,
-        "slot_recall": 0.5833333333333334,
-        "slot_F1": 0.7368421052631579,
-        "exact_match": 0.0,
+        "slot_precision": 0.98,
+        "slot_recall": 0.6405228758169934,
+        "slot_F1": 0.7747035573122529,
+        "exact_match": 0.13333333333333333,
         "schema_valid": 1.0,
-        "clarification_F1": 0.0,
-        "scope_accuracy": 1.0,
+        "clarification_F1": 0.42105263157894735,
+        "scope_accuracy": 0.9333333333333333,
         "median_latency_s": null,
         "p95_latency_s": null
       },
       {
         "parser": "LLM gpt-4.1-2025-04-14, strict schema",
-        "slot_precision": 1.0,
-        "slot_recall": 0.9166666666666666,
-        "slot_F1": 0.9565217391304348,
-        "exact_match": 0.5,
+        "slot_precision": 0.987012987012987,
+        "slot_recall": 0.9934640522875817,
+        "slot_F1": 0.990228013029316,
+        "exact_match": 0.8666666666666667,
         "schema_valid": 1.0,
-        "clarification_F1": 0.0,
+        "clarification_F1": 0.923076923076923,
         "scope_accuracy": 1.0,
-        "median_latency_s": 2.427,
-        "p95_latency_s": 2.463
+        "median_latency_s": 1.1675,
+        "p95_latency_s": 2.66185
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
-        "slot_precision": 1.0,
-        "slot_recall": 0.9166666666666666,
-        "slot_F1": 0.9565217391304348,
-        "exact_match": 0.5,
+        "slot_precision": 0.95,
+        "slot_recall": 0.9934640522875817,
+        "slot_F1": 0.9712460063897763,
+        "exact_match": 0.7666666666666667,
         "schema_valid": 1.0,
-        "clarification_F1": 0.0,
+        "clarification_F1": 0.8333333333333334,
         "scope_accuracy": 1.0,
-        "median_latency_s": 0.9984999999999999,
-        "p95_latency_s": 0.99895
+        "median_latency_s": 1.5419999999999998,
+        "p95_latency_s": 1.66975
       },
       {
         "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
-        "slot_precision": 0.9166666666666666,
-        "slot_recall": 0.9166666666666666,
-        "slot_F1": 0.9166666666666666,
+        "slot_precision": 0.8994082840236687,
+        "slot_recall": 0.9934640522875817,
+        "slot_F1": 0.9440993788819876,
         "exact_match": 0.5,
         "schema_valid": 1.0,
-        "clarification_F1": 0.0,
+        "clarification_F1": 0.8333333333333334,
         "scope_accuracy": 1.0,
-        "median_latency_s": 1.4935,
-        "p95_latency_s": 1.61365
+        "median_latency_s": 1.8155000000000001,
+        "p95_latency_s": 2.0632
+      }
+    ],
+    "scores_shown": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 0.98,
+        "slot_recall": 0.641,
+        "slot_F1": 0.775,
+        "clarification_F1": 0.421,
+        "median_latency_s": null,
+        "p95_latency_s": null,
+        "exact_match_pct": 13.3,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 93.3
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 0.987,
+        "slot_recall": 0.993,
+        "slot_F1": 0.99,
+        "clarification_F1": 0.923,
+        "median_latency_s": 1.17,
+        "p95_latency_s": 2.66,
+        "exact_match_pct": 86.7,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 0.95,
+        "slot_recall": 0.993,
+        "slot_F1": 0.971,
+        "clarification_F1": 0.833,
+        "median_latency_s": 1.54,
+        "p95_latency_s": 1.67,
+        "exact_match_pct": 76.7,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.899,
+        "slot_recall": 0.993,
+        "slot_F1": 0.944,
+        "clarification_F1": 0.833,
+        "median_latency_s": 1.82,
+        "p95_latency_s": 2.06,
+        "exact_match_pct": 50.0,
+        "schema_valid_pct": 100.0,
+        "scope_accuracy_pct": 100.0
+      }
+    ],
+    "main_parser_differences": 4
+  },
+  "freeform_verified": {
+    "verified": 96,
+    "total": 96,
+    "corrections_applied": 0,
+    "reportable": true,
+    "scores": [
+      {
+        "parser": "Rules (regular expressions)",
+        "slot_precision": 0.9658385093167702,
+        "slot_recall": 0.7100456621004566,
+        "slot_F1": 0.8184210526315789,
+        "exact_match": 0.21875,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.5,
+        "scope_accuracy": 0.8541666666666666,
+        "median_latency_s": null,
+        "p95_latency_s": null
+      },
+      {
+        "parser": "LLM gpt-4.1-2025-04-14, strict schema",
+        "slot_precision": 0.9820627802690582,
+        "slot_recall": 1.0,
+        "slot_F1": 0.9909502262443438,
+        "exact_match": 0.9166666666666666,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.9767441860465117,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 1.052,
+        "p95_latency_s": 2.3805
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, strict schema",
+        "slot_precision": 0.9377682403433476,
+        "slot_recall": 0.997716894977169,
+        "slot_F1": 0.9668141592920355,
+        "exact_match": 0.8229166666666666,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.9523809523809523,
+        "scope_accuracy": 1.0,
+        "median_latency_s": 1.1155,
+        "p95_latency_s": 1.402
+      },
+      {
+        "parser": "LLM gpt-4.1-mini-2025-04-14, prompt-only JSON",
+        "slot_precision": 0.9085239085239085,
+        "slot_recall": 0.997716894977169,
+        "slot_F1": 0.9510337323177366,
+        "exact_match": 0.65625,
+        "schema_valid": 1.0,
+        "clarification_F1": 0.9523809523809523,
+        "scope_accuracy": 0.9895833333333334,
+        "median_latency_s": 1.3014999999999999,
+        "p95_latency_s": 3.48275
       }
     ]
   },
   "parser_error_analysis": [
     {
-      "query set": "free-form (96, provisional labels)",
+      "query set": "free-form (96, labels checked by the researcher)",
       "failure type": "location",
       "errors": 7,
       "example_query": "Show me what you have in 60614, I can pay up to 1.1 million and need three bedrooms.",
       "example_difference": "state: gold None, returned 'Illinois'"
     },
     {
-      "query set": "free-form (96, provisional labels)",
-      "failure type": "budget",
-      "errors": 1,
-      "example_query": "Hi, could you find me a 4-bed home somewhere within 10 miles of downtown Denver, Colorado? Budget tops out at 1.2 million.",
-      "example_difference": "budget_min: gold 500000.0, returned None"
-    },
-    {
-      "query set": "free-form (96, provisional labels)",
+      "query set": "free-form (96, labels checked by the researcher)",
       "failure type": "clarification flag",
       "errors": 1,
       "example_query": "Anywhere in Florida is fine. I want a condo to rent out, 2 bedrooms, no more than $380,000.",
       "example_difference": "needs_clarification: gold True, returned False"
     },
     {
-      "query set": "free-form (96, provisional labels)",
+      "query set": "free-form (96, labels checked by the researcher)",
       "failure type": "purchase intent",
       "errors": 1,
       "example_query": "We'd love a house near Salt Lake City, Utah, inside a 20-mile radius of downtown, four bedrooms, and we can spend up to $750,000.",
@@ -4654,14 +4750,18 @@
     "with_inventory": 56
   },
   "human_relevance": {
-    "provided": false,
-    "sheet_personas": 10,
-    "sheet_listings": 100
+    "provided": true,
+    "labelled": 100,
+    "weighted_kappa": 0.2857142857142857,
+    "exact_agreement_pct": 55.00000000000001,
+    "within_one_pct": 96.0,
+    "spearman": 0.3415516586674959,
+    "human_precision_at_10": 0.91
   },
   "labelling_sheets": {
     "relevance_listings": 100,
     "explanations": 50,
-    "gold_label_queries": 94
+    "gold_label_queries": 0
   },
   "edge_cases": [
     {
@@ -4679,7 +4779,7 @@
       "parsed": "city=Seattle, state=Washington, budget_max=90000, bed_min=5, bath_min=4, property_type=house",
       "status": "conflict",
       "system response": "Each of your requirements (budget, rooms) can be met in this place on its own, but no listing meets them all together.",
-      "suggested relaxations": "raise the maximum budget to about $585,000 (1 listing(s) would qualify within 10% of that); accept 2 bedroom(s) at most, which is what 6 listing(s) meeting the other requirements offer",
+      "suggested relaxations": "raise the maximum budget to about $585,000 (1 listing(s) would qualify within 10% of that); lower the minimums to 2 bedrooms and 2 bathrooms (1 listing meeting the other requirements would then qualify)",
       "alternatives offered": 0
     },
     {
@@ -4697,7 +4797,7 @@
       "parsed": "city=Conroe, state=Texas, bed_min=12",
       "status": "no_suitable",
       "system response": "No listing in this place meets your requirements. These are the closest ones; they do not meet every requirement.",
-      "suggested relaxations": "accept 11 bedroom(s) at most, which is what 1608 listing(s) meeting the other requirements offer",
+      "suggested relaxations": "lower the minimum to 11 bedrooms (1 listing meeting the other requirements would then qualify)",
       "alternatives offered": 5
     }
   ],
@@ -4934,31 +5034,126 @@
       },
       {
         "stage": "2. Hard filter over 1,369,937 listings",
-        "seconds": 0.09925119997933507
+        "seconds": 0.1079118000343442
       },
       {
         "stage": "3. Score components for 759 candidates",
-        "seconds": 0.013877600198611617
+        "seconds": 0.014504100196063519
       },
       {
         "stage": "4. Rank and apply the per-ZIP cap",
-        "seconds": 0.0015689998399466276
+        "seconds": 0.001894799992442131
       },
       {
         "stage": "5. Evidence object with SHAP contributions (one listing)",
-        "seconds": 0.24373969994485378
+        "seconds": 0.26564059988595545
       },
       {
         "stage": "6. Grounded explanation (LLM call, median)",
         "seconds": 1.454
       }
     ],
-    "total_s": 2.734937499962747,
+    "total_s": 2.7664513001088054,
     "note": "notebook pipeline on one machine; Section 9.2 measures the deployed app"
   },
   "human_ratings": {
-    "provided": false,
-    "sheet_items": 50
+    "provided": true,
+    "author_rated": 50,
+    "author_means": {
+      "clarity": 4.02,
+      "usefulness": 3.9,
+      "faithfulness": 3.86,
+      "hallucination": 3.86
+    },
+    "author_distribution": {
+      "clarity": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 49,
+        "5": 1
+      },
+      "usefulness": {
+        "1": 0,
+        "2": 0,
+        "3": 6,
+        "4": 43,
+        "5": 1
+      },
+      "faithfulness": {
+        "1": 0,
+        "2": 0,
+        "3": 14,
+        "4": 29,
+        "5": 7
+      },
+      "hallucination": {
+        "1": 0,
+        "2": 1,
+        "3": 13,
+        "4": 28,
+        "5": 8
+      }
+    },
+    "llm_vs_author_kappa": {
+      "clarity": 0.0,
+      "usefulness": 0.024767801857585092,
+      "faithfulness": 0.0,
+      "hallucination": 0.0
+    },
+    "llm_vs_author_agreement": {
+      "clarity": {
+        "weighted_kappa": 0.0,
+        "exact_pct": 2.0,
+        "within_one_pct": 100.0
+      },
+      "usefulness": {
+        "weighted_kappa": 0.024767801857585092,
+        "exact_pct": 4.0,
+        "within_one_pct": 90.0
+      },
+      "faithfulness": {
+        "weighted_kappa": 0.0,
+        "exact_pct": 14.000000000000002,
+        "within_one_pct": 72.0
+      },
+      "hallucination": {
+        "weighted_kappa": 0.0,
+        "exact_pct": 16.0,
+        "within_one_pct": 72.0
+      }
+    },
+    "llm_vs_author_items": 50,
+    "llm_distribution": {
+      "clarity": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 50
+      },
+      "usefulness": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 2,
+        "5": 48
+      },
+      "faithfulness": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 50
+      },
+      "hallucination": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 50
+      }
+    }
   },
   "human_claims": {
     "provided": false,
@@ -4984,113 +5179,113 @@
   "prototype": {
     "measured": true,
     "live": true,
-    "measured_on": "2026-11-29",
+    "measured_on": "2026-12-08",
     "queries": 30,
     "answered": 30,
-    "cold_start_s": 5.480129699921235,
+    "cold_start_s": 4.6199803000781685,
     "stages": [
       {
         "stage": "Whole request, measured by the client over HTTP",
-        "median_s": 3.3885367000475526,
-        "mean_s": 3.4259134699978557,
-        "p95_s": 3.990627439902164,
-        "max_s": 4.241110400063917
+        "median_s": 3.089905450004153,
+        "mean_s": 3.144679993328949,
+        "p95_s": 3.7729874448268665,
+        "max_s": 4.445521499961615
       },
       {
         "stage": "Whole pipeline, measured in the app",
-        "median_s": 2.7077091499231756,
-        "mean_s": 2.8391152266568196,
-        "p95_s": 3.4691702900337984,
-        "max_s": 3.956977700116113
+        "median_s": 2.593586799921468,
+        "mean_s": 2.703699163355244,
+        "p95_s": 3.3345992951537466,
+        "max_s": 4.138498299987987
       },
       {
         "stage": "1. Parse the request (live LLM call)",
-        "median_s": 1.0509204000700265,
-        "mean_s": 1.0851980699847141,
-        "p95_s": 1.4338801849400622,
-        "max_s": 1.60195879987441
+        "median_s": 0.9336565001867712,
+        "mean_s": 1.0126327266683801,
+        "p95_s": 1.5275624250294624,
+        "max_s": 2.1207296000793576
       },
       {
         "stage": "2. Hard filter in the database",
-        "median_s": 0.01959375001024455,
-        "mean_s": 0.02473995335555325,
-        "p95_s": 0.05835711009567603,
-        "max_s": 0.06437220005318522
+        "median_s": 0.01359025004785508,
+        "mean_s": 0.017608396670160193,
+        "p95_s": 0.044016180094331475,
+        "max_s": 0.06158270011655986
       },
       {
         "stage": "3. Score components and rank",
-        "median_s": 0.020158950006589293,
-        "mean_s": 0.019020773369508484,
-        "p95_s": 0.02849082010798156,
-        "max_s": 0.030922500183805823
+        "median_s": 0.011949900072067976,
+        "mean_s": 0.012863310007378458,
+        "p95_s": 0.021051730029284944,
+        "max_s": 0.025868199998512864
       },
       {
         "stage": "4. Evidence object with SHAP contributions",
-        "median_s": 0.2510565499542281,
-        "mean_s": 0.2470409733010456,
-        "p95_s": 0.32271012484561645,
-        "max_s": 0.3478482998907566
+        "median_s": 0.16027400002349168,
+        "mean_s": 0.1701215799897909,
+        "p95_s": 0.21955893506528806,
+        "max_s": 0.2727479999884963
       },
       {
         "stage": "5. Grounded explanation (live LLM call)",
-        "median_s": 1.3819856999907643,
-        "mean_s": 1.4618344500195235,
-        "p95_s": 1.8659559150226408,
-        "max_s": 2.374512700131163
+        "median_s": 1.4667465999955311,
+        "mean_s": 1.4894144466534878,
+        "p95_s": 1.797172935027629,
+        "max_s": 1.8421210998203605
       }
     ],
     "stages_shown": [
       {
         "stage": "Whole request, measured by the client over HTTP",
-        "median_s": 3.389,
-        "mean_s": 3.426,
-        "p95_s": 3.991,
-        "max_s": 4.241
+        "median_s": 3.09,
+        "mean_s": 3.145,
+        "p95_s": 3.773,
+        "max_s": 4.446
       },
       {
         "stage": "Whole pipeline, measured in the app",
-        "median_s": 2.708,
-        "mean_s": 2.839,
-        "p95_s": 3.469,
-        "max_s": 3.957
+        "median_s": 2.594,
+        "mean_s": 2.704,
+        "p95_s": 3.335,
+        "max_s": 4.138
       },
       {
         "stage": "1. Parse the request (live LLM call)",
-        "median_s": 1.051,
-        "mean_s": 1.085,
-        "p95_s": 1.434,
-        "max_s": 1.602
+        "median_s": 0.934,
+        "mean_s": 1.013,
+        "p95_s": 1.528,
+        "max_s": 2.121
       },
       {
         "stage": "2. Hard filter in the database",
-        "median_s": 0.02,
-        "mean_s": 0.025,
-        "p95_s": 0.058,
-        "max_s": 0.064
+        "median_s": 0.014,
+        "mean_s": 0.018,
+        "p95_s": 0.044,
+        "max_s": 0.062
       },
       {
         "stage": "3. Score components and rank",
-        "median_s": 0.02,
-        "mean_s": 0.019,
-        "p95_s": 0.028,
-        "max_s": 0.031
+        "median_s": 0.012,
+        "mean_s": 0.013,
+        "p95_s": 0.021,
+        "max_s": 0.026
       },
       {
         "stage": "4. Evidence object with SHAP contributions",
-        "median_s": 0.251,
-        "mean_s": 0.247,
-        "p95_s": 0.323,
-        "max_s": 0.348
+        "median_s": 0.16,
+        "mean_s": 0.17,
+        "p95_s": 0.22,
+        "max_s": 0.273
       },
       {
         "stage": "5. Grounded explanation (live LLM call)",
-        "median_s": 1.382,
-        "mean_s": 1.462,
-        "p95_s": 1.866,
-        "max_s": 2.375
+        "median_s": 1.467,
+        "mean_s": 1.489,
+        "p95_s": 1.797,
+        "max_s": 1.842
       }
     ],
-    "llm_share_of_median_pct": 88.987971621616,
+    "llm_share_of_median_pct": 92.27908624945962,
     "median_candidates": 362.5,
     "explanation_modes": {
       "grounded LLM": 50
@@ -5114,49 +5309,49 @@
       "users": 5,
       "requests": 20,
       "answered": 20,
-      "median_change": "similar",
+      "median_change": "higher",
       "rows": [
         {
           "setting": "One user at a time",
           "requests": 30,
-          "median_s": 3.3885367000475526,
-          "mean_s": 3.4259134699978557,
-          "p95_s": 3.990627439902164,
-          "max_s": 4.241110400063917,
-          "pipeline_median_s": 2.7077091499231756,
-          "requests_per_minute": 17.513577189104417
+          "median_s": 3.089905450004153,
+          "mean_s": 3.144679993328949,
+          "p95_s": 3.7729874448268665,
+          "max_s": 4.445521499961615,
+          "pipeline_median_s": 2.593586799921468,
+          "requests_per_minute": 19.07984282257101
         },
         {
           "setting": "5 users at once",
           "requests": 20,
-          "median_s": 3.6705029499717057,
-          "mean_s": 3.6074754299479537,
-          "p95_s": 4.158308599947486,
-          "max_s": 4.340469199931249,
-          "pipeline_median_s": 3.118782850098796,
-          "requests_per_minute": 74.9720035802178
+          "median_s": 3.410552299930714,
+          "mean_s": 3.437196304986719,
+          "p95_s": 4.090532354929019,
+          "max_s": 4.307585600065067,
+          "pipeline_median_s": 2.943206449970603,
+          "requests_per_minute": 78.53321986966837
         }
       ],
       "rows_shown": [
         {
           "setting": "One user at a time",
           "requests": 30,
-          "median_s": 3.39,
-          "mean_s": 3.43,
-          "p95_s": 3.99,
-          "max_s": 4.24,
-          "pipeline_median_s": 2.71,
-          "requests_per_minute": 17.5
+          "median_s": 3.09,
+          "mean_s": 3.14,
+          "p95_s": 3.77,
+          "max_s": 4.45,
+          "pipeline_median_s": 2.59,
+          "requests_per_minute": 19.1
         },
         {
           "setting": "5 users at once",
           "requests": 20,
-          "median_s": 3.67,
-          "mean_s": 3.61,
-          "p95_s": 4.16,
-          "max_s": 4.34,
-          "pipeline_median_s": 3.12,
-          "requests_per_minute": 75.0
+          "median_s": 3.41,
+          "mean_s": 3.44,
+          "p95_s": 4.09,
+          "max_s": 4.31,
+          "pipeline_median_s": 2.94,
+          "requests_per_minute": 78.5
         }
       ]
     }
@@ -5164,22 +5359,22 @@
   "remaining_work": [
     {
       "item": "Verification of the 96 free-form gold labels (RO2)",
-      "status in this run": "Verified: 2 of 96 queries",
+      "status in this run": "Verified: 96 of 96 queries",
       "what is still needed": "Fill labelling/gold_label_verification.csv and save it as DataSet/human_labels/gold_label_verification.csv"
     },
     {
       "item": "Queries written by people (RO2)",
-      "status in this run": "Pending",
+      "status in this run": "Scored on 30 queries",
       "what is still needed": "Queries with gold slots in DataSet/human_labels/human_queries.csv"
     },
     {
       "item": "Relevance labels from people on the persona sample (RO3)",
-      "status in this run": "Pending: sheet of 100 listings is ready",
+      "status in this run": "Labelled: 100 listings",
       "what is still needed": "Fill labelling/relevance_human_sample.csv and save it as DataSet/human_labels/relevance_human_sample.csv"
     },
     {
       "item": "Explanation ratings by the author and a second rater (RO4)",
-      "status in this run": "Pending: blind sheet of 50 explanations is ready",
+      "status in this run": "Author only",
       "what is still needed": "Each rater fills labelling/explanation_rating_sheet.csv independently and saves it as explanation_ratings_author.csv / explanation_ratings_rater2.csv in DataSet/human_labels"
     },
     {
@@ -5306,6 +5501,8 @@
       "64_freeform_main_parser_differences",
       "64b_freeform_verified_scores",
       "64c_parser_error_analysis",
+      "65_human_query_parser_scores",
+      "66_human_query_main_parser_differences",
       "71_prototype_artefacts",
       "72_prototype_response_time",
       "73_prototype_concurrency",
@@ -5322,7 +5519,8 @@
       "84_explanation_auto_faithfulness",
       "85_explanation_hallucination_types",
       "86_llm_rubric_ratings",
-      "87_persona_definitions"
+      "87_persona_definitions",
+      "89_rating_agreement"
     ],
     "report_figures": [
       "3.4",

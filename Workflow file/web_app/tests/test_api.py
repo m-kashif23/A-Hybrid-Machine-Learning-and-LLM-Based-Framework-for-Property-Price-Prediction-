@@ -381,3 +381,16 @@ def test_answer_carries_the_requested_location_for_the_map(client, no_key):
     data = client.post("/api/recommend", json={"manual": {"city": "Houston", "state": "Texas", "budget_max": 450000, "distance_km": 15}}).json()
     assert data["anchor"] and data["anchor"]["label"].startswith("Houston, Texas")
     assert all(l["latitude"] is not None for l in data["listings"])
+
+
+def test_room_relaxation_names_a_lower_minimum():
+    """A conflict on rooms is answered with a lower minimum that a listing meets, never with 'at most'."""
+    import pandas as pd
+    from backend.pipeline import core
+    rest = pd.DataFrame({"bed": [1, 2, 2, 3], "bath": [1, 1, 2, 1]})
+    text = core.room_relaxation({"bed_min": 5, "bath_min": 4}, rest)
+    assert text.startswith("lower the minimums to 3 bedrooms and 1 bathroom") and "(1 listing " in text
+    assert "at most" not in text
+    assert core.room_relaxation({"bed_min": 12}, rest).startswith("lower the minimum to 3 bedrooms (1 listing ")
+    assert core.room_relaxation({"bed_min": 2}, rest) is None          # already met: nothing to lower
+    assert core.room_relaxation({"bed_min": 5}, rest.iloc[0:0]) is None

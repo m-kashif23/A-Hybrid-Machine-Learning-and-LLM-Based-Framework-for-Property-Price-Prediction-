@@ -20,9 +20,10 @@ with st.expander("Rules for the gold values", icon=":material/help:"):
         "- **State**: full name (Texas, not TX). Leave it empty when the query does not give it, even if you know it.\n"
         "- **Budgets**: plain US dollars. **Distance**: kilometres, one decimal (1 mile = 1.609344 km).\n"
         "- **Property type**: house, apartment, condo or townhouse; empty for 'home' or 'place'.\n"
-        "- **Needs clarification**: ticked when no city and no ZIP code is given, or the minimum budget is above "
-        "the maximum.\n"
-        "- **In scope**: unticked when the text is not a request to find a home to buy.")
+        "- **Needs clarification**: for a request to buy a home, ticked when no city and no ZIP code is given, or "
+        "the minimum budget is above the maximum.\n"
+        "- **In scope**: unticked when the text is not a request to find a home to buy. Then leave every other "
+        "field empty and Needs clarification unticked.")
 
 
 def go_to_next_unchecked():
@@ -35,6 +36,8 @@ def go_to_next_unchecked():
 
 if "freeform_choice" not in st.session_state:
     st.session_state["freeform_choice"] = next((q for q in ids if not checked.get(q, False)), ids[0])
+else:  # store it again: its label changes on save, and the browser's old label would send the box back to F001
+    st.session_state["freeform_choice"] = st.session_state["freeform_choice"]
 done = int(checked.sum())
 st.progress(done / len(ids), text=f"{done} of {len(ids)} queries checked")
 choice = st.selectbox("Query", ids, key="freeform_choice",
@@ -52,23 +55,27 @@ def number_or_none(value):
     return None if pd.isna(number) else float(number)
 
 
+def number_box(container, label, column, **options):
+    """A number box that can be emptied. Streamlit lets a box be cleared only when it starts empty, so it starts
+    empty and the saved value is put in through Session State."""
+    key = f"freeform_{column}_{choice}"
+    if key not in st.session_state:
+        st.session_state[key] = number_or_none(row[column])
+    return container.number_input(label, value=None, key=key, min_value=0.0, **options)
+
+
 with st.form(f"freeform_form_{choice}", border=True):
     a, b, c = st.columns(3)
     city = a.text_input("City", value=text_or_none(row["gold_city"]) or "")
     state = b.text_input("State (full name)", value=text_or_none(row["gold_state"]) or "")
     zip_code = c.text_input("ZIP code", value=text_or_none(row["gold_zip_code"]) or "", max_chars=5)
     a, b, c = st.columns(3)
-    budget_min = a.number_input("Minimum budget (USD)", value=number_or_none(row["gold_budget_min"]), min_value=0.0,
-                                step=10_000.0, format="%.0f")
-    budget_max = b.number_input("Maximum budget (USD)", value=number_or_none(row["gold_budget_max"]), min_value=0.0,
-                                step=10_000.0, format="%.0f")
-    distance = c.number_input("Distance limit (km)", value=number_or_none(row["gold_distance_km"]), min_value=0.0,
-                              step=0.1, format="%.1f")
+    budget_min = number_box(a, "Minimum budget (USD)", "gold_budget_min", step=10_000.0, format="%.0f")
+    budget_max = number_box(b, "Maximum budget (USD)", "gold_budget_max", step=10_000.0, format="%.0f")
+    distance = number_box(c, "Distance limit (km)", "gold_distance_km", step=0.1, format="%.1f")
     a, b, c, d = st.columns(4)
-    bed = a.number_input("Minimum bedrooms", value=number_or_none(row["gold_bed_min"]), min_value=0.0, step=1.0,
-                         format="%.0f")
-    bath = b.number_input("Minimum bathrooms", value=number_or_none(row["gold_bath_min"]), min_value=0.0, step=1.0,
-                          format="%.0f")
+    bed = number_box(a, "Minimum bedrooms", "gold_bed_min", step=1.0, format="%.0f")
+    bath = number_box(b, "Minimum bathrooms", "gold_bath_min", step=1.0, format="%.0f")
     types = ["(not stated)"] + io.PROPERTY_TYPES
     current_type = text_or_none(row["gold_property_type"])
     property_type = c.selectbox("Property type", types, index=types.index(current_type) if current_type in types else 0)
@@ -86,6 +93,9 @@ if submitted:
     if in_scope and needs_clarification != (not has_place or conflicting):
         st.error("Needs clarification should be ticked exactly when there is no city and no ZIP code, or when the "
                  "minimum budget is above the maximum. Correct it and save again.", icon=":material/error:")
+    elif not in_scope and needs_clarification:
+        st.error("An out-of-scope query keeps Needs clarification unticked. Correct it and save again.",
+                 icon=":material/error:")
     else:
         index = frame.index[frame["query_id"].astype(str).eq(choice)][0]
         frame.loc[index, ["gold_city", "gold_state", "gold_zip_code"]] = [city.strip() or pd.NA,

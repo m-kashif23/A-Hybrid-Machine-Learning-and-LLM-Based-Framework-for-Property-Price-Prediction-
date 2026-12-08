@@ -31,9 +31,11 @@ with st.form("new_query", clear_on_submit=True, border=True):
     intent = d.selectbox("Purchase intent", io.INTENTS)
     a, b = st.columns(2)
     needs_clarification = a.checkbox("Needs clarification",
-                                     help="Ticked when there is no city and no ZIP code, or the minimum budget is "
-                                          "above the maximum")
-    in_scope = b.checkbox("In scope", value=True, help="Unticked when the text is not a request to find a home to buy")
+                                     help="For a request to buy a home: ticked when there is no city and no ZIP "
+                                          "code, or the minimum budget is above the maximum")
+    in_scope = b.checkbox("In scope", value=True, help="Unticked when the text is not a request to find a home to buy. "
+                                                       "Then leave every other field empty and Needs clarification "
+                                                       "unticked.")
     added = st.form_submit_button("Add this request", icon=":material/add:", type="primary")
 
 if added:
@@ -45,6 +47,9 @@ if added:
         st.error("Needs clarification should be ticked exactly when there is no city and no ZIP code, or when the "
                  "minimum budget is above the maximum. The request was not added; enter it again with the box "
                  "set accordingly.", icon=":material/error:")
+    elif not in_scope and needs_clarification:
+        st.error("An out-of-scope request keeps Needs clarification unticked. The request was not added; enter it "
+                 "again with the box unticked.", icon=":material/error:")
     else:
         numbers = pd.to_numeric(queries["query_id"].astype(str).str.lstrip("H"), errors="coerce")
         next_number = int(numbers.max()) + 1 if numbers.notna().any() else 1

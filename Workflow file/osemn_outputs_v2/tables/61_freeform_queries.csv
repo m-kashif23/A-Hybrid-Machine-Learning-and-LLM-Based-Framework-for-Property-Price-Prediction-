@@ -1,7 +1,7 @@
 query_id,category,text,gold_city,gold_state,gold_zip_code,gold_budget_min,gold_budget_max,gold_bed_min,gold_bath_min,gold_property_type,gold_distance_km,gold_purchase_intent,gold_needs_clarification,gold_in_scope
 F001,complete request,"My wife and I are relocating to Austin, Texas and want a house with at least three bedrooms and two bathrooms. We can't go above $650,000 and we'll be living there ourselves.",Austin,Texas,,,650000.0,3.0,2.0,house,,owner_occupier,False,True
 F002,complete request,"Looking for a condo in Miami, FL for under 400 grand, one bedroom is enough. Planning to rent it out.",Miami,Florida,,,400000.0,1.0,,condo,,investment,False,True
-F003,complete request,"Hi, could you find me a 4-bed home somewhere within 10 miles of downtown Denver, Colorado? Budget tops out at 1.2 million.",Denver,Colorado,,500000.0,1200000.0,4.0,,,16.1,unspecified,False,True
+F003,complete request,"Hi, could you find me a 4-bed home somewhere within 10 miles of downtown Denver, Colorado? Budget tops out at 1.2 million.",Denver,Colorado,,,1200000.0,4.0,,,16.1,unspecified,False,True
 F004,complete request,"townhouse, Charlotte NC, 2+ beds, max 350k",Charlotte,North Carolina,,,350000.0,2.0,,townhouse,,unspecified,False,True
 F005,complete request,"We need a place to live in Seattle, Washington with 3 bedrooms and at least 2 bathrooms, no more than 20 km from the city centre, and our limit is $900k.",Seattle,Washington,,,900000.0,3.0,2.0,,20.0,owner_occupier,False,True
 F006,complete request,"Show me investment properties in Phoenix, Arizona priced between $250,000 and $400,000 with at least two bedrooms.",Phoenix,Arizona,,250000.0,400000.0,2.0,,,,investment,False,True

@@ -1,0 +1,258 @@
+zip_code,category,name,source_id,source_accessed
+07003,Fire / EMS station,Bloomfield Fire Department Station 3,4535e70e-c7d9-4e77-9e75-039b7302a963,2026-12-04
+07003,School,Franklin Elementary School,9bf5aac7-96e0-4e04-921d-4c1a19456909,2026-12-04
+07003,College,Bloomfield College,6a1a9358-c0d4-44b1-b526-4749783ea45f,2026-12-04
+07017,School,Patrick F Healy Middle School,b5c98da7-ceb9-4123-8b7c-309abc3fa096,2026-12-04
+07017,Fire / EMS station,East Orange Fire Department - Station 3,7bc0f117-1ff9-4bd7-aa34-1cfbaf42e146,2026-12-04
+07018,School,Ecole Toussaint Louverture,4e0b65d9-dee1-4d7a-8b48-bd47bd417737,2026-12-04
+07018,Hospital / medical centre,CareWell Health Medical Center,b1d8c857-5fe1-414d-ab90-0fb5b47062c0,2026-12-04
+07018,Fire / EMS station,East Orange Fire Department - Station 5,99b8cf98-2a73-4016-8507-036e691b826e,2026-12-04
+07050,School,Lincoln Avenue School,cb7d3fcd-6e1f-4685-9ffe-e910c74dffc3,2026-12-04
+07050,Fire / EMS station,City of Orange Township Fire Department,b421508e-ade8-40ce-894f-8d0e94a956ba,2026-12-04
+07050,Police station,Orange Township Police Department,8cb46867-5003-480f-96dc-9ac76b83c9d9,2026-12-04
+07093,School,Harry L Bain School,6017f341-327a-4955-984b-a5b0ecb68b9d,2026-12-04
+07093,Fire / EMS station,North Hudson Regional Fire and Rescue - Squad 7,32e3f53f-8a3c-4fff-8503-5538757d38d0,2026-12-04
+07093,Police station,West New York Police Department,8ca864fa-cc65-4c13-9f04-04f54bac2710,2026-12-04
+07103,School,Clara Muhammad School,d5851edc-1d9e-4952-9d20-bc7a95a2572f,2026-12-04
+07103,Hospital / medical centre,University Hospital,5bd7f40b-25ca-4b0e-9861-f3fee5c215a9,2026-12-04
+07103,Fire / EMS station,Newark Fire Department Engine 11,03602cc6-7e01-4a6e-831c-d87d502fe875,2026-12-04
+07107,School,DCF Regional School - Essex Campus,e62f0997-c854-404c-b15f-5c355f7b1426,2026-12-04
+07107,Fire / EMS station,Newark Fire Department Engine 15,72114ac8-9bd3-45a0-b8a8-0177a989a4dc,2026-12-04
+07107,Hospital / medical centre,Silver Lake Hospital,b258565c-aa3b-4e8f-905e-52a9a26b7ef2,2026-12-04
+07111,Police station,New Jersey State Police Troop B Metro North Station,ae04e0c5-76e4-4efc-bd99-58ffcf617eca,2026-12-04
+07111,Fire / EMS station,Irvington Fire Department Headquarters,36b64d63-d770-4167-8e51-0d9d9521b534,2026-12-04
+07111,School,Mount Vernon Elementary School,4ba88c45-9446-4920-ac61-58aaaf05dc74,2026-12-04
+07112,Hospital / medical centre,Newark Beth Israel Medical Center,fe5025ac-ece3-47ae-96b7-6e108001c249,2026-12-04
+07112,School,Bruce Street School,8c736f2b-9d7e-44ed-8511-dfd5887b8a63,2026-12-04
+07112,Fire / EMS station,Newark Fire Department Engine 29 Ladder 10,0afb4242-2fc4-4178-82bf-c5a03b9cfc3d,2026-12-04
+07114,Police station,New Jersey State Police Troop D Newark Station,25260911-4a6b-4b60-9c03-26b8dbe0cbac,2026-12-04
+07114,Fire / EMS station,Newark Fire Department Engine 19,f0a00d4a-eade-4056-8f89-8a4925ba90cb,2026-12-04
+07114,School,Link Community Charter School,b4e05b3c-35dd-4877-832b-da3d5c6e85ff,2026-12-04
+07307,School,Jersey City Global Charter School,15ae1b1b-23f2-4f5e-b8a9-3efea8e865b3,2026-12-04
+07307,Fire / EMS station,Jersey City Fire Department Engine 11,66d9569d-2f54-4ade-aa7e-ecb78465ff50,2026-12-04
+07307,Police station,Jersey City Police Department North District,f0f53451-2c3c-4400-994b-c3c611219be2,2026-12-04
+10469,School,Public School 121X The Throop School,eb2284de-aa24-4859-ba6a-5d928a882045,2026-12-04
+10469,Fire / EMS station,Fire Department New York Engine 97,a074d359-b408-4b1c-a7b4-c52d44a84781,2026-12-04
+10473,School,Public School 182,35463eb7-d6e6-4703-9173-ae895ce86c73,2026-12-04
+10473,Fire / EMS station,Fire Department New York Engine 96 Ladder 54,7e7c3977-d28f-4bde-89c1-9a2bac9c896d,2026-12-04
+10473,Police station,New York Police Department 43rd Precinct Station,ddd5f040-c6a2-4467-ac82-b1c0f775011d,2026-12-04
+11003,School,Clara H Carlson School,bacca155-5233-4489-bba3-bb7c0974dfb3,2026-12-04
+11003,Fire / EMS station,Belmont Hook and Ladder Company 1,1df13e94-1afe-400c-aef4-5e4f34fd8be2,2026-12-04
+11003,Police station,Nassau County Police Department 5th Precinct,07037ea6-06b2-4576-80ab-d22b5b9384e4,2026-12-04
+11207,School,Public School 149 Danny Kaye,edfb6ac4-4527-4fc1-9193-def9bc1637ae,2026-12-04
+11207,Fire / EMS station,Fire Department New York Engine 290 Ladder 103,7a788478-0c5f-49ee-b2a7-c14f5c8d89d1,2026-12-04
+11208,School,Public School 159 Isaac Pitkin,6f46b53d-af1b-47d6-967b-8c8b8669f5b1,2026-12-04
+11208,Fire / EMS station,Fire Department New York Engine 236,689f6361-2d0e-4eb6-94b6-627fab8ec307,2026-12-04
+11208,Police station,New York Police Department 75th Precinct Station,7c40633e-e6e8-4693-99a8-55445a114010,2026-12-04
+11212,School,Riverdale Avenue Middle School,2502d240-fbbc-4126-8d05-b792da047d95,2026-12-04
+11212,Fire / EMS station,Brooklyn Fire Station,269a216c-9a01-4c19-83e1-16e3b2c4f7cf,2026-12-04
+11212,Hospital / medical centre,Brookdale Hospital and Medical Center,8c28a013-b03a-4cb7-95e4-902e343bb397,2026-12-04
+11233,School,Public School 28 The Warren Prep Academy,2d5088da-d75e-47fe-bf8e-4f73f3131410,2026-12-04
+11233,Fire / EMS station,Fire Department New York Engine 227,c2a7ee66-3ef8-4bbd-a14f-40cb371d3d59,2026-12-04
+11234,School,Public School 236K The Mill Basin School,60a272da-3ed7-4832-94e6-998221e5068c,2026-12-04
+11234,Fire / EMS station,Fire Department New York Engine 323,b3018205-36b0-4f47-877d-ee985ddaf957,2026-12-04
+11236,School,Great Commission Christian School,b6a94321-54d4-42c4-a42c-6b225143ffe9,2026-12-04
+11236,Fire / EMS station,Brooklyn Fire Station,4448f78a-b146-4c26-94b7-b8022d28d2e2,2026-12-04
+11236,Police station,New York Police Department 69th Precinct Station,e8df5ccc-fa98-45ee-9426-523f7e7e13a9,2026-12-04
+11237,School,Public School 123K The Suydam Magnet School for STEAM,434e9681-7a5b-4517-a5c1-88565bfc0513,2026-12-04
+11237,Hospital / medical centre,Wyckoff Heights Medical Center,7f863604-4709-4e8d-9f8d-7086eaad0931,2026-12-04
+11237,Fire / EMS station,Fire Department New York Battalion 28 Engine 271 Ladder 124,7aff31e2-fe5c-415b-8691-cd8b569229c9,2026-12-04
+11412,School,Public School 136Q The Roy Wilkins School,194b630a-9bd7-4d52-b088-1bd4ab4dd805,2026-12-04
+11412,Fire / EMS station,Fire Department New York Battalion 54 Engine 317 and Ladder 165,b282d1eb-e450-41e5-9edc-e08f752bb7bc,2026-12-04
+11418,School,Public School 56 Harry Eichler School,ffa2a83c-6691-46c4-8087-bd2dbf33fa40,2026-12-04
+11418,College,Yeshiva Shaar Hatorah College,a20bc3f7-c779-4cae-b445-7c745ea5fffb,2026-12-04
+11418,Police station,New York Police Department 102nd Precinct,7940459f-0145-498c-8ae7-df97eb498aca,2026-12-04
+11422,School,Public School 138 Sunrise,e7f0af58-3ac3-45a6-8af1-eab4539017d3,2026-12-04
+11422,Fire / EMS station,Fire Department New York Engine 314,8d27605f-0960-47e4-a46f-5b4225679b06,2026-12-04
+48091,School,Great Oaks Academy,63caef45-2dd7-4bf2-a2a8-6d5a44d70f9c,2026-12-04
+48091,Fire / EMS station,Warren Fire Department Station 3,3ac15222-5b7c-4d2d-9ccb-be8bc6d368c7,2026-12-04
+48091,Hospital / medical centre,Insight Surgical Hospital,7ff61a83-d989-45ab-a2ae-b984813a2b81,2026-12-04
+48125,School,Madison Elementary School,530a9e10-9a42-4a23-96e9-3f51374c77c4,2026-12-04
+48125,Fire / EMS station,Dearborn Heights Fire Department Station 1,78fa637f-bc40-4ccc-acbb-77b9e786d817,2026-12-04
+48125,Police station,Dearborn Heights Police Department,e2870192-b863-4c30-96f0-7f7c34c0681c,2026-12-04
+48185,School,Edison Elementary School,b396d019-c819-4d87-9a0f-4f8d670da038,2026-12-04
+48185,Fire / EMS station,Westland Fire Department Station 1,457295d5-d999-42f6-b746-f987df96b301,2026-12-04
+48185,Police station,Westland Police Department,47f6f895-a191-4293-99d7-0aa40c906bba,2026-12-04
+48203,Fire / EMS station,Detroit Fire Department Engine 44 Ladder 18,06e8a6c7-1cac-484e-8195-09646a19252a,2026-12-04
+48203,School,Greenfield Union Elementary Middle School,1e46f224-8fb6-4d7d-90d8-cfb2f335d4f6,2026-12-04
+48203,Police station,Highland Park Police Department,957603ea-1603-4547-ab01-2c46f4febf1e,2026-12-04
+48204,Fire / EMS station,Detroit Fire Department Engine 42 Ladder 21,0d00fd28-9dcc-46b7-a4a1-fc92276aa91f,2026-12-04
+48204,School,Saint John Lutheran School,f6a800d7-1161-4bc1-bfb2-a0b8b6ce8bbf,2026-12-04
+48204,Police station,Detroit Police Department - Precinct 10,e02c7274-4052-4001-a074-dce2ddc28104,2026-12-04
+48206,College,Sacred Heart Major Seminary,53649f37-3273-41be-aef5-1e7892f98ab0,2026-12-04
+48206,Fire / EMS station,Detroit Fire Department Engine 39,b6366389-65c3-4fa4-bdae-91036abdc0a4,2026-12-04
+48206,School,Durfee Elementary - Middle School,6f73dc9c-7cfa-43b6-83ce-5e1c34cdae37,2026-12-04
+48207,Fire / EMS station,Detroit Fire Department Engine 9 Ladder 6,b245542f-f642-40e3-96ba-ed1cf3f95988,2026-12-04
+48207,School,Detroit Academy of Arts and Sciences,d58821fd-152c-4d6b-8d5e-a48ab585a2b5,2026-12-04
+48208,School,George Crockett Academy,a4f09a57-d347-400f-a2e6-31efd94af6a4,2026-12-04
+48208,Fire / EMS station,Detroit Fire Department Squad 4,8304cf91-3093-4329-a926-6af16706ec36,2026-12-04
+48210,School,Munger Elementary-Middle School,851d96f7-1648-4246-a0fc-6cd2321c8790,2026-12-04
+48210,Fire / EMS station,Detroit Fire Department Ladder 22,8fdd6054-7481-4e0a-9c1b-27f06c6273a0,2026-12-04
+48211,School,Oakland International Academy,584da5a1-235a-4b5a-bc94-1f3e7633e0ff,2026-12-04
+48211,Fire / EMS station,Detroit Fire Department Squad 3,dee01abb-7f7a-4063-b157-95392e07e90c,2026-12-04
+48212,School,Frontier International Academy,ff3ed89b-7e35-4bcf-8e46-e50f2db8be5a,2026-12-04
+48212,Police station,Hamtramck Police Department,dbfc4dd3-7489-48f0-bc70-c46ed9035774,2026-12-04
+48212,Fire / EMS station,Hamtramck Fire Department,637adb72-a1fc-4950-835e-f5bd99d06a49,2026-12-04
+48221,School,Bagley Elementary School of Journalism and Technology,1b4a91c6-9262-4487-8fd4-7d15117d7813,2026-12-04
+48221,Fire / EMS station,Detroit Fire Department,cac45cb8-6929-46e1-beff-13b2269360aa,2026-12-04
+48221,College,University of Detroit Mercy,0335e3e9-de25-46e9-b055-39b20049c4b5,2026-12-04
+48223,School,Gompers Elementary Middle School,552fa13a-1d6c-4f99-9db3-4f17f6c5bdf5,2026-12-04
+48223,Fire / EMS station,Detroit Fire Department Engine 57,c8f5f80f-0662-4535-88cb-fe929c606041,2026-12-04
+48224,School,Ronald Brown Academy,079e29da-11f5-4ee4-81b3-3b40f51b61c7,2026-12-04
+48224,Fire / EMS station,Detroit Fire Department Engine 58,6d8cd91f-8c46-4529-8405-ba69090c39c7,2026-12-04
+48225,Fire / EMS station,Harper Woods Fire Department,49bc3362-709e-4fcb-ad6f-df238610e654,2026-12-04
+48225,School,Beacon Elementary School,df3c4976-214b-4470-bd74-29ab6813f65b,2026-12-04
+48225,Police station,Harper Woods Police Department,5563ed56-0c10-4bd2-b39f-30cf1cd694ec,2026-12-04
+48227,School,Burns Elementary Middle School,8c8c9278-6a09-4d29-bea6-b8a82ee19bd2,2026-12-04
+48227,Police station,Detroit Police Department 2nd Precinct,012edc35-11cf-4960-8150-5089a3b3bb7a,2026-12-04
+48227,Fire / EMS station,Detroit Fire Department Engine 53 Ladder 25,e87dd5ed-ad6d-41b0-8197-513c35bd226c,2026-12-04
+48235,School,University YES Academy,1571e5f7-2262-4cc1-8292-a66b991dba8a,2026-12-04
+48235,Hospital / medical centre,Select Specialty Hospital - Northwest Detroit,2784e068-bceb-4d96-933b-a0bf61c28d2b,2026-12-04
+48235,Fire / EMS station,Detroit Fire Department Engine 59,2aa0b404-eb2a-4491-b4dd-34e4fcd50214,2026-12-04
+48238,Fire / EMS station,Detroit Fire Department Engine 40 Ladder 17,3a73350c-844a-46fc-8d63-c1080e24458a,2026-12-04
+48238,School,Joy Preparatory Academy,06d85b7a-8baa-43f1-ab74-1f200cd8cfc1,2026-12-04
+77004,College,Texas Southern University,9e9fe94d-c579-4e03-957d-ab630ec2e0bc,2026-12-04
+77004,School,Blackshear Elementary School,03031c42-a21e-4131-89ad-bac5c04753ee,2026-12-04
+77004,Police station,Texas Southern University Police Department,2f11a7c2-cd99-4365-be94-03b8f8885b08,2026-12-04
+77007,Fire / EMS station,Houston Fire Department Station 6,7ae009be-1efb-48b1-a414-39dcdc8a1e57,2026-12-04
+77007,School,Memorial Elementary School,9f249b18-d3f7-49f7-a18b-b5cc33f11f55,2026-12-04
+77009,School,Clemente Martinez Elementary School,baceb501-ba21-4284-9176-5adbb18d2cf4,2026-12-04
+77009,Fire / EMS station,Houston Fire Department Station 12,bc3d56a0-4794-4582-8981-140f29afe720,2026-12-04
+77021,School,Saint Peter the Apostle Catholic School,e1e9c91c-f42f-4d2a-a6f4-d30b19eb41e9,2026-12-04
+77021,Police station,Houston Independent School District Police Department,8df29530-acf2-4b2b-9304-71ff4c962d2d,2026-12-04
+77021,Fire / EMS station,Houston Fire Department Station 46,994b4a8b-3cf3-4ef3-8902-0dd1ec66385e,2026-12-04
+77025,School,Longfellow Elementary School,0a0d36d8-815a-416b-91dc-0acf02e3dbab,2026-12-04
+77025,Fire / EMS station,Houston Fire Department Station 21,d0fc554e-1c25-4296-8789-0d51cb6d95b1,2026-12-04
+77026,School,Fleming Middle School,df000de0-2b55-47a6-bb40-5f390dcdaab4,2026-12-04
+77026,Fire / EMS station,Houston Fire Department Station 39,d6a2b3b6-8aea-4021-be90-9acf0ab676a7,2026-12-04
+77026,Hospital / medical centre,Lyndon Baines Johnson General Hospital,0943fc08-9903-4652-9bd1-1589322a799d,2026-12-04
+77033,Fire / EMS station,Houston Fire Department Station 35,4399d393-9367-47a0-9497-a7dd602d0d34,2026-12-04
+77033,School,Jones Futures Academy,4769ca22-56b8-448e-abab-240626c44f06,2026-12-04
+77036,School,Neff Elementary School,8f984a7a-fae4-47c4-9636-2aa0430dad7d,2026-12-04
+77036,Police station,Houston Police Department Ranchester Substation,38d275eb-d003-4fd8-82b6-66bd68705e8e,2026-12-04
+77036,Fire / EMS station,Houston Fire Department Station 10,3e8d3e9a-af48-4b39-9110-1af74bb85a6b,2026-12-04
+77045,School,Hobby Elementary School,9e3ec7db-dd61-4c4e-aaec-78536ffd5c2b,2026-12-04
+77045,Fire / EMS station,Houston Fire Department Station 47,b73a9f95-043b-4a0d-9082-9e0560c4bd9e,2026-12-04
+77045,Police station,Houston Police Department - Southwest Division,12472e6a-070f-4a3e-9018-b56352aca043,2026-12-04
+77051,School,Reynolds Elementary School,5a724496-1f3a-4a85-992e-07f68ba3f4a2,2026-12-04
+77051,Police station,Houston Police Department - Sunnyside,0da88ffa-dff1-4649-83b5-649cf06c417f,2026-12-04
+77051,Fire / EMS station,Houston Fire Department Station 24,bc4c213d-477d-4850-b8b6-81744e1cc634,2026-12-04
+77055,School,Saint Mark Lutheran School,6981c541-b33a-4acf-ad5f-7685ab607115,2026-12-04
+77055,Police station,Spring Valley Police Department,ca37812e-b0eb-4c79-8e84-f727f5df4a47,2026-12-04
+77055,Fire / EMS station,Houston Fire Department Station 49,fc1cf3c4-6106-45b7-9df8-bd568ad3d079,2026-12-04
+77057,School,Briargrove Elementary School,6d397b31-d49d-4b4c-97dc-0dd5eff6cd28,2026-12-04
+77057,Fire / EMS station,Houston Fire Department Station 28,88d29e02-fdc3-4155-b883-7436e72e6218,2026-12-04
+77076,Fire / EMS station,Houston Fire Department Station 58,ded20fb8-15e5-4086-a4e7-5b81fcda61d3,2026-12-04
+77076,School,De Chaumes Elementary School,c978765c-5842-48ee-a9ae-d8ab70294989,2026-12-04
+77087,Fire / EMS station,Houston Fire Department Station 26,feeefbab-7886-408f-8d6f-be1918499462,2026-12-04
+77087,School,Golfcrest Elementary School,20bc7d6b-cf12-4b02-b1b5-d04dab37d112,2026-12-04
+77087,Hospital / medical centre,Pine Valley Specialty Hospital,dfd5d2d5-0cff-4911-84a5-23568030da07,2026-12-04
+77088,School,Caraway Elementary School,dd879d5a-0d41-4650-98b2-d65fa2de59b0,2026-12-04
+77088,Police station,Houston Police Department - North Division,31d60306-748d-4ac2-892c-ef48d6372888,2026-12-04
+77088,College,Lone Star College - Victory Center,3567fe55-70b7-4b14-bcbf-39aaade4ee0a,2026-12-04
+77091,School,Brazos School for Inquiry and Creativity,33b9fc9d-d2d7-46a6-ae8c-3f19f2c5bced,2026-12-04
+77091,Hospital / medical centre,United Memorial Medical Center,78608f80-1455-4088-925f-ae1dec95aeba,2026-12-04
+77091,Police station,Harris County Constable's Office Precinct 1 Annex 31,9f2360ca-9a1f-4ad9-b7ba-2a56ca9196cc,2026-12-04
+77093,School,Coop Elementary School,d0ca34ca-3ccc-4d22-8920-f23b5455f1c1,2026-12-04
+77093,Fire / EMS station,Westfield Road Volunteer Fire Department Station 2,08b63b03-11bb-4b64-92ad-9d9a1830aff2,2026-12-04
+77096,School,Meyerland Performing and Visual Arts Middle School,d0826f9b-195d-4759-bb70-eaf937e1567f,2026-12-04
+78201,School,Benjamin Franklin Elementary School,30b162d9-65be-4d5a-9ee8-28288337108b,2026-12-04
+78201,Fire / EMS station,Balcones Heights Fire Department,067f3d33-8406-4d87-bea9-f01368d3f73e,2026-12-04
+78201,Hospital / medical centre,Methodist Hospital Texsan,61c8057c-124a-40c1-816a-2af342e56dc8,2026-12-04
+78207,School,Lorenzo De Zavala Elementary School,1e00af2f-3526-44ea-abf3-b5f1b054f73d,2026-12-04
+78207,Fire / EMS station,San Antonio Fire Department Station 8,943923ee-605b-4aa2-98a0-478eeea4f39e,2026-12-04
+78207,College,Our Lady of the Lake University - San Antonio,b2f6349f-f282-437c-b162-d67fa4f6b815,2026-12-04
+78211,School,Miguel Carrillo Jr Elementary School,e3a1969a-2781-4b3e-907f-63460e172718,2026-12-04
+78211,Fire / EMS station,San Antonio Fire Department Station 25,1ea50598-79a0-4cd4-9f2d-a713c3da1d57,2026-12-04
+78211,Police station,San Antonio Police Department - South Substation,62c12d0f-9596-4211-b570-eb01f1928232,2026-12-04
+78218,School,Saint Thomas More Catholic School,43042c12-14b2-4206-87d2-018cb8c7ea04,2026-12-04
+78218,Fire / EMS station,San Antonio Fire Department Station 38,5484a23b-0b48-4c48-b4da-b33aeb1ba432,2026-12-04
+78220,School,IDEA Harvey E Najim,3cf5e210-168c-40d2-a4a1-5ae3e02fa4f6,2026-12-04
+78220,Fire / EMS station,San Antonio Fire Department Station 18,cfca2562-d1b2-4171-9eb1-cbb37a5028e7,2026-12-04
+78221,School,Julian C Gallardo Elementary School,b8b5edcf-963e-4848-9f22-e3db7a5663c1,2026-12-04
+78221,Police station,Bexar County Constable Precinct 1,1458753f-08b9-471d-a4da-071fb0908c7c,2026-12-04
+78221,Fire / EMS station,San Antonio Fire Department Station 2,696eb706-e077-4054-b986-394767743741,2026-12-04
+78222,School,Salado Elementary School,ad18da25-d2b0-4039-8f7f-4b77ce5ff668,2026-12-04
+78222,Fire / EMS station,San Antonio Fire Department Station 20,1862e985-3e0f-47f3-87a3-f524d31b1e67,2026-12-04
+78222,Police station,Bexar County Constable's Office Precinct 4,6dbf3032-a46a-41eb-a5a7-269dc3c83f54,2026-12-04
+78228,School,Woodlawn Hills Elementary School,ef1d548e-b437-4252-98fd-5849a5c0a854,2026-12-04
+78228,Fire / EMS station,San Antonio Fire Department Station 27,e5a68d60-c3a3-4c1b-a3ec-2220ba88e07c,2026-12-04
+78233,School,Woodstone Elementary School,4c666df0-7b2d-4fb8-ac4d-bf5e73071f61,2026-12-04
+78233,Hospital / medical centre,Methodist Hospital Northeast,6997641e-e0f2-46d7-a249-ac68bc4f04d6,2026-12-04
+78233,Police station,Live Oak Police Department,4d2fa3f0-efc7-4882-b260-06ff98bdd748,2026-12-04
+78237,School,Edgewood Fine Arts Academy,d1a90332-c6f8-4f7e-a872-fcf333be1afd,2026-12-04
+78237,Fire / EMS station,San Antonio Fire Department Station 33,9cfd48bb-853b-4c64-9036-90786a44bdf3,2026-12-04
+78240,School,Somerset Academy Oaks,3a0cc3c4-5026-4cb1-a6f7-3c5b1c34ec6f,2026-12-04
+78240,Hospital / medical centre,Methodist Ambulatory Surgery Hospital,c205122d-5517-496b-a421-e143a02115f0,2026-12-04
+78240,Fire / EMS station,San Antonio Fire Department Station 42,661443c2-aedc-4ce4-87a4-e7ffb1c19768,2026-12-04
+78244,School,Paschall Elementary School,75afa65f-e2cb-4a46-a47c-b32cd98ae6b3,2026-12-04
+78245,School,Bobbye Behlau Elementary School,036810f6-1df1-40da-8470-7f22614d9775,2026-12-04
+78245,Fire / EMS station,Bexar County Emergency Services District Number 2 Fire Station 123,a97b700f-fdb5-4b11-898c-0ae4623c514a,2026-12-04
+78247,School,San Antonio Country Day Montessori School,3eee8e92-dad6-4514-8d08-f330afa69dc3,2026-12-04
+78247,Fire / EMS station,San Antonio Fire Department Station 40,a28c0eb8-9d7a-442a-8ed7-9c9a7dd9fd6b,2026-12-04
+78247,Police station,San Antonio Police Department - North Substation,5712e518-c511-4723-a192-ab8a78429b30,2026-12-04
+78251,School,Earl Warren High School,024cb373-a62f-4562-b863-45fa1fa1d24a,2026-12-04
+78251,College,Hallmark University,aada5d74-3280-46de-a8ea-73fd3497f94d,2026-12-04
+78251,Fire / EMS station,San Antonio Fire Department Station 45,d4ec1add-e606-46bd-8528-e94c0f037d9c,2026-12-04
+78252,Police station,Southwest Independent School District Police Department,2a180002-1a59-47ce-85c4-cc2ee4fc7250,2026-12-04
+78252,School,Southwest Elementary School,d26a736f-d3db-4a77-9276-e13d80114281,2026-12-04
+78253,School,Chumbley Elementary School,cb8b3b8e-4f22-4e3e-a3a7-6e7e15f021fd,2026-12-04
+78253,Fire / EMS station,Geronimo Village Volunteer Fire Department Station 2,9a34ea86-8bc5-4c2f-8737-a4a5f58d9f54,2026-12-04
+78254,School,Kay Franklin Elementary School,09850817-35d6-40ef-bcc3-a17369a64367,2026-12-04
+78254,Fire / EMS station,District 7 Fire and Rescue,ff15ac3e-3c82-48d4-bdaf-1abf9fa4e7d3,2026-12-04
+89101,School,Halle Hewetson Elementary School,d8a7c227-9e5f-4d1d-a0f6-51f2db4f25ff,2026-12-04
+89101,Police station,Las Vegas Metropolitan Police Department Downtown Area Command,6afb6add-1375-42d2-a970-4c2b9738d3a2,2026-12-04
+89101,Fire / EMS station,Las Vegas Fire and Rescue Station 8,29d4131d-9c74-49be-8692-9ac7bfff88c8,2026-12-04
+89102,School,Rex Bell Elementary School,2598bafd-b7ba-4153-9035-11bb07180dc4,2026-12-04
+89102,Fire / EMS station,Las Vegas Fire and Rescue Station 10,b2d72a04-a25d-42f5-bca7-491bc97ca2dc,2026-12-04
+89103,School,Thiriot Elementary School,cc061f1b-129f-433d-91a5-767794a1083e,2026-12-04
+89103,Hospital / medical centre,Sana Behavioral Health Hospital,0ca9031f-c3b8-4d13-9678-11b28f5a20ff,2026-12-04
+89104,School,Knudson Academy of the Arts,2e3dc20c-7438-4a4a-9b19-b2fe956a8774,2026-12-04
+89104,Hospital / medical centre,Department of Veterans Affairs Southern Nevada Healthcare System - Northeast Primary Care Clinic,a88aac14-6aad-4df9-8c1b-de2125ad9539,2026-12-04
+89106,School,Mabel Hoggard Math and Science Magnet Elementary School,2bfeae68-9503-4155-8e6a-00ae22d3b850,2026-12-04
+89106,Fire / EMS station,Las Vegas Fire and Rescue Station 106,5eb71b62-2643-4f5c-8589-c8c1048c0017,2026-12-04
+89106,Police station,Las Vegas Metropolitan Police Department Bolden Area Command,5e9faafc-54cb-473d-b5fc-30cec6161a38,2026-12-04
+89107,School,Red Rock Elementary School,e080f601-e2f6-4bec-a96c-3848fc8a7657,2026-12-04
+89108,School,J Harold Brinley Middle School,9538d685-3fe1-48ae-bd74-b9854ad2babf,2026-12-04
+89108,Fire / EMS station,Las Vegas Fire and Rescue Station 9,462c83d7-d8c4-4357-8d6c-98c7481144f5,2026-12-04
+89109,School,Dean Petersen Elementary School,13769e5e-77d1-4ac6-b269-0a0fed0d7cb6,2026-12-04
+89109,Hospital / medical centre,Sunrise Children's Hospital,6bf17584-222b-441c-b0a1-b7bec90ee82e,2026-12-04
+89117,Police station,Las Vegas Metropolitan Police Department - Spring Valley Command Substation,2cfc472c-3bea-47df-8455-e2eb920dd9df,2026-12-04
+89117,School,Derfelt Elementary School,e9afc431-14b9-4793-8a25-811d8696cb13,2026-12-04
+89118,Police station,Nevada Highway Patrol Southern Command,ae07acbd-5731-44f2-9505-c6e36cf57c08,2026-12-04
+89118,School,Helen Jydstrup Elementary School,41a2f7a8-94e1-43b5-b3a3-80b17ec57e45,2026-12-04
+89118,Hospital / medical centre,Spring Valley Hospital Medical Center,53845d19-eb8e-403a-9206-634f502bb68c,2026-12-04
+89119,Police station,Las Vegas Metropolitan Police Department Airport Bureau,e37de0de-ab9f-4ace-8901-0795a13b9a9b,2026-12-04
+89119,Fire / EMS station,Clark County Fire Department Station 13,b455f27f-3157-402d-9671-a05dd23ecebb,2026-12-04
+89119,School,Gene Ward Elementary School,ce4c4734-57c2-4029-89a7-c27daeed39dd,2026-12-04
+89147,School,Clifford J Lawrence Junior High School,1fbb156c-14c2-43ed-b037-46c714211063,2026-12-04
+91950,School,John Otis Elementary School,6c94ce5e-5e41-4634-b522-959c51d2f0d7,2026-12-04
+91950,Fire / EMS station,National City Fire Department Station 34,81cbf4aa-a5a9-42e4-83f8-be1704e7769e,2026-12-04
+91950,Police station,National City Police Department,449b2b53-e585-448a-a942-86a0b572b9a8,2026-12-04
+91977,School,Bancroft Elementary School,bf4d1f40-495e-4e2a-8ab2-b738691ea84c,2026-12-04
+91977,Fire / EMS station,San Miguel Consolidated Fire Protection District Station 14,aa39977c-687c-4aff-80af-76263f4453cb,2026-12-04
+92102,School,Golden Hill K - 8 School,ae375728-4e5f-4ee9-b5df-63b8bb3ac864,2026-12-04
+92102,Police station,San Diego Police Department - Logan Heights Storefront,1f5e6178-ea95-43e7-abff-bded1acee8ab,2026-12-04
+92102,Fire / EMS station,San Diego Fire Rescue Department Station 11,a323bfe0-ec13-46a8-add6-ea4fca632446,2026-12-04
+92105,School,John Marshall Elementary School,826adc9a-5f61-495b-8c67-33bc615a9cd4,2026-12-04
+92105,Fire / EMS station,San Diego Fire Rescue Department Station 26,327e1905-8535-4d28-9949-83a2b4fe1178,2026-12-04
+92105,Police station,San Diego Police Department - Mid City Division,a2852ba3-373c-4e70-836a-b8ee213bcbc2,2026-12-04
+92108,School,The Institute For Effective Education - Cook Education Center,f1cd6593-67e4-4abb-a3d7-e9341234417c,2026-12-04
+92108,College,Devry University San Diego,bb0f61e7-c8dc-49f5-b44c-93e317aefa36,2026-12-04
+92108,Fire / EMS station,San Diego Fire Rescue Department Station 45,ae381e5b-12b5-4da0-b967-4f8e0bedccdc,2026-12-04
+92111,College,San Diego Mesa College,8ccfc7ec-faf2-4bbc-94eb-48fb8f623390,2026-12-04
+92111,Police station,Mesa College Police Department Station,6f2ac1d3-4ff7-49d1-852e-71c0e09899a1,2026-12-04
+92111,School,San Diego Center For Children Academy,cfc260fc-c4f1-43f0-90c7-108797a4fa92,2026-12-04
+92113,School,Emerson Elementary School,3277d3ac-1ae5-44a6-bb95-22277c6d95fb,2026-12-04
+92113,Fire / EMS station,San Diego Fire Rescue Department Station 19,9d335e3a-8bd8-4e57-ac23-c991bfd0d4ae,2026-12-04
+92113,College,Concorde Career College San Diego Campus,d798d898-20c0-450b-ad9d-ff34ff1eafe5,2026-12-04
+92114,School,Encanto Elementary School,acf83f3e-023e-4918-9080-c58b07e095a7,2026-12-04
+92114,Fire / EMS station,San Diego Fire Rescue Department Station 51,5e0848ad-5087-473f-a789-411d6ab62ecd,2026-12-04
+92114,Police station,San Diego Police Department - Southeastern Division,b692fecd-5b17-4e68-be0f-8ddf5c555ea6,2026-12-04
+92115,School,Saint Katharine Drexel Academy,bf1ada12-7128-4d22-ac9c-269f4608cd65,2026-12-04
+92115,College,Bethel Seminary San Diego,bbc16f3b-fa49-46ff-86ea-26e41df70ab0,2026-12-04
+92115,Fire / EMS station,San Diego Fire Rescue Department Station 10,57a2fa43-c259-43d2-81e9-c27853cc50bb,2026-12-04
+92120,School,Marvin Elementary School,d95cfa4a-602a-4bb2-a2a9-52d39e36fad7,2026-12-04
+92120,Fire / EMS station,San Diego Fire Rescue Department Station 31,0c1308de-5b06-4fe0-b885-c3c47ac24629,2026-12-04
+92120,Hospital / medical centre,Kaiser Permanente Zion Medical Center,7a2d00d5-8f53-4917-a174-66c48d4717f9,2026-12-04
+92139,School,San Diego School of Creative and Performing Arts,3aa3a9be-97b4-47ad-bde9-d1a50a540dc3,2026-12-04

@@ -1,0 +1,5 @@
+comparison,criterion,weighted_kappa,exact_pct,within_one_pct
+author vs LLM judge,clarity,0.0,2.0,100.0
+author vs LLM judge,usefulness,0.024767801857585092,4.0,90.0
+author vs LLM judge,faithfulness,0.0,14.000000000000002,72.0
+author vs LLM judge,hallucination,0.0,16.0,72.0

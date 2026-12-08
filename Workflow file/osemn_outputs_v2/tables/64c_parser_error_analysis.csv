@@ -1,6 +1,5 @@
 query set,failure type,errors,example_query,example_difference
-"free-form (96, provisional labels)",location,7,"Show me what you have in 60614, I can pay up to 1.1 million and need three bedrooms.","state: gold None, returned 'Illinois'"
-"free-form (96, provisional labels)",budget,1,"Hi, could you find me a 4-bed home somewhere within 10 miles of downtown Denver, Colorado? Budget tops out at 1.2 million.","budget_min: gold 500000.0, returned None"
-"free-form (96, provisional labels)",clarification flag,1,"Anywhere in Florida is fine. I want a condo to rent out, 2 bedrooms, no more than $380,000.","needs_clarification: gold True, returned False"
-"free-form (96, provisional labels)",purchase intent,1,"We'd love a house near Salt Lake City, Utah, inside a 20-mile radius of downtown, four bedrooms, and we can spend up to $750,000.","purchase_intent: gold 'unspecified', returned 'owner_occupier'"
+"free-form (96, labels checked by the researcher)",location,7,"Show me what you have in 60614, I can pay up to 1.1 million and need three bedrooms.","state: gold None, returned 'Illinois'"
+"free-form (96, labels checked by the researcher)",clarification flag,1,"Anywhere in Florida is fine. I want a condo to rent out, 2 bedrooms, no more than $380,000.","needs_clarification: gold True, returned False"
+"free-form (96, labels checked by the researcher)",purchase intent,1,"We'd love a house near Salt Lake City, Utah, inside a 20-mile radius of downtown, four bedrooms, and we can spend up to $750,000.","purchase_intent: gold 'unspecified', returned 'owner_occupier'"
 template (360),location,4,"Show me apartment listings in ZIP code 32092 priced between $775,000 and $1,325,000 with 1 or more bedrooms and at least 3 bathrooms as our first home.","state: gold None, returned 'Florida'"

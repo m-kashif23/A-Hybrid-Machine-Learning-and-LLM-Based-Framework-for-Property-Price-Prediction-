@@ -1,5 +1,4 @@
 query_id,category,text,differences
-F003,complete request,"Hi, could you find me a 4-bed home somewhere within 10 miles of downtown Denver, Colorado? Budget tops out at 1.2 million.","budget_min: gold 500000.0, returned None"
 F024,complete request,"We'd love a house near Salt Lake City, Utah, inside a 20-mile radius of downtown, four bedrooms, and we can spend up to $750,000.","purchase_intent: gold 'unspecified', returned 'owner_occupier'"
 F044,complete request,"Show me what you have in 60614, I can pay up to 1.1 million and need three bedrooms.","state: gold None, returned 'Illinois'"
 F057,city without state,"Find a 2-bedroom condo in Chicago under $450,000.","state: gold None, returned 'Illinois'"

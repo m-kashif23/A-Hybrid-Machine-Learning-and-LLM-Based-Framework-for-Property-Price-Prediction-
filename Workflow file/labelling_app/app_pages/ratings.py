@@ -45,6 +45,8 @@ def go_to_next_unrated():
 
 if "rating_choice" not in st.session_state:
     st.session_state["rating_choice"] = next((b for b in ids if not rated(b)), ids[0])
+else:  # store it again: its label changes once rated, and the browser's old label would send the box back to the first
+    st.session_state["rating_choice"] = st.session_state["rating_choice"]
 finished = sum(rated(b) for b in ids)
 st.progress(finished / len(ids), text=f"{finished} of {len(ids)} explanations rated on all four criteria")
 

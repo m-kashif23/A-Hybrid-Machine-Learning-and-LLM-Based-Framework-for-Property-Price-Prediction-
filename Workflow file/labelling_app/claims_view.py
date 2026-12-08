@@ -32,6 +32,9 @@ def show(column):
     examples = sorted(sheet["example"].unique())
     totals = sheet.groupby("example").size()
     done = {e: int(sheet.loc[sheet["example"].eq(e), "claim_id"].isin(saved.index).sum()) for e in examples}
+    # The labels show progress, so they change as claims are saved, and the browser identifies the choice by its
+    # label. Store the choice again first, or the old label matches nothing and the box falls back to the first one.
+    st.session_state[f"{column}_example"] = st.session_state.get(f"{column}_example", examples[0])
     choice = st.selectbox("Recommendation", examples, key=f"{column}_example",
                           format_func=lambda e: f"Recommendation {e + 1}  ({done[e]} of {totals[e]} claims labelled)")
 
