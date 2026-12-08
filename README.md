@@ -114,7 +114,7 @@ python tools/vercel_data.py upload          # needs BLOB_READ_WRITE_TOKEN; then 
 python tools/vercel_data.py check           # do the local data and notebook outputs match vercel_data.json?
 ```
 
-The workflow needs two repository secrets: `VERCEL_TOKEN` (a Vercel access token) and `BLOB_READ_WRITE_TOKEN`
+The root `vercel.json` turns off Vercel's own builds of this repository, which would lack the data. The workflow needs two repository secrets: `VERCEL_TOKEN` (a Vercel access token) and `BLOB_READ_WRITE_TOKEN`
 (the Blob store's token). A manual deploy from local files still works and does not use git:
 
 ```bash

@@ -12,6 +12,8 @@
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/deploy-groundwork.yml
+# Turns off Vercel's own builds of this repository: they would lack the app data; the workflow above deploys
+!/vercel.json
 
 # Small public inputs (the Kaggle listings file is NOT included; see README)
 !/DataSet/
