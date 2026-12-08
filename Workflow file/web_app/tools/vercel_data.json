@@ -1,0 +1,31 @@
+{
+  "store": "groundwork-data (private Vercel Blob)",
+  "uploaded": "2026-12-09",
+  "notebook_outputs_sha256": {
+    "results_manifest.json": "bd6e2153af653d6705e6610e9cda64505a2231bcb582523761946a3739e4a9b0",
+    "prototype/bundle.json": "fa1b7af7928e54b441d80b7a880de5b7039076d6b94141c6d9644772d96bd018"
+  },
+  "files": [
+    {
+      "name": "property.db",
+      "bytes": 157880320,
+      "sha256": "c8b0aeb69705b14bc3577e8a2142c85f30f9d1569aa806ef0e1e73ca91848c41",
+      "pathname": "prototype/c8b0aeb69705b14b/property.db",
+      "url": "https://bqwdiyy2w64tpybj.private.blob.vercel-storage.com/prototype/c8b0aeb69705b14b/property.db"
+    },
+    {
+      "name": "inventory_matrix.npz",
+      "bytes": 22631104,
+      "sha256": "e2712fb9f9e20a5347f65a440022f1cfcf6abe3d7e8e471308007b5e1df8c475",
+      "pathname": "prototype/e2712fb9f9e20a53/inventory_matrix.npz",
+      "url": "https://bqwdiyy2w64tpybj.private.blob.vercel-storage.com/prototype/e2712fb9f9e20a53/inventory_matrix.npz"
+    },
+    {
+      "name": "price_model.joblib",
+      "bytes": 537275,
+      "sha256": "1b200781335cf7a89ab0db74e9ad5262800ed106e31e80e9bf092cff1e4feffc",
+      "pathname": "prototype/1b200781335cf7a8/price_model.joblib",
+      "url": "https://bqwdiyy2w64tpybj.private.blob.vercel-storage.com/prototype/1b200781335cf7a8/price_model.joblib"
+    }
+  ]
+}

@@ -6,6 +6,13 @@
 !/requirements-notebook.txt
 !/requirements.txt
 
+# Automatic deploy of Groundwork to Vercel (only this workflow; other .github content stays local)
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/deploy-groundwork.yml
+
 # Small public inputs (the Kaggle listings file is NOT included; see README)
 !/DataSet/
 /DataSet/*

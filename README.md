@@ -101,8 +101,21 @@ python -m pytest tests -q -p no:cacheprovider    # tests
 python tools/notebook_parity.py                  # compares the web app's top ten with the notebook's ranking functions
 ```
 
-**Deploying Groundwork to Vercel.** The deployment is built from local files, because the generated data is
-not in this repository. Building and deploying the bundle does not use git.
+**Deploying Groundwork to Vercel.** Every push to `main` deploys the site automatically
+(`.github/workflows/deploy-groundwork.yml`). The three generated data files the app needs (listings database,
+inventory matrix, price model) are not in this repository; they are kept in a private Vercel Blob store, and
+`Workflow file/web_app/tools/vercel_data.json` records their checksums and the notebook outputs they belong to.
+The workflow downloads and verifies them, assembles the bundle and deploys it. It refuses to deploy if the
+committed notebook outputs no longer match the uploaded data, so after a notebook run upload the new data first:
+
+```bash
+cd "Workflow file/web_app"
+python tools/vercel_data.py upload          # needs BLOB_READ_WRITE_TOKEN; then commit vercel_data.json with the outputs
+python tools/vercel_data.py check           # do the local data and notebook outputs match vercel_data.json?
+```
+
+The workflow needs two repository secrets: `VERCEL_TOKEN` (a Vercel access token) and `BLOB_READ_WRITE_TOKEN`
+(the Blob store's token). A manual deploy from local files still works and does not use git:
 
 ```bash
 cd "Workflow file/web_app"
