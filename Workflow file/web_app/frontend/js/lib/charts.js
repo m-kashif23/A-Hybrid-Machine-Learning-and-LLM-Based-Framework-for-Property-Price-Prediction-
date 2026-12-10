@@ -265,10 +265,15 @@ export function lineChart(el, { points, xFormat = fmt.int, yFormat = fmt.usdComp
  * Sorting happens in the browser unless `onSort(key, descending)` is given (server-side sorting).
  * With `onRow(row)` a row can be picked by click or Enter; `rowKey(row)` keeps the pick across re-sorting.
  */
+let tableCaptions = 0;
+
 export function dataTable({ columns, rows, sort, descending = false, onSort, emphasis, dense = false, caption, onRow, rowKey }) {
   let picked = null;
   const state = { sort, descending };
   const wrap = h("div", { class: "table-wrap" });
+  // The caption is a paragraph after the table, not a <caption>: a <caption> is as wide as the whole table, so on a
+  // table that scrolls sideways its end was cut off. The paragraph wraps at the visible width and stays in view.
+  const captionId = caption ? `table-caption-${++tableCaptions}` : null;
   const render = () => {
     let shown = rows;
     if (!onSort && state.sort) {
@@ -281,8 +286,7 @@ export function dataTable({ columns, rows, sort, descending = false, onSort, emp
         return state.descending ? -order : order;
       });
     }
-    clear(wrap, h("table", { class: `table${dense ? " table--dense" : ""}${onRow ? " table--pickable" : ""}` },
-      caption ? h("caption", { class: "micro", style: { captionSide: "bottom", padding: "10px 14px", textAlign: "left" } }, caption) : null,
+    clear(wrap, h("table", { class: `table${dense ? " table--dense" : ""}${onRow ? " table--pickable" : ""}`, "aria-describedby": captionId },
       h("thead", null, h("tr", null, columns.map((c) => {
         const active = state.sort === c.key;
         const th = h("th", { scope: "col", class: c.numeric ? "is-num" : null, "aria-sort": active ? (state.descending ? "descending" : "ascending") : null });
@@ -304,7 +308,8 @@ export function dataTable({ columns, rows, sort, descending = false, onSort, emp
         const value = row[c.key];
         const content = c.format ? c.format(value, row) : (value === null || value === undefined || value === "" ? "–" : value);
         return h("td", { class: c.numeric ? "is-num" : null }, content);
-      }))))));
+      }))))),
+      caption ? h("p", { id: captionId, class: "micro table-caption" }, caption) : null);
   };
   render();
   wrap.setSort = (key, desc) => { state.sort = key; state.descending = desc; };
