@@ -394,3 +394,29 @@ def test_room_relaxation_names_a_lower_minimum():
     assert core.room_relaxation({"bed_min": 12}, rest).startswith("lower the minimum to 3 bedrooms (1 listing ")
     assert core.room_relaxation({"bed_min": 2}, rest) is None          # already met: nothing to lower
     assert core.room_relaxation({"bed_min": 5}, rest.iloc[0:0]) is None
+
+
+def test_examiner_access_code_guards_pages_and_api(client, monkeypatch):
+    """With GROUNDWORK_ACCESS_CODE set, nothing is served without the code (HTTP Basic, any user name)."""
+    monkeypatch.setattr(config, "access_code", lambda: "exam-code-123")
+    for path in ("/", "/api/health", "/api/listings?limit=1"):
+        refused = client.get(path)
+        assert refused.status_code == 401, path
+        assert refused.headers["www-authenticate"].startswith("Basic")
+        assert refused.headers["cache-control"] == "no-store"
+        assert "examiners only" in refused.text
+        assert client.get(path, auth=("examiner", "wrong-code")).status_code == 401, path
+    assert client.get("/api/health", headers={"Authorization": "Basic not-base64!"}).status_code == 401
+    assert client.get("/api/health", auth=("examiner", "exam-code-123")).status_code == 200
+    assert client.get("/", auth=("anyone", "exam-code-123")).status_code == 200
+
+
+def test_site_is_open_without_an_access_code(client, monkeypatch):
+    monkeypatch.setattr(config, "access_code", lambda: None)
+    assert client.get("/api/health").status_code == 200
+    assert client.get("/").status_code == 200
+
+
+def test_access_code_comes_from_the_environment(monkeypatch):
+    monkeypatch.setenv(config.ACCESS_CODE_SETTING, "from-env")
+    assert config.access_code() == "from-env"

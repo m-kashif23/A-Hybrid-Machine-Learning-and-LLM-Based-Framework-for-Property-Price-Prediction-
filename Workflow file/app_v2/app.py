@@ -80,8 +80,10 @@ def listing_table(frame, with_score=True):
         "price": st.column_config.NumberColumn("Listed price (observation date unknown)", format="dollar"),
         "sold_status_proxy": st.column_config.NumberColumn("Model estimate (sold-status proxy, 2021–2022)", format="dollar"),
         "estimate_range": st.column_config.TextColumn(
-            "Estimate ± typical error", help=f"The estimate plus and minus the model's median percentage error "
-            f"({error_pct}%) on ZIP codes it never saw. Roughly half of homes sell outside this range."),
+            "Indicative range (estimate ± typical error)", help=f"An indicative range, not a statistically validated "
+            f"prediction interval: the estimate plus and minus the model's overall median absolute percentage error "
+            f"({error_pct}%) on ZIP codes it never saw. Half of those held-out estimates missed the sold price by more "
+            f"than {error_pct}%, and errors are larger in low-confidence segments."),
         "vs_estimate": st.column_config.NumberColumn("Listed vs estimate", format="%.1f%%"),
         "note": st.column_config.TextColumn("Note", width="large"),
         "bed": "Bedrooms", "bath": "Bathrooms",

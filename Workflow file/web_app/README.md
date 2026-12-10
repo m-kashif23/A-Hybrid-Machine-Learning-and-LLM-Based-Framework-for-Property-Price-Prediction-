@@ -97,6 +97,20 @@ All optional; see `.env.example`. `GROUNDWORK_PORT` changes the port, `GROUNDWOR
 `GROUNDWORK_LLM_WINDOW_SECONDS` set the language-model request limit per visitor (30 per 10 minutes
 by default).
 
+## Examiner access code
+
+The listings come from a Kaggle dataset released for educational use and scraped from realtor.com,
+whose terms do not allow showing them on another site without permission. The hosted copy should
+therefore be open to examiners only.
+
+Set `GROUNDWORK_ACCESS_CODE` to turn this on. Every page and every `/api/...` call then asks for
+the code: the browser shows its sign-in box, any user name is accepted, and the password is the code.
+Without the variable, or with it empty, the site is open as before.
+
+On Vercel: Project → Settings → Environment Variables, add `GROUNDWORK_ACCESS_CODE` for Production,
+then redeploy so the new value is read. Give the code to examiners with the report, not in the
+repository.
+
 ## Guards added on 2026-11-17
 
 - Requests that arrive under a host name other than `127.0.0.1` or `localhost` are refused while the app is bound to this machine.

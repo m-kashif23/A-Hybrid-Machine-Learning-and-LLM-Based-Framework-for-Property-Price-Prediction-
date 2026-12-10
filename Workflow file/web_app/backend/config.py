@@ -61,6 +61,18 @@ def setting(name, default=None):
     return default if value is None or value == "" else value
 
 
+ACCESS_CODE_SETTING = "GROUNDWORK_ACCESS_CODE"
+
+
+def access_code():
+    """The examiner access code, or None when the site is open to everyone.
+
+    Set GROUNDWORK_ACCESS_CODE (on the hosted copy: a Vercel environment variable, then redeploy) and every page
+    and data request needs it; the browser asks for a user name (any) and a password (the code). Read on every
+    request, so the setting is never cached in the process."""
+    return setting(ACCESS_CODE_SETTING)
+
+
 def _usable(key):
     return key if key and "paste-your" not in key and "your-key" not in key else None
 

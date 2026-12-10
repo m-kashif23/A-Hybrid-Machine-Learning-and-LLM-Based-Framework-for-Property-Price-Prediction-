@@ -2,8 +2,10 @@
 
 Run from the web_app folder with:  python run.py
 """
+import base64
 import json
 import logging
+import secrets
 import threading
 import time
 import uuid
@@ -14,7 +16,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
@@ -64,6 +66,38 @@ async def headers_and_timing(request: Request, call_next):
         log.info("%s %s -> %s in %.0f ms", request.method, path, response.status_code,
                  1000 * (time.perf_counter() - started))
     return response
+
+
+ACCESS_REALM = 'Basic realm="Groundwork (examiners)", charset="UTF-8"'
+ACCESS_MESSAGE = ("Groundwork is open to examiners only. Enter any user name and, as the password, "
+                  "the access code supplied with the research report.")
+
+
+def access_granted(request: Request, code: str) -> bool:
+    """True when the request carries HTTP Basic credentials whose password is the access code."""
+    scheme, _, value = request.headers.get("authorization", "").partition(" ")
+    if scheme.lower() != "basic" or not value.strip():
+        return False
+    try:
+        decoded = base64.b64decode(value.strip(), validate=True).decode("utf-8")
+    except (ValueError, UnicodeDecodeError):
+        return False
+    _, _, password = decoded.partition(":")
+    return secrets.compare_digest(password.encode("utf-8"), code.encode("utf-8"))
+
+
+@app.middleware("http")
+async def examiner_access(request: Request, call_next):
+    """With GROUNDWORK_ACCESS_CODE set, every page and API request needs the code (the dataset's terms do not
+    clearly permit showing its listings to the public). Without it the site is open, as before."""
+    code = config.access_code()
+    if code and not access_granted(request, code):
+        headers = {"WWW-Authenticate": ACCESS_REALM, "Cache-Control": "no-store"}
+        if request.url.path.startswith("/api/"):
+            return JSONResponse({"error": {"code": "access_code_required", "message": ACCESS_MESSAGE}},
+                                status_code=401, headers=headers)
+        return PlainTextResponse(ACCESS_MESSAGE, status_code=401, headers=headers)
+    return await call_next(request)
 
 
 def problem(status, code, message, **extra):

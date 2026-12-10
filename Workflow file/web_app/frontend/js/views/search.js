@@ -246,7 +246,7 @@ function buildFind(pane, states, ctx) {
       { key: "rank", label: "#", numeric: true }, { key: "city", label: "City" }, { key: "zip_code", label: "ZIP" },
       { key: "price", label: "Listed price (date unknown)", numeric: true, format: fmt.usd },
       { key: "sold_status_proxy", label: "Model estimate (sold-status proxy, 2021–2022)", numeric: true, format: fmt.usd },
-      { key: "estimate_low", label: `Estimate ± typical error (${d.typical_error_pct}%)`, sortable: false, format: (v, r) => (v === null ? "–" : `${fmt.usd(v)} to ${fmt.usd(r.estimate_high)}`) },
+      { key: "estimate_low", label: `Indicative range (estimate ± ${d.typical_error_pct}%)`, sortable: false, format: (v, r) => (v === null ? "–" : `${fmt.usd(v)} to ${fmt.usd(r.estimate_high)}`) },
       { key: "asking_vs_proxy_pct", label: "Listed vs estimate", numeric: true, format: (v) => (v === null ? "–" : h("span", { class: "delta-neutral",
         title: v < 0 ? `Listed below the model estimate; this is not investment advice. The estimate has a typical error of ${d.typical_error_pct}%.`
           : `Listed above the model estimate. The estimate has a typical error of ${d.typical_error_pct}%.` }, fmt.signedPct(v))) },
@@ -293,7 +293,7 @@ function buildFind(pane, states, ctx) {
     };
     table = dataTable({ sort: "rank", rows: d.listings, columns: listingColumns(true, d.listings), rowKey: (row) => row.rank,
       onRow: (row) => { select(row.rank); mapHandle?.focus(row.rank); },
-      caption: `At most ${d.max_per_zip} listings per ZIP code in the top ${d.top_k}. Locations are ZIP-code centroids, not street addresses, so distances are approximate. Click a row to see why it ranks there.` });
+      caption: `At most ${d.max_per_zip} listings per ZIP code in the top ${d.top_k}. Locations are ZIP-code centroids, not street addresses, so distances are approximate. The indicative range is the estimate ± the model's typical error (${d.typical_error_pct}%); it is not a prediction interval. Click a row to see why it ranks there.` });
 
     const mapHost = h("div", { class: "map-card__map", role: "region", "aria-label": "Map of the top listings at their ZIP-code centroids" });
     const located = d.listings.filter((l) => l.latitude !== null).length;
@@ -418,7 +418,7 @@ function buildEstimate(pane, states, health) {
       h("div", { class: "panel estimate" },
         h("div", null, h("p", { class: "eyebrow" }, `Estimated sold price · ${loc.city}, ${loc.state} ${loc.zip_code}`),
           h("p", { class: "estimate__value" }, fmt.usd(d.estimate_usd)),
-          h("p", { class: "lead", style: { marginTop: "8px" } }, `Typically between ${fmt.usd(d.range_usd[0])} and ${fmt.usd(d.range_usd[1])}, given the model's typical error of ${fmt.pct(d.typical_error_pct)}.`)),
+          h("p", { class: "lead", style: { marginTop: "8px" } }, `Indicative range ${fmt.usd(d.range_usd[0])} to ${fmt.usd(d.range_usd[1])}: the estimate ± the model's typical error of ${fmt.pct(d.typical_error_pct)}. It is not a prediction interval; half of the model's held-out estimates missed the sold price by more than this.`)),
         h("div", { class: "chips" },
           h("span", { class: "chip chip--static" }, "ZIP median listed price ", h("b", null, fmt.usd(loc.zip_median_asking_usd))),
           h("span", { class: "chip chip--static" }, "Sold records behind this ZIP ", h("b", null, fmt.int(loc.sold_records_in_zip))),
