@@ -11,6 +11,10 @@ export default async function render(root, ctx) {
   const o = await get("/api/overview", { cached: true });
   const test = o.model.test;
   const cleanups = [];
+  // the searchable inventory is the cleaned for-sale records less those priced outside the plausible band
+  const outside = o.records.for_sale_outside_band;
+  const reconciles = Boolean(outside) && o.records.for_sale - outside.total === o.records.inventory;
+  const bandText = reconciles ? `${fmt.usd(outside.band[0])} to ${fmt.usd(outside.band[1])}` : "";
 
   // ------------------------------------------------------------------ hero
   const mapHost = h("div", { class: "hero-map reveal", style: { "--delay": "160ms" } }, loading("Drawing the inventory"));
@@ -20,7 +24,7 @@ export default async function render(root, ctx) {
       h("h1", { class: "display-2 reveal" }, "A Hybrid Machine Learning and LLM-Based Framework for Property Price Prediction and Locality Recommendation"),
       h("p", { class: "lead reveal", style: { "--delay": "60ms" } }, "Recommendations that show their evidence."),
       h("p", { class: "lead reveal", style: { "--delay": "80ms" } },
-        `Groundwork reads a home request in plain English, searches ${fmt.int(o.records.inventory)} for-sale listings, and explains its first pick using only facts it can point to. CatBoost estimates the prices; the language model only reads the request and writes the explanation. One research notebook built it and measured it.`),
+        `Groundwork reads a home request in plain English, searches ${fmt.int(o.records.inventory)} for-sale listings${reconciles ? ` priced from ${bandText}` : ""}, and explains its first pick using only facts it can point to. CatBoost estimates the prices; the language model only reads the request and writes the explanation. One research notebook built it and measured it.`),
       h("p", { class: "hero__links reveal", style: { "--delay": "140ms" } },
         h("a", { class: "link-arrow", href: "#/search" }, "Try the search"),
         h("a", { class: "link-arrow", href: "#/insights" }, "Read the findings")),
@@ -34,16 +38,15 @@ export default async function render(root, ctx) {
     countUp(value, target, format);
     return h("div", { class: "stat" }, value, h("p", { class: "stat__label" }, label));
   };
-  const statsRow = h("div", { class: "stats reveal" });
-  // the searchable inventory is the cleaned for-sale records less those priced outside the plausible band
-  const outside = o.records.for_sale_outside_band;
-  const inventoryNote = outside && o.records.for_sale - outside.total === o.records.inventory
-    ? h("p", { class: "caption reveal", style: { marginTop: "24px" } }, `The searchable inventory is the ${fmt.int(o.records.for_sale)} for-sale records kept after cleaning, less ${fmt.int(outside.total)} whose listed price lies outside ${fmt.usd(outside.band[0])} to ${fmt.usd(outside.band[1])} (${fmt.int(outside.below)} below, ${fmt.int(outside.above)} above), the band also applied to sold-status prices.`)
+  const statsRow = h("div", { class: reconciles ? "stats stats--five reveal" : "stats reveal" });
+  const inventoryNote = reconciles
+    ? h("p", { class: "caption reveal", style: { marginTop: "24px" } }, `The searchable inventory is the ${fmt.int(o.records.for_sale)} for-sale records kept after cleaning, less ${fmt.int(outside.total)} whose listed price lies outside ${bandText} (${fmt.int(outside.below)} below, ${fmt.int(outside.above)} above), the band also applied to sold-status prices.`)
     : null;
   root.append(h("section", { class: "section section--tight" }, h("div", { class: "container" }, statsRow, inventoryNote)));
   statsRow.append(
     stat(o.records.raw, fmt.int, "listing records profiled, from one public dataset"),
-    stat(o.records.inventory, fmt.int, "homes for sale in the searchable inventory"),
+    ...(reconciles ? [stat(o.records.for_sale, fmt.int, "for-sale records kept after cleaning")] : []),
+    stat(o.records.inventory, fmt.int, reconciles ? `searchable for-sale listings, priced ${bandText}` : "homes for sale in the searchable inventory"),
     stat(test.R2, (v) => v.toFixed(3), `R² on ${fmt.int(o.model.test_zips)} ZIP codes the price model never saw`),
     stat(test.MdAPE, (v) => `${v.toFixed(1)}%`, "typical error of a price estimate (median absolute percentage error)"));
 
