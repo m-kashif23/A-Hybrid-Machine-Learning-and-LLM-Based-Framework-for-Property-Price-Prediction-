@@ -198,9 +198,12 @@ def fact_sheet():
         f"{model['features']} features; validated on ZIP codes never seen in training. Held-out test: "
         f"MAE ${test['MAE']:,.0f}, RMSE ${test['RMSE']:,.0f}, R2 {test['R2']:.3f}, median absolute percentage error "
         f"{test['MdAPE']:.1f}%. In cross-validation R2 falls from {zipg['R2']:.3f} with unseen ZIP codes to "
-        f"{stateg['R2']:.3f} with unseen states. A confidence flag marks segments whose error is more than "
-        f"{model['flag_rule']['factor']} times the overall MdAPE; it covers {model['flag']['flagged_share_pct']:.1f}% of "
-        "held-out records and removes the price reward from them in the ranking.",
+        f"{stateg['R2']:.3f} with unseen states. A confidence flag removes the price reward from listings whose "
+        f"estimate is below ${model['flag_rule']['low_proxy_below']:,.0f} or whose living area is missing, the "
+        f"segments whose held-out error is more than {model['flag_rule']['factor']} times the overall MdAPE "
+        f"({model['flag'].get('error_based', model['flag'])['flagged_share_pct']:.1f}% of held-out records), and from "
+        f"listings whose ZIP code has fewer than {model['flag_rule']['min_sold_records_in_zip']} sold-status training "
+        "records, a fixed condition that also covers every ZIP code held out for testing.",
         f"RO2 intent parser ({o['parser']['main']}): exact match {main['exact_match_pct']}% on {o['parser']['queries']} "
         f"template-generated queries (rules baseline {rules['exact_match_pct']}%). Of the {fv['total']} free-form "
         f"queries drafted by an AI assistant, {fv['verified']} have researcher-verified labels, so no free-form "

@@ -2874,10 +2874,10 @@
         "flagged": true
       },
       {
-        "segment": "fewer than 10 sold records in the ZIP code",
-        "records": 6264,
-        "MdAPE": 34.71902688808525,
-        "flagged": true
+        "segment": "fewer than 10 training records in the ZIP code",
+        "records": 166639,
+        "MdAPE": 18.58936380450703,
+        "flagged": false
       }
     ],
     "confidence_flag_rule": {
@@ -2889,9 +2889,24 @@
       "factor": 1.5
     },
     "flag_summary": {
-      "flagged_share_pct": 17.075834588541696,
-      "mdape_flagged": 43.007586001280345,
-      "mdape_unflagged": 16.366193500933406
+      "flagged_share_pct": 100.0,
+      "mdape_flagged": 18.58936380450703,
+      "mdape_unflagged": null,
+      "error_based": {
+        "flagged_share_pct": 14.439596973097535,
+        "mdape_flagged": 46.53279443227604,
+        "mdape_unflagged": 16.61732815873526
+      },
+      "price_condition_only": {
+        "flagged_share_pct": 4.926217752146857,
+        "mdape_flagged": 50.77365266122209,
+        "mdape_unflagged": 17.854132775505033
+      },
+      "living_area_condition_only": {
+        "flagged_share_pct": 12.477871326640223,
+        "mdape_flagged": 50.42655460357273,
+        "mdape_unflagged": 16.858664101537563
+      }
     }
   },
   "benchmark": {

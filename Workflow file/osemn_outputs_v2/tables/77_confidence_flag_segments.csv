@@ -6,4 +6,4 @@ predicted 500k-1M,35154,16.132376152719296,False
 predicted 1-2M,9603,21.353651240412827,False
 predicted >2M,2389,25.566999133663323,False
 living area missing,20793,50.42655460357273,True
-fewer than 10 sold records in the ZIP code,6264,34.71902688808525,True
+fewer than 10 training records in the ZIP code,166639,18.58936380450703,False
