@@ -1,6 +1,6 @@
 # A Hybrid Machine Learning and LLM-Based Framework for Property Price Prediction and Locality Recommendation
 
-Streamlit application for the research project (WQD7025, Universiti Malaya). It is the revised version
+Prototype application for the research project (WQD7025, Universiti Malaya). It is the revised version
 (`app_v2`) of the earlier prototype.
 
 **Who does what.** A CatBoost price model estimates a sold-status price for each listing. A language model

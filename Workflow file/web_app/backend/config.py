@@ -25,14 +25,14 @@ MANIFEST_PATH = OUTPUTS_DIR / "results_manifest.json"
 TABLES_DIR = OUTPUTS_DIR / "tables"
 FIGURES_DIR = OUTPUTS_DIR / "figures"
 PROTOTYPE_APP_DIR = WORKFLOW_DIR / "app_v2"    # services.py and recsys_core.py (the module the notebook evaluates)
-STREAMLIT_SECRETS = PROTOTYPE_APP_DIR / ".streamlit" / "secrets.toml"
+PROTOTYPE_SECRETS = PROTOTYPE_APP_DIR / ".streamlit" / "secrets.toml"
 ENV_FILE = WEB_DIR / ".env"
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 # The pipeline services write their audit log where this variable points. Keep the web app's log
-# apart from the Streamlit prototype's own audit.db.
+# apart from the prototype application's own audit.db.
 os.environ.setdefault("HP_PROTOTYPE_AUDIT_DB", str(DATA_DIR / "audit.db"))
 
 if str(PROTOTYPE_APP_DIR) not in sys.path:
@@ -80,13 +80,13 @@ def _usable(key):
 def api_key():
     """The OpenAI key, or None.
 
-    Order: OPENAI_API_KEY in the environment, web_app/.env, then the secrets file the Streamlit
+    Order: OPENAI_API_KEY in the environment, web_app/.env, then the secrets file the prototype
     application (app_v2) already uses, so an existing configuration keeps working without copying the key."""
     key = _usable(os.environ.get("OPENAI_API_KEY")) or _usable(_read_env_file(ENV_FILE).get("OPENAI_API_KEY"))
     if key:
         return key
     try:
-        with open(STREAMLIT_SECRETS, "rb") as handle:
+        with open(PROTOTYPE_SECRETS, "rb") as handle:
             return _usable(tomllib.load(handle).get("OPENAI_API_KEY"))
     except (OSError, tomllib.TOMLDecodeError):
         return None

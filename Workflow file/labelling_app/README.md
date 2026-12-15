@@ -1,6 +1,6 @@
 # Labelling app
 
-A small Streamlit app for the parts of the research that need judgements from people. It reads the
+A small app for the parts of the research that need judgements from people. It reads the
 blinded sheets that the notebook writes to `../osemn_outputs/labelling/` and saves every label at
 once to `DataSet/human_labels/`, in the format the notebook reads. Run the notebook again afterwards
 and Sections 6.5, 6.6, 7.5 and 8.4 report the results from the labels.

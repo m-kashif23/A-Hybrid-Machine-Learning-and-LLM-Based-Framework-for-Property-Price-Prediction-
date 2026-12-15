@@ -1,6 +1,6 @@
-"""Services behind the Streamlit app (app_v2).
+"""Services behind the prototype application (app_v2).
 
-There is no Streamlit code in this module, so every service can be called and tested on
+There is no user-interface code in this module, so every service can be called and tested on
 its own. The services read the artefacts written by Section 9 of the workflow notebook
 (`House_Price_OSEMN_Workflow_v2.ipynb`) and apply the same rules as the notebook:
 
@@ -55,7 +55,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
 def usable_key(key):
     """The key, or None when it is empty or still the placeholder from secrets.toml.
 
-    Streamlit also copies top-level secrets into the environment, so the placeholder can arrive either way."""
+    The app framework also copies top-level secrets into the environment, so the placeholder can arrive either way."""
     return key if key and "paste-your" not in key else None
 
 

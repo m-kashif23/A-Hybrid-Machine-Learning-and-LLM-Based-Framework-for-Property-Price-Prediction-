@@ -5404,7 +5404,7 @@
       "memory_gb": 31.5,
       "streamlit": "1.67.0"
     },
-    "method": "30 benchmark requests sent one after another over HTTP to a local Streamlit server through its agent interface, then several simulated users at once; live language-model calls; client wall time per request and per-stage times logged by the app",
+    "method": "30 benchmark requests sent one after another over HTTP to a local server of the prototype application through its agent interface, then several simulated users at once; live language-model calls; client wall time per request and per-stage times logged by the app",
     "concurrency": {
       "users": 5,
       "requests": 20,
@@ -5479,7 +5479,7 @@
     },
     {
       "item": "Latency of the deployed prototype",
-      "status in this run": "Measured on a local Streamlit server (app_v2)",
+      "status in this run": "Measured on a local server (app_v2)",
       "what is still needed": "A test at realistic load"
     },
     {

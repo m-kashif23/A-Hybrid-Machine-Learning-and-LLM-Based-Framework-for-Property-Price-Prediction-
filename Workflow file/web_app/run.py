@@ -1,7 +1,7 @@
 """Start the Groundwork web app:  python run.py
 
 Opens on http://127.0.0.1:8600 by default (GROUNDWORK_HOST and GROUNDWORK_PORT change that).
-Stop it with Ctrl+C before re-running the notebook: like the Streamlit prototype, it keeps the
+Stop it with Ctrl+C before re-running the notebook: like the prototype application, it keeps the
 inventory database open, and Section 9.1 of the notebook cannot rewrite an open file on Windows.
 """
 import logging

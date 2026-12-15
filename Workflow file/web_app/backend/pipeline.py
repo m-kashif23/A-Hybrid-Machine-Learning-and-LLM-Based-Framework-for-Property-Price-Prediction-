@@ -61,7 +61,7 @@ def clean(value, digits=None):
 
 
 class WebPrototype(services.Prototype):
-    """The notebook's pipeline exactly as the Streamlit application runs it (app_v2/services.py).
+    """The notebook's pipeline exactly as the prototype application runs it (app_v2/services.py).
 
     Nothing is overridden: parsing, intent profiles, the hard filter, scoring, min-max normalisation, the
     per-ZIP cap, the edge-case diagnosis and the explanation all come from services.py and recsys_core.py,

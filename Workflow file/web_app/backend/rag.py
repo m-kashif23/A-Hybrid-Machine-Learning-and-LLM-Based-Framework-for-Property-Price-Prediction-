@@ -33,7 +33,7 @@ EXPAND = {  # query word -> extra terms that the project's own text uses for the
     "validation": ["grouped", "folds", "held", "test", "zip"], "leakage": ["grouped", "fold", "safe"],
     "tuning": ["optuna", "hyperparameter", "tuned"], "tuned": ["optuna", "hyperparameter", "tuning"],
     "baseline": ["median", "locality", "global"], "explanations": ["grounded", "template", "claims", "faithfulness"],
-    "explanation": ["grounded", "template", "claims", "faithfulness"], "prototype": ["streamlit", "response", "sqlite"],
+    "explanation": ["grounded", "template", "claims", "faithfulness"], "prototype": ["latency", "response", "sqlite"],
     "human": ["people", "labels", "rater", "pending"], "objective": ["ro1", "ro2", "ro3", "ro4"],
     "objectives": ["ro1", "ro2", "ro3", "ro4"], "price": ["sold", "listed", "proxy"],
 }
@@ -111,7 +111,7 @@ def _table_passages():
 
 
 def _document_passages():
-    documents = [(config.PROTOTYPE_APP_DIR / "README.md", "Streamlit prototype README"),
+    documents = [(config.PROTOTYPE_APP_DIR / "README.md", "Prototype application README"),
                  (config.WORKFLOW_DIR / "labelling_app" / "README.md", "Labelling app README"),
                  (config.PROJECT_DIR / "DataSet" / "human_labels" / "README.txt", "Human labels README"),
                  (config.PROJECT_DIR / "Flow" / "README.txt", "Workflow diagrams README")]
@@ -218,7 +218,7 @@ def fact_sheet():
                if rat else "Ratings by people are not yet collected.")
     return "\n".join([
         f"Project: {config.TITLE} (WQD7025 research project, Universiti Malaya). All results come from the "
-        "notebook House_Price_OSEMN_Workflow_v2.ipynb; the Streamlit application in app_v2 uses the same ranking module.",
+        "notebook House_Price_OSEMN_Workflow_v2.ipynb; the prototype application in app_v2 uses the same ranking module.",
         f"Data: USA Real Estate Dataset (realtor.com listings via Kaggle), {o['records']['raw']:,} raw records; "
         f"{o['records']['cleaned']:,} kept after cleaning ({o['records']['retained_pct']}%); "
         f"{o['records']['for_sale']:,} for-sale records (listed prices whose observation date is unknown) and "

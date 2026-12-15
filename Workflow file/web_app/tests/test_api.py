@@ -225,7 +225,7 @@ def test_the_key_never_reaches_the_browser(client):
     real = None
     try:
         import tomllib
-        real = tomllib.loads(config.STREAMLIT_SECRETS.read_text(encoding="utf-8")).get("OPENAI_API_KEY")
+        real = tomllib.loads(config.PROTOTYPE_SECRETS.read_text(encoding="utf-8")).get("OPENAI_API_KEY")
     except OSError:
         pass
     health = client.get("/api/health")
@@ -314,7 +314,7 @@ def test_request_log_is_local_only_and_reports_follow_the_manifest(client):
 
 
 def test_intent_profiles_reach_the_site(client, no_key):
-    """The form's purpose and family box choose the ranking profile, as in the Streamlit application."""
+    """The form's purpose and family box choose the ranking profile, as in the prototype application."""
     base = {"city": "Houston", "state": "Texas", "budget_max": 450000}
     family = client.post("/api/recommend", json={"manual": base, "household_family": True}).json()
     assert family["status"] == "ok" and family["profile"] == "family"

@@ -22,7 +22,7 @@ python run.py
 Then open <http://127.0.0.1:8600>. The first start reads the inventory from SQLite (about 15 seconds)
 and keeps a Parquet copy in `data/cache/`; later starts take about 4 seconds.
 
-**Stop the server (Ctrl+C) before re-running the notebook.** Like the Streamlit prototype, it keeps
+**Stop the server (Ctrl+C) before re-running the notebook.** Like the prototype application, it keeps
 `property.db` open, and Section 9.1 cannot rewrite an open file on Windows.
 
 Run the notebook first if `../osemn_outputs_v2/prototype/` does not exist yet.
@@ -38,7 +38,7 @@ The app looks for `OPENAI_API_KEY` in this order:
 
 1. the environment,
 2. `web_app/.env` (copy `.env.example` and fill it in),
-3. `../app_v2/.streamlit/secrets.toml`, the file the Streamlit application already uses.
+3. `../app_v2/.streamlit/secrets.toml`, the file the prototype application already uses.
 
 A key that is added or rotated is picked up on the next request; no restart is needed.
 

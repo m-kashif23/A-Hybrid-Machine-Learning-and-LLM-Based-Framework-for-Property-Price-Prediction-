@@ -201,7 +201,7 @@ export default async function render(root, ctx) {
   // ------------------------------------------------------------------ prototype
   const p = m.prototype, stages = p.stages_shown.filter((r) => /^\d/.test(r.stage));
   section("prototype", "Running prototype", `${fmt.num(p.llm_share_of_median_pct, 0)}% of the waiting time is the language model.`,
-    `Measured on ${p.measured_on} against the running Streamlit prototype: ${p.queries} requests with real language-model calls, all answered, median ${fmt.seconds(p.stages_shown[0].median_s)} end to end. The app returned the same lists as the notebook in ${p.parity_identical_lists} of ${p.parity_compared} comparisons.`,
+    `Measured on ${p.measured_on} against the running prototype application: ${p.queries} requests with real language-model calls, all answered, median ${fmt.seconds(p.stages_shown[0].median_s)} end to end. The app returned the same lists as the notebook in ${p.parity_identical_lists} of ${p.parity_compared} comparisons.`,
     h("div", { class: "grid-2" },
       panel(chartFrame({ title: "Median time per stage", subtitle: "One user at a time, in seconds.", csvName: "prototype_response_time",
         draw: (el) => bars(el, { format: fmt.seconds, labelWidth: "50%", valueWidth: "4rem", rows: stages.map((r) => ({ label: r.stage.replace(/^\d+\.\s*/, ""), value: r.median_s, detail: `p95 ${fmt.seconds(r.p95_s)} · max ${fmt.seconds(r.max_s)}`, color: /LLM/.test(r.stage) ? seriesColor(0) : MUTED })) }),

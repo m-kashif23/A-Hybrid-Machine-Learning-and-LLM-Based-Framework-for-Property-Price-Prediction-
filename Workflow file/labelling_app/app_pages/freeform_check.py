@@ -56,7 +56,7 @@ def number_or_none(value):
 
 
 def number_box(container, label, column, **options):
-    """A number box that can be emptied. Streamlit lets a box be cleared only when it starts empty, so it starts
+    """A number box that can be emptied. A box can be cleared only when it starts empty, so it starts
     empty and the saved value is put in through Session State."""
     key = f"freeform_{column}_{choice}"
     if key not in st.session_state:

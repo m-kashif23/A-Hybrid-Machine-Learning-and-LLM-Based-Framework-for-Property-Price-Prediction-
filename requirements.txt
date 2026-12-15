@@ -13,7 +13,7 @@ optuna==4.9.0
 joblib==1.5.3
 ipykernel==7.2.0
 
-# Streamlit application (app_v2; Section 9 of the notebook starts it) and the labelling application
+# Prototype application (app_v2; Section 9 of the notebook starts it) and the labelling application
 streamlit==1.67.0
 openpyxl==3.1.5
 

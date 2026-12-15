@@ -1,4 +1,4 @@
-"""Tests for the Streamlit app (app_v2). Run with:  python -m pytest test_app.py -p no:cacheprovider
+"""Tests for the prototype application (app_v2). Run with:  python -m pytest test_app.py -p no:cacheprovider
 
 Most tests need the artefacts written by Section 9.1 of House_Price_OSEMN_Workflow_v2.ipynb
 (HP_PROTOTYPE_ARTIFACTS, by default ../osemn_outputs_v2/prototype). No API key is used: the form path and the

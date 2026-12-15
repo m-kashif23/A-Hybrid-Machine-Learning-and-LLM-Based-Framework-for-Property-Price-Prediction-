@@ -34,9 +34,9 @@ unknown. They are not current market prices or availability.
 |---|---|
 | `Workflow file/House_Price_OSEMN_Workflow_v2.ipynb` | The full study (OSEMN: obtain, scrub, explore, model, interpret). It is the only source of results. |
 | `Workflow file/osemn_outputs_v2/` | What the notebook writes: `results_manifest.json`, `tables/`, `figures/` and prototype settings. |
-| `Workflow file/app_v2/` | Streamlit application. `recsys_core.py` holds the ranking code, which the notebook imports too. |
+| `Workflow file/app_v2/` | Prototype application. `recsys_core.py` holds the ranking code, which the notebook imports too. |
 | `Workflow file/web_app/` | **Groundwork**, the web application (FastAPI + a no-build JavaScript front end). It reuses `app_v2`'s pipeline unchanged, so its top ten matches the notebook's. |
-| `Workflow file/labelling_app/` | Streamlit app for the human labels: free-form query checks, relevance labels, claim labels, explanation ratings. |
+| `Workflow file/labelling_app/` | Labelling application for the human labels: free-form query checks, relevance labels, claim labels, explanation ratings. |
 | `Workflow file/figures/final_report/` | Figures used in the report. |
 | `DataSet/` | Small inputs: the US Census 2023 ZCTA gazetteer and the 96 free-form test queries. |
 | `DataSet/human_labels/` | The human evidence the notebook reads (see below). |
@@ -83,7 +83,7 @@ pip install -r requirements.txt
 complete dataset takes about 70–100 minutes. Stop both apps first: they keep `property.db` open, and
 Windows will not let the notebook rewrite it.
 
-**Streamlit application**
+**Prototype application**
 
 ```bash
 cd "Workflow file/app_v2"
