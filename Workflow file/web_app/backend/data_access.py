@@ -175,6 +175,11 @@ def overview():
         "records": {"raw": m["obtain"]["raw_records"], "cleaned": m["scrub"]["cleaned_records"],
                     "for_sale": m["scrub"]["for_sale_records"], "sold": m["scrub"]["sold_records"],
                     "modelling": m["scrub"]["modelling_records"], "inventory": m["prototype_artefacts"]["listings"],
+                    # for-sale records left out of the searchable inventory: listed price outside the plausible band
+                    "for_sale_outside_band": {"band": m["extreme_prices"]["band"],
+                                              "below": m["extreme_prices"]["for_sale"]["below_band"],
+                                              "above": m["extreme_prices"]["for_sale"]["above_band"],
+                                              "total": m["extreme_prices"]["for_sale"]["flagged_extreme"]},
                     "retained_pct": m["scrub"]["retained_pct"]},
         "model": {"name": final["model"], "treatment": final["target_treatment"], "settings": final["settings"],
                   "tuned": final["tuned"], "selection_reason": final["selection_reason"],

@@ -35,7 +35,12 @@ export default async function render(root, ctx) {
     return h("div", { class: "stat" }, value, h("p", { class: "stat__label" }, label));
   };
   const statsRow = h("div", { class: "stats reveal" });
-  root.append(h("section", { class: "section section--tight" }, h("div", { class: "container" }, statsRow)));
+  // the searchable inventory is the cleaned for-sale records less those priced outside the plausible band
+  const outside = o.records.for_sale_outside_band;
+  const inventoryNote = outside && o.records.for_sale - outside.total === o.records.inventory
+    ? h("p", { class: "caption reveal", style: { marginTop: "24px" } }, `The searchable inventory is the ${fmt.int(o.records.for_sale)} for-sale records kept after cleaning, less ${fmt.int(outside.total)} whose listed price lies outside ${fmt.usd(outside.band[0])} to ${fmt.usd(outside.band[1])} (${fmt.int(outside.below)} below, ${fmt.int(outside.above)} above), the band also applied to sold-status prices.`)
+    : null;
+  root.append(h("section", { class: "section section--tight" }, h("div", { class: "container" }, statsRow, inventoryNote)));
   statsRow.append(
     stat(o.records.raw, fmt.int, "listing records profiled, from one public dataset"),
     stat(o.records.inventory, fmt.int, "homes for sale in the searchable inventory"),

@@ -221,10 +221,14 @@ def fact_sheet():
         "notebook House_Price_OSEMN_Workflow_v2.ipynb; the Streamlit application in app_v2 uses the same ranking module.",
         f"Data: USA Real Estate Dataset (realtor.com listings via Kaggle), {o['records']['raw']:,} raw records; "
         f"{o['records']['cleaned']:,} kept after cleaning ({o['records']['retained_pct']}%); "
-        f"{o['records']['for_sale']:,} for-sale records (listed prices whose observation date is unknown; the "
-        f"recommendation inventory) and {o['records']['sold']:,} sold-status records (a price proxy from 2021 to 2022), "
-        f"of which {o['records']['modelling']:,} form the price-model population. The two are never pooled, and no "
-        "price is current.",
+        f"{o['records']['for_sale']:,} for-sale records (listed prices whose observation date is unknown) and "
+        f"{o['records']['sold']:,} sold-status records (a price proxy from 2021 to 2022), of which "
+        f"{o['records']['modelling']:,} form the price-model population. The two are never pooled, and no price is "
+        f"current. The searchable inventory holds {o['records']['inventory']:,} for-sale listings: the "
+        f"{o['records']['for_sale_outside_band']['total']:,} whose listed price lies outside "
+        f"${o['records']['for_sale_outside_band']['band'][0]:,} to ${o['records']['for_sale_outside_band']['band'][1]:,} "
+        f"({o['records']['for_sale_outside_band']['below']:,} below, {o['records']['for_sale_outside_band']['above']:,} "
+        "above) are left out, the same band that is applied to sold-status prices.",
         f"RO1 price model: {model['name']} on the {model['treatment']} target, {model['settings']}; "
         f"{model['features']} features; validated on ZIP codes never seen in training. Held-out test: "
         f"MAE ${test['MAE']:,.0f}, RMSE ${test['RMSE']:,.0f}, R2 {test['R2']:.3f}, median absolute percentage error "

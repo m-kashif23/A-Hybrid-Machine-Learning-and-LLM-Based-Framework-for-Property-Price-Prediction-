@@ -52,7 +52,8 @@ export default async function render(root) {
   const tpl = main(o.parser.template), fv = o.parser.freeform_verified;
   const headline = [
     ["Raw records profiled", fmt.int(o.records.raw), "Section 1"], ["Records kept after cleaning", `${fmt.int(o.records.cleaned)} (${o.records.retained_pct}%)`, "Section 2"],
-    ["Sold records in the price-model population", fmt.int(o.records.modelling), "Section 2"], ["Listings in the searchable inventory", fmt.int(o.records.inventory), "Section 9.1"],
+    ["Sold records in the price-model population", fmt.int(o.records.modelling), "Section 2"], ["For-sale records kept after cleaning", fmt.int(o.records.for_sale), "Section 2"],
+    ["Listings in the searchable inventory (listed price within the plausible band)", fmt.int(o.records.inventory), "Section 9.1"],
     ["Selected price model", `${o.model.name}, ${o.model.treatment} target, ${o.model.tuned ? "tuned" : "untuned"}`, "Section 4.9"],
     ["Held-out test MAE", fmt.usd(test.MAE), "Section 4.9"], ["Held-out test RMSE", fmt.usd(test.RMSE), "Section 4.9"], ["Held-out test R²", test.R2.toFixed(3), "Section 4.9"],
     ["Typical error (MdAPE)", fmt.pct(test.MdAPE), "Section 4.9"],

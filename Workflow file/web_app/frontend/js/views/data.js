@@ -24,7 +24,7 @@ const FILTER_KEYS = ["q", "state", "price_min", "price_max", "bed_min", "bath_mi
 export default async function render(root, ctx) {
   root.append(h("div", { class: "container page-head" },
     h("h1", { class: "display-2 reveal" }, "The inventory, row by row."),
-    h("p", { class: "lead reveal", style: { "--delay": "80ms" } }, "Every for-sale listing the recommender can return, with the price model's estimate (a sold-status proxy, 2021–2022) beside its listed price, whose observation date is unknown. Filter it, sort it, and take the result with you.")));
+    h("p", { class: "lead reveal", style: { "--delay": "80ms" } }, "Every for-sale listing the recommender can return, with the price model's estimate (a sold-status proxy, 2021–2022) beside its listed price, whose observation date is unknown. Listings priced below $10,000 or above $20,000,000 are left out. Filter it, sort it, and take the result with you.")));
   const stage = h("div", { class: "container", style: { paddingBottom: "96px" } }, loading("Loading the inventory and the price model"));
   root.append(stage);
   try { await ctx.ready; } catch { /* handled below */ }

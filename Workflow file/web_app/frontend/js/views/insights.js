@@ -36,10 +36,13 @@ export default async function render(root, ctx) {
 
   // ------------------------------------------------------------------ data
   const s = m.scrub, missing = Object.entries(m.raw_missing_pct).filter(([, v]) => v > 0);
+  const band = m.extreme_prices.band, outside = m.extreme_prices.for_sale, searchable = m.prototype_artefacts.listings;
+  const reconciles = s.for_sale_records - outside.flagged_extreme === searchable;
   section("data", "Obtain and scrub", `${fmt.pct(s.retained_pct, 2)} of the records survive cleaning.`,
-    `The raw download holds ${fmt.int(s.raw_records)} records. ${fmt.int(s.excluded_records)} are removed for a stated reason and every step is logged; listed prices and sold-status prices are kept apart from here on.`,
+    `The raw download holds ${fmt.int(s.raw_records)} records. ${fmt.int(s.excluded_records)} are removed for a stated reason and every step is logged; listed prices and sold-status prices are kept apart from here on.${reconciles ? ` Of the ${fmt.int(s.for_sale_records)} for-sale records, the ${fmt.int(searchable)} whose listed price lies within ${fmt.usd(band[0])} to ${fmt.usd(band[1])} form the searchable inventory; ${fmt.int(outside.below_band)} below and ${fmt.int(outside.above_band)} above that band are left out.` : ""}`,
     h("div", { class: "stats stats--compact reveal" },
       ...[[s.raw_records, "raw records"], [s.cleaned_records, "records after cleaning"], [s.for_sale_records, "for-sale records (listed price, date unknown)"],
+        ...(reconciles ? [[searchable, `searchable for-sale listings (listed price ${fmt.usd(band[0])} to ${fmt.usd(band[1])})`]] : []),
         [s.sold_records, "sold-status records (price proxy, 2021–2022)"], [s.modelling_records, "sold records in the price-model population"]]
         .map(([v, label]) => h("div", { class: "stat" }, h("div", { class: "stat__value" }, fmt.int(v)), h("p", { class: "stat__label" }, label)))),
     h("div", { class: "grid-2" },

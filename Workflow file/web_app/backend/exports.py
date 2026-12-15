@@ -88,6 +88,10 @@ def _summary_rows():
         ("Raw records profiled", f"{o['records']['raw']:,}", "Section 1"),
         ("Records kept after cleaning", f"{o['records']['cleaned']:,} ({o['records']['retained_pct']}%)", "Section 2"),
         ("For-sale records (listed price, observation date unknown)", f"{o['records']['for_sale']:,}", "Section 2"),
+        (f"Searchable for-sale listings (listed price ${o['records']['for_sale_outside_band']['band'][0]:,} to "
+         f"${o['records']['for_sale_outside_band']['band'][1]:,}; {o['records']['for_sale_outside_band']['below']:,} "
+         f"below and {o['records']['for_sale_outside_band']['above']:,} above left out)",
+         f"{o['records']['inventory']:,}", "Section 9.1"),
         ("Sold records in the price-model population", f"{o['records']['modelling']:,}", "Section 2"),
         ("Selected price model", f"{o['model']['name']} on the {o['model']['treatment']} target, "
                                   f"{'tuned' if o['model']['tuned'] else 'untuned'}", "Section 4.9"),
