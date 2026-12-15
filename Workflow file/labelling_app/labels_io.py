@@ -21,6 +21,16 @@ def labelling_dir():
     return Path(os.environ.get("HP_LABELLING_DIR", APP_DIR.parent / "osemn_outputs" / "labelling"))
 
 
+def location_database():
+    """City-centre and ZIP coordinates for the request distance limits: the prototype database next to
+    the sheets if it is there, otherwise the v2 one, which has the same city_centre and zip_area tables."""
+    for candidate in (labelling_dir().parent / "prototype" / "property.db",
+                      APP_DIR.parent / "osemn_outputs_v2" / "prototype" / "property.db"):
+        if candidate.is_file():
+            return candidate
+    return candidate
+
+
 def human_label_dir():
     """Where the notebook looks for labels from people (overridable for tests)."""
     return Path(os.environ.get("HP_HUMAN_LABEL_DIR", PROJECT_DIR / "DataSet" / "human_labels"))

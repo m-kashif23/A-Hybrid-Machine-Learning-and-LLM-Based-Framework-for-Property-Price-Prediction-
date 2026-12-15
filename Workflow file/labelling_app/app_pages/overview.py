@@ -33,7 +33,7 @@ if relevance is None or claims is None or ratings is None:
 
 rows = []
 if relevance is not None:
-    database = io.labelling_dir().parent / "prototype" / "property.db"
+    database = io.location_database()
     if database.is_file():
         refined = refine_requests(relevance, database)
         ids = set(zip(refined["request_id"].astype(str), refined["listing_id"].astype(str)))

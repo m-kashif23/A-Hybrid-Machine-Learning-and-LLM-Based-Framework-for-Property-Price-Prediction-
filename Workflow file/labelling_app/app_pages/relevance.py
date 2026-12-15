@@ -17,7 +17,7 @@ st.caption("Read the request, then score every listing for how well it suits tha
 with st.expander("The scale", icon=":material/help:"):
     st.markdown("\n".join(f"- **{label}**" for label in io.RELEVANCE_SCALE.values()))
 
-database = io.labelling_dir().parent / "prototype" / "property.db"
+database = io.location_database()
 if not database.is_file():
     st.warning("The study’s location database is needed to apply the request distance limits.")
     st.stop()
