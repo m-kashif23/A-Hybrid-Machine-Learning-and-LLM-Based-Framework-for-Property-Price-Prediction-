@@ -288,7 +288,7 @@ function buildFind(pane, states, ctx) {
         draw: (el) => bars(el, { format: (v) => v.toFixed(2), max: 1, labelWidth: "44%", valueWidth: "3rem",
           rows: used.map(([key, label, sub]) => ({ label, sub: `${sub} · weight ${d.weights[key]}`, value: l[key] ?? 0, detail: `weight ${d.weights[key]} · adds ${(d.weights[key] * (l[key] ?? 0)).toFixed(3)} to the score` })) }),
         table: () => ({ columns: ["Component", "Weight", "Value (0 to 1)", "Weight × value"], rows: used.map(([k, label]) => [label, d.weights[k], (l[k] ?? 0).toFixed(3), (d.weights[k] * (l[k] ?? 0)).toFixed(3)]) }),
-        note: l.low_confidence ? "This listing's estimate is in a low-confidence segment, so its benchmark fit gets no price reward." : null }));
+        note: l.low_confidence ? "This listing's estimate is flagged as low confidence, so its benchmark fit gets no price reward." : null }));
       table?.querySelectorAll("tbody tr").forEach((tr) => tr.classList.toggle("is-selected", tr.dataset.key === String(l.rank)));
     };
     table = dataTable({ sort: "rank", rows: d.listings, columns: listingColumns(true, d.listings), rowKey: (row) => row.rank,

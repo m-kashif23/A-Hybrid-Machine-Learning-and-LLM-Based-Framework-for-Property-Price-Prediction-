@@ -185,6 +185,37 @@ def fact_sheet():
     rules = o["parser"]["template"][0]
     fv, rk, ex = o["parser"]["freeform_verified"], o["ranking"], o["explanations"]
     zipg, stateg = model["transfer"]["zip"], model["transfer"]["state"]
+    by_parser = lambda rows, rules=False: next((r for r in rows or [] if (r["parser"].startswith("Rules") if rules
+                                                                          else r["parser"] == o["parser"]["main"])), None)
+    ff_main, ff_rules = by_parser(o["parser"].get("freeform_scores")), by_parser(o["parser"].get("freeform_scores"), True)
+    rq = o["parser"].get("researcher_queries") or {}
+    rq_main, rq_rules = by_parser(rq.get("scores")), by_parser(rq.get("scores"), True)
+    if fv["reportable"] and ff_main and ff_rules:
+        freeform = (f"The researcher checked all {fv['total']} gold labels of the free-form queries drafted by an AI "
+                    f"assistant; on them exact match is {ff_main['exact_match_pct']}% (rules baseline "
+                    f"{ff_rules['exact_match_pct']}%).")
+    else:
+        freeform = (f"Of the {fv['total']} free-form queries drafted by an AI assistant, {fv['verified']} have "
+                    "researcher-verified labels, so no free-form accuracy is reported yet.")
+    if rq_main and rq_rules:
+        freeform += (f" On the {rq['queries']} requests written by the researcher it is {rq_main['exact_match_pct']}% "
+                     f"(rules baseline {rq_rules['exact_match_pct']}%); so few requests describe cases rather than "
+                     "estimate accuracy.")
+    nc, prop = rk.get("no_cap"), rk["proposed"]
+    trade_off = (f" Without the per-ZIP cap NDCG@10 is {nc['ndcg_at_10']:.3f} but each list spans "
+                 f"{nc['distinct_zip_codes']:.1f} ZIP codes, against {prop['ndcg_at_10']:.3f} and "
+                 f"{prop['distinct_zip_codes']:.1f} with the cap, so the cap trades some relevance for locality "
+                 "diversity." if nc and nc["ndcg_at_10"] > prop["ndcg_at_10"] else "")
+    labels = o.get("researcher_labels") or {}
+    rel, rat = labels.get("relevance"), labels.get("ratings")
+    relevance_check = (f" The author graded {rel['labelled']} of the proposed listings: {rel['exact_agreement_pct']:.0f}% "
+                       f"matched the rule's grade exactly and {rel['within_one_pct']:.0f}% within one grade (weighted "
+                       f"kappa {rel['weighted_kappa']:.2f}), so the rule is a proxy, not a buyer's judgement."
+                       if rel else "")
+    ratings = (f"The author rated all {rat['author_rated']} grounded explanations twice (one rater; no second rater "
+               f"took part): mean faithfulness {rat['author_means']['faithfulness']:.2f} in the first round and "
+               f"{rat['round2_means']['faithfulness']:.2f} in the second, which showed the full evidence object."
+               if rat else "Ratings by people are not yet collected.")
     return "\n".join([
         f"Project: {config.TITLE} (WQD7025 research project, Universiti Malaya). All results come from the "
         "notebook House_Price_OSEMN_Workflow_v2.ipynb; the Streamlit application in app_v2 uses the same ranking module.",
@@ -205,18 +236,17 @@ def fact_sheet():
         f"listings whose ZIP code has fewer than {model['flag_rule']['min_sold_records_in_zip']} sold-status training "
         "records, a fixed condition that also covers every ZIP code held out for testing.",
         f"RO2 intent parser ({o['parser']['main']}): exact match {main['exact_match_pct']}% on {o['parser']['queries']} "
-        f"template-generated queries (rules baseline {rules['exact_match_pct']}%). Of the {fv['total']} free-form "
-        f"queries drafted by an AI assistant, {fv['verified']} have researcher-verified labels, so no free-form "
-        "accuracy is reported yet.",
+        f"template-generated queries (rules baseline {rules['exact_match_pct']}%). " + freeform,
         f"RO3 ranking: against an independent rule-based relevance ({rk['relevance']}), the proposed ranker scores "
         f"NDCG@10 {rk['proposed']['ndcg_at_10']:.3f} and the strongest baseline ({rk['best_baseline']}) "
         f"{rk['best']['ndcg_at_10']:.3f}; {rk['reading']}. Intent profiles (investment, own stay, family) change the "
-        f"weights; at most two listings per ZIP code are shown. {rk['sensitivity']['declared_vs_best_reading']}.",
+        f"weights; at most two listings per ZIP code are shown.{trade_off} "
+        f"{rk['sensitivity']['declared_vs_best_reading'][0].upper()}{rk['sensitivity']['declared_vs_best_reading'][1:]}."
+        + relevance_check,
         f"RO4 explanations: the deterministic check passes {ex['grounded']['faithful_pct']:.0f}% of grounded and "
         f"{ex['ungrounded']['faithful_pct']:.0f}% of ungrounded explanations. As a supplement, an LLM judge found "
         f"{ex['grounded_judge']['unsupported_claim_rate_pct']}% of grounded and "
-        f"{ex['ungrounded_judge']['unsupported_claim_rate_pct']}% of ungrounded claims unsupported. Ratings by two "
-        "people are planned and not yet collected.",
+        f"{ex['ungrounded_judge']['unsupported_claim_rate_pct']}% of ungrounded claims unsupported. " + ratings,
         "Open items in this run: " + " | ".join(f"{r['item']}: {r['status in this run']}" for r in o["remaining_work"]) + ".",
         "Limits: property type cannot be enforced (the dataset has no such field); distances are approximate "
         "ZIP-level distances between ZIP centroids"

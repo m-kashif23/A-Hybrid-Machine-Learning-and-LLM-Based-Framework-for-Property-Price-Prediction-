@@ -117,14 +117,23 @@ export default async function render(root, ctx) {
   const redrawParser = () => { parserScores.redraw(); parserCategories.redraw(); };
   const setControl = () => segmented([{ value: "template", label: "Template" }, { value: "freeform", label: "Free-form" }], set, (v) => { set = v; redrawParser(); document.querySelectorAll("[data-set-control]").forEach((c) => c.setValue(v)); }, { small: true, label: "Query set" });
   const marked = (control) => { control.dataset.setControl = ""; return control; };
+  const freeformShown = m.freeform_verified.reportable && (m.freeform.scores_shown || []).length > 0;
+  // the requests the researcher wrote are scored beside the free-form set (report Section 4.3)
+  const researcherQueries = () => {
+    const hq = m.human_queries, rows = (hq && hq.provided && hq.scores_shown) || [];
+    const main = rows.find((r) => r.parser === m.parser.main), rules = rows.find((r) => r.parser.startsWith("Rules"));
+    return main && rules ? `The researcher also wrote ${hq.queries} requests: the main parser read ${fmt.pct(main.exact_match_pct)} of them exactly, against ${fmt.pct(rules.exact_match_pct)} for the rules. With so few requests this describes cases rather than estimating accuracy.`
+      : "No query in either set was written by a person.";
+  };
   const parserScores = chartFrame({ title: "Four parsers, one benchmark", subtitle: "The rules baseline against three language-model configurations.", csvName: "parser_scores",
-    controls: [select(Object.entries(parserMetrics).map(([k, [label]]) => [k, label]), metric, (v) => { metric = v; parserScores.redraw(); }, "Metric")],
+    controls: [...(freeformShown ? [marked(setControl())] : []), select(Object.entries(parserMetrics).map(([k, [label]]) => [k, label]), metric, (v) => { metric = v; parserScores.redraw(); }, "Metric")],
     draw: (el) => bars(el, { format: parserMetrics[metric][1], max: parserMetrics[metric][2] ?? undefined, labelWidth: "44%", valueWidth: "5rem",
       rows: sets[set].scores.map((r) => ({ label: short(r.parser), value: r[metric], emphasis: r.parser === m.parser.main, color: parserColor(r.parser), detail: `${parserMetrics[metric][0]} · ${sets[set].label}` })) }),
     table: () => ({ columns: ["Parser", "Exact match (%)", "Slot precision", "Slot recall", "Slot F1", "Clarification F1", "Scope accuracy (%)", "Median latency (s)"],
       rows: sets[set].scores.map((r) => [r.parser, r.exact_match_pct, r.slot_precision, r.slot_recall, r.slot_F1, r.clarification_F1, r.scope_accuracy_pct, r.median_latency_s ?? "–"]) }),
     note: "The rules parser makes no model call, so it has no latency to report." });
-  const parserCategories = chartFrame({ title: "Exact match by kind of request", subtitle: "Where each parser holds up and where it breaks (template queries).", csvName: "parser_exact_match_by_category",
+  const parserCategories = chartFrame({ title: "Exact match by kind of request", subtitle: freeformShown ? "Where each parser holds up and where it breaks, in the query set chosen." : "Where each parser holds up and where it breaks (template queries).", csvName: "parser_exact_match_by_category",
+    controls: freeformShown ? [marked(setControl())] : undefined,
     draw: (el) => {
       const rows = sets[set].categories, categories = [...new Set(rows.map((r) => r.category))];
       groupedBars(el, { format: (v) => fmt.pct(v, 0), max: 100, labelWidth: "30%", valueWidth: "3.5rem", categories: categories.map((c) => `${c} (${rows.find((r) => r.category === c).queries})`),
@@ -132,12 +141,13 @@ export default async function render(root, ctx) {
     },
     table: () => ({ columns: ["Parser", "Category", "Queries", "Exact match (%)"], rows: sets[set].categories.map((r) => [r.parser, r.category, r.queries, fmt.num(r.exact_match * 100, 1)]) }) });
   section("parser", "Intent parser · RO2", `A strict schema is worth ${Math.round(m.parser.schema_effect_exact_match[0] * 100)} points of exact match.`,
-    `${m.parser.llm_vs_rules_reading[0].toUpperCase()}${m.parser.llm_vs_rules_reading.slice(1)} on template queries, and ${m.parser.schema_reading}. Free-form scores are not shown: ${m.freeform_verified.verified} of ${m.freeform_verified.total} label sets are verified so far.`,
+    `${m.parser.llm_vs_rules_reading[0].toUpperCase()}${m.parser.llm_vs_rules_reading.slice(1)} on template queries, and ${m.parser.schema_reading}. ${freeformShown ? `On the ${m.freeform.queries} free-form queries ${m.freeform.llm_vs_rules_reading}; switch the query set to see them.` : `Free-form scores are not shown: ${m.freeform_verified.verified} of ${m.freeform_verified.total} label sets are verified so far.`}`,
     panel(parserScores), panel(parserCategories),
-    h("div", { class: "reveal" }, notice(`The template benchmark is generated, with gold answers known by construction. The free-form set was ${m.freeform.source}; its results are reported once at least 30 label sets are verified. No query in either set was written by a person.`)));
+    h("div", { class: "reveal" }, notice(`The template benchmark is generated, with gold answers known by construction. The free-form set was ${m.freeform.source}. ${researcherQueries()}`)));
 
   // ------------------------------------------------------------------ ranking
   const PROPOSED = "Proposed (this study)", rk = m.ranking, sd = Object.fromEntries(rk.std.map((r) => [r.method, r]));
+  const flagRule = m.ro1_extra.confidence_flag_rule;
   const rankMetrics = { ndcg_at_10: ["NDCG@10", (v) => v.toFixed(3), 1], precision_at_10: ["Precision@10", (v) => v.toFixed(3), 1], mrr: ["MRR", (v) => v.toFixed(3), 1],
     distinct_zip_codes: ["Distinct ZIP codes in the top ten", (v) => fmt.num(v, 1), 10], flagged_estimate_pct: ["Low-confidence estimates (%)", (v) => fmt.pct(v), null],
     constraint_satisfaction: ["Constraint satisfaction", (v) => fmt.pct(v * 100, 0), 1] };
@@ -149,17 +159,19 @@ export default async function render(root, ctx) {
         detail: `${rankMetrics[rankMetric][0]} · SD ${rankMetrics[rankMetric][1](sd[r.method][rankMetric])} across buyers` })) }),
     table: () => ({ columns: ["Method", "NDCG@10", "SD", "Precision@10", "MRR", "Constraint satisfaction", "Distinct ZIP codes", "Low-confidence estimates (%)"],
       rows: rk.mean.map((r) => [r.method, r.ndcg_at_10.toFixed(3), sd[r.method].ndcg_at_10.toFixed(3), r.precision_at_10.toFixed(3), r.mrr.toFixed(3), r.constraint_satisfaction.toFixed(2), fmt.num(r.distinct_zip_codes, 1), fmt.num(r.flagged_estimate_pct, 1)]) }),
-    note: "A low-confidence estimate lies in a segment whose model error is more than 1.5 times the overall error; such listings get no price reward. Content-based similarity applies no budget or room filter." });
-  const sens = m.sensitivity;
-  section("ranking", "Recommendation · RO3", "Every listing meets the request; the margin over the best baseline is not yet confirmed.",
-    `${rk.proposed_vs_best_reading[0].toUpperCase()}${rk.proposed_vs_best_reading.slice(1)} against ${rk.best_baseline.toLowerCase()}; ${rk.proposed_vs_base_reading}. Across eleven weight sets NDCG@10 ranged from ${sens.ndcg_range_cap2[0].toFixed(3)} to ${sens.ndcg_range_cap2[1].toFixed(3)}; ${sens.declared_vs_best_reading}.`,
+    note: `A low-confidence estimate is one below ${fmt.usd(flagRule.low_proxy_below)}, one without a living area, or one in a ZIP code with fewer than ${flagRule.min_sold_records_in_zip} sold training records; such listings get no price reward. Content-based similarity applies no budget or room filter.` });
+  const sens = m.sensitivity, rkMean = Object.fromEntries(rk.mean.map((r) => [r.method, r]));
+  const proposedRow = rkMean[PROPOSED], noCapRow = rkMean["Proposed, no per-ZIP cap"];
+  const capCosts = Boolean(noCapRow) && noCapRow.ndcg_at_10 > proposedRow.ndcg_at_10;
+  section("ranking", "Recommendation · RO3", capCosts ? "Every listing meets the request; the per-ZIP cap trades some relevance for more localities." : "Every listing meets the request; the margin over the best baseline is not yet confirmed.",
+    `${capCosts ? `Without the per-ZIP cap NDCG@10 was ${noCapRow.ndcg_at_10.toFixed(3)}, the highest, but each list spanned ${fmt.num(noCapRow.distinct_zip_codes, 1)} ZIP codes; with a cap of two the proposed ranker scored ${proposedRow.ndcg_at_10.toFixed(3)} across ${fmt.num(proposedRow.distinct_zip_codes, 1)}. ` : ""}${rk.proposed_vs_best_reading[0].toUpperCase()}${rk.proposed_vs_best_reading.slice(1)} against ${rk.best_baseline.toLowerCase()}; ${rk.proposed_vs_base_reading}. Across eleven weight sets NDCG@10 ranged from ${sens.ndcg_range_cap2[0].toFixed(3)} to ${sens.ndcg_range_cap2[1].toFixed(3)}; ${sens.declared_vs_best_reading}.`,
     panel(rankChart),
     h("div", { class: "reveal" }, h("h3", { class: "panel__title", style: { marginBottom: "16px" } }, "What the per-ZIP cap changes (declared weights)"),
       dataTable({ dense: true, columns: [{ key: "cap", label: "Listings allowed per ZIP code" }, { key: "ndcg_at_10", label: "NDCG@10", numeric: true, format: (v) => v.toFixed(3) },
         { key: "precision_at_10", label: "Precision@10", numeric: true, format: (v) => v.toFixed(3) }, { key: "distinct_zip_codes", label: "Distinct ZIP codes", numeric: true, format: (v) => fmt.num(v, 1) },
         { key: "constraint_satisfaction", label: "Constraint satisfaction", numeric: true, format: (v) => v.toFixed(2) }],
-      rows: sens.declared_by_cap, caption: "A cap of two shows a buyer several localities without the larger relevance loss of a cap of one. Source: notebook Section 7.6." })),
-    h("div", { class: "reveal" }, notice("Relevance comes from an independent rule that reads only each buyer's requirements and the raw listing attributes, never the ranker's components or weights. A sample of 100 listings is set aside for labels by people.")));
+      rows: sens.declared_by_cap, caption: "No cap gives the highest NDCG@10 and the fewest ZIP codes; a cap of two shows a buyer several localities without the larger relevance loss of a cap of one. Source: notebook Section 7.6." })),
+    h("div", { class: "reveal" }, notice(`Relevance comes from an independent rule that reads only each buyer's requirements and the raw listing attributes, never the ranker's components or weights. ${m.human_relevance?.provided ? `The author graded a sample of ${m.human_relevance.labelled} proposed listings: ${fmt.pct(m.human_relevance.exact_agreement_pct, 0)} matched the rule's grade exactly and ${fmt.pct(m.human_relevance.within_one_pct, 0)} within one grade (weighted kappa ${m.human_relevance.weighted_kappa.toFixed(2)}), so the rule is a reproducible proxy, not a substitute for buyers' judgement.` : "A sample of 100 listings is set aside for labels by people."}`)));
 
   // ------------------------------------------------------------------ explanation
   const ex = m.explanations, au = m.explanation_auto;
@@ -179,7 +191,9 @@ export default async function render(root, ctx) {
     panel(h("div", { class: "stack" }, h("h3", { class: "chart__title" }, "What the explanation is allowed to say"),
       h("p", { class: "caption" }, "One evidence object from the notebook. The grounded writer receives this and nothing else."),
       h("pre", { class: "code-block", tabindex: 0 }, JSON.stringify(ex.example_evidence, null, 2)))),
-    h("div", { class: "reveal" }, notice("Clarity and usefulness will be rated by the author and a second rater, independently and blind, with agreement measured by weighted kappa. Those ratings are not yet collected, so the LLM judge stands only as a supplement.")));
+    h("div", { class: "reveal" }, notice(m.human_ratings?.provided
+      ? `The author rated all ${m.human_ratings.author_rated} grounded explanations on clarity, usefulness, faithfulness and hallucination, twice: mean faithfulness was ${m.human_ratings.author_means.faithfulness.toFixed(2)} in the first round and ${m.human_ratings.round2_means.faithfulness.toFixed(2)} in the second, which showed the full evidence object. These are repeated assessments by one person, not independent ratings; no second rater took part, so inter-rater reliability is not established and the LLM judge stands only as a supplement.`
+      : "Clarity and usefulness will be rated by the author and a second rater, independently and blind, with agreement measured by weighted kappa. Those ratings are not yet collected, so the LLM judge stands only as a supplement.")));
 
   // ------------------------------------------------------------------ prototype
   const p = m.prototype, stages = p.stages_shown.filter((r) => /^\d/.test(r.stage));
@@ -229,9 +243,9 @@ export default async function render(root, ctx) {
     detail("How a model is selected", h("p", null, `The primary metric is grouped-fold RMSE in US dollars. Added complexity is kept only when a paired bootstrap confirms a lower error than every simpler configuration. Outcome: ${m.final.selection_reason}.`),
       h("p", null, `Tuning used ${m.tuning_protocol.method} on ${fmt.int(m.tuning_protocol.rows_per_search)} rows per search. ${m.final.tuned ? "The tuned settings were selected." : `It did not confirm an improvement for ${m.final.model}, so the untuned settings were kept.`}`)),
     detail("What is real and what is simulated", list("Language-model calls are real, at temperature 0 with pinned model snapshots, and every response is cached on disk.",
-      "The main query benchmark is generated from templates; the free-form set was drafted by an AI assistant, and its labels are being verified by the researcher.",
+      "The main query benchmark is generated from templates; the free-form set was drafted by an AI assistant, and the researcher checked every gold label.",
       "Ranking relevance comes from an independent rule over simulated personas, never from the ranker's own components. Explanations are checked deterministically against their evidence; an LLM judge is a supplement only.",
-      ["human_queries", "human_relevance", "human_claims", "human_ratings"].some((k) => m[k]?.provided) ? "Some labels from people were entered for this run; the open-items list on the overview gives the status of each." : "No human rater has labelled anything yet; the labelling sheets and the labelling app are ready.")),
+      ["human_queries", "human_relevance", "human_claims", "human_ratings"].some((k) => m[k]?.provided) ? "Labels from the researcher, the only human rater, were entered for this run; the open-items list on the overview gives the status of each." : "No human rater has labelled anything yet; the labelling sheets and the labelling app are ready.")),
     detail("Limits of the data", list("The dataset has no property-type field, so a requested type is parsed but cannot be enforced.",
       `Sold dates span about ${m.sold_date_span_months_p01_p99} months of 2021 and 2022, and listings have no observation date, so drift over years cannot be tested and no price is current.`,
       "Locations are ZIP-code centroids from the Census gazetteer, not street addresses, so every distance is an approximate ZIP-level distance."))));

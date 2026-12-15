@@ -146,7 +146,7 @@ def show_result(result):
             "score": st.column_config.NumberColumn("Score", format="%.2f")})
         st.caption(
             "Each component is scaled to 0-1 across the candidates (min-max) and the score is their weighted sum. "
-            "Benchmark fit: listed price against the model estimate (no reward in a low-confidence segment). "
+            "Benchmark fit: listed price against the model estimate (no reward for a low-confidence estimate). "
             "Feature fit: living area, bedrooms beyond the minimum, bathrooms. Locality fit: the ZIP code's median "
             "listed price against the budget, and approximate ZIP-level distance. Data confidence: sold records "
             "behind the ZIP code and listing completeness. Space fit (family profile): living area and lot size. "

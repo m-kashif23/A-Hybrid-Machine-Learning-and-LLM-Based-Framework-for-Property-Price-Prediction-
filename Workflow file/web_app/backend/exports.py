@@ -76,6 +76,14 @@ def _summary_rows():
     o = data_access.overview()
     test, cv = o["model"]["test"], o["model"]["cv"]
     main = next(r for r in o["parser"]["template"] if "4.1-2025" in r["parser"] and "mini" not in r["parser"])
+    ff = {("rules" if r["parser"].startswith("Rules") else r["parser"]): r for r in o["parser"].get("freeform_scores") or []}
+    ff_rows = ([("Parser exact match, free-form queries with checked labels",
+                 f"{ff[o['parser']['main']]['exact_match_pct']}% (rules {ff['rules']['exact_match_pct']}%)", "Section 6.7")]
+               if o["parser"]["freeform_verified"]["reportable"] and o["parser"]["main"] in ff and "rules" in ff else [])
+    nc, prop = o["ranking"].get("no_cap"), o["ranking"]["proposed"]
+    nc_rows = ([("Proposed ranker without the per-ZIP cap, NDCG@10 (distinct ZIP codes per list)",
+                 f"{nc['ndcg_at_10']:.3f} ({nc['distinct_zip_codes']:.1f}, against {prop['distinct_zip_codes']:.1f} with the cap)",
+                 "Section 7.6")] if nc else [])
     return [
         ("Raw records profiled", f"{o['records']['raw']:,}", "Section 1"),
         ("Records kept after cleaning", f"{o['records']['cleaned']:,} ({o['records']['retained_pct']}%)", "Section 2"),
@@ -91,7 +99,9 @@ def _summary_rows():
         ("Parser exact match, template queries", f"{main['exact_match_pct']}%", "Section 6.4"),
         ("Free-form queries with researcher-verified labels",
          f"{o['parser']['freeform_verified']['verified']} of {o['parser']['freeform_verified']['total']}", "Section 6.7"),
+        *ff_rows,
         (f"Proposed ranker NDCG@10 (relevance: {o['ranking']['relevance']})", f"{o['ranking']['proposed']['ndcg_at_10']:.3f}", "Section 7.6"),
+        *nc_rows,
         (f"Strongest baseline ({o['ranking']['best_baseline']}) NDCG@10", f"{o['ranking']['best']['ndcg_at_10']:.3f}", "Section 7.6"),
         ("Grounded explanations passing the deterministic check", f"{o['explanations']['grounded']['faithful_pct']:.0f}%", "Section 8.3"),
         ("Ungrounded explanations passing the deterministic check", f"{o['explanations']['ungrounded']['faithful_pct']:.0f}%", "Section 8.3"),
@@ -204,6 +214,19 @@ def summary_pdf():
                     Paragraph(caption, small), Spacer(1, 8)]
 
         test = o["model"]["test"]
+        rq, labels = o["parser"].get("researcher_queries"), o.get("researcher_labels") or {}
+        parser_text = (f"The parser was scored on template-generated queries and on free-form queries "
+                       f"({o['parser']['freeform_source']})"
+                       + (f"; the researcher also wrote {rq['queries']} requests" if rq else "") + "."
+                       if o["parser"]["freeform_verified"]["reportable"] else
+                       f"The parser was scored on template-generated queries; free-form queries "
+                       f"({o['parser']['freeform_source']}) are reported once enough labels are verified.")
+        cap_text = (" Without the per-ZIP cap the ranker scores a higher NDCG@10 but each list spans fewer ZIP codes, so "
+                    "the cap trades some relevance for locality diversity."
+                    if o["ranking"].get("no_cap") and o["ranking"]["no_cap"]["ndcg_at_10"] > o["ranking"]["proposed"]["ndcg_at_10"]
+                    else "")
+        rating_text = (" The author, the only human rater, also rated the grounded explanations twice."
+                       if labels.get("ratings") else "")
         story = [
             Paragraph(config.TITLE, h1),
             Paragraph("Summary of results · WQD7025 research project, Universiti Malaya", small),
@@ -219,10 +242,9 @@ def summary_pdf():
                 f"{o['model']['test_zips']:,} ZIP codes that took no part in training or model selection. Its test RMSE of "
                 f"${test['RMSE']:,.0f} compares with ${o['model']['test_locality_median']['RMSE']:,.0f} for the "
                 f"locality-median reference and ${o['model']['test_global_median']['RMSE']:,.0f} for the global-median "
-                f"baseline. The parser was scored on template-generated queries; free-form queries "
-                f"({o['parser']['freeform_source']}) are reported once enough labels are verified. Ranking relevance: "
-                f"{o['ranking']['relevance']}. Explanations were checked deterministically against their evidence, with an "
-                f"LLM judge as a supplement. The last page lists what still needs people.", body),
+                f"baseline. {parser_text} Ranking relevance: {o['ranking']['relevance']}.{cap_text} Explanations were "
+                f"checked deterministically against their evidence, with an LLM judge as a supplement.{rating_text} The "
+                f"last page lists what still needs people.", body),
             PageBreak(),
             Paragraph("Price model: all configurations on the held-out test set", h2),
             table([("Configuration", "MAE (USD)", "RMSE (USD)", "R²", "MdAPE (%)")] + [

@@ -61,17 +61,24 @@ export default async function render(root, ctx) {
     h("div", { class: "stack reveal" },
       h("p", { class: "eyebrow" }, "Price model"),
       h("h2", { class: "display-2" }, "It prices homes in ZIP codes it has never seen."),
-      h("p", { class: "lead" }, `${o.model.name} learned from sold homes only, then was tested once on ${fmt.int(o.model.test_records)} sales in ZIP codes held back from training. Its typical miss is ${fmt.usd(test.MdAE)}, and it cuts the locality median's error by ${fmt.num((1 - test.RMSE / o.model.test_locality_median.RMSE) * 100, 0)}%. With whole states held out, R² falls from ${o.model.transfer.zip.R2.toFixed(3)} to ${o.model.transfer.state.R2.toFixed(3)}, so estimates in segments with a high error carry a low-confidence flag.`),
+      h("p", { class: "lead" }, `${o.model.name} learned from sold homes only, then was tested once on ${fmt.int(o.model.test_records)} sales in ZIP codes held back from training. Its typical miss is ${fmt.usd(test.MdAE)}, and it cuts the locality median's error by ${fmt.num((1 - test.RMSE / o.model.test_locality_median.RMSE) * 100, 0)}%. With whole states held out, R² falls from ${o.model.transfer.zip.R2.toFixed(3)} to ${o.model.transfer.state.R2.toFixed(3)}, so estimates in segments with a high error, or in ZIP codes with fewer than ${o.model.flag_rule.min_sold_records_in_zip} sold training records, carry a low-confidence flag.`),
       h("p", null, h("a", { class: "link-arrow link-arrow--sm", href: "#/model" }, "See how it was chosen"))),
     h("div", { class: "panel reveal", style: { "--delay": "120ms" } }, levels))));
 
   // ------------------------------------------------------------------ RO2 intent parser
   const tpl = mainParser(o.parser.template), rulesT = o.parser.template[0], fv = o.parser.freeform_verified;
+  const ofParser = (rows, rules) => (rows || []).find((r) => (rules ? r.parser.startsWith("Rules") : r.parser === o.parser.main));
+  const ffMain = ofParser(o.parser.freeform_scores), ffRules = ofParser(o.parser.freeform_scores, true);
+  const rq = o.parser.researcher_queries, rqMain = rq && ofParser(rq.scores), rqRules = rq && ofParser(rq.scores, true);
+  const parserNote = (fv.reportable && ffMain && ffRules
+    ? `On the ${o.parser.freeform_queries} free-form queries, drafted by an AI assistant with every label checked by the researcher, exact match was ${fmt.pct(ffMain.exact_match_pct)} against ${fmt.pct(ffRules.exact_match_pct)} for the rules.`
+    : `Of the ${o.parser.freeform_queries} free-form queries, drafted by an AI assistant, ${fv.verified} have labels verified by the researcher, so no free-form accuracy is reported yet.`)
+    + (rqMain && rqRules ? ` On the ${rq.queries} requests the researcher wrote it was ${fmt.pct(rqMain.exact_match_pct)} against ${fmt.pct(rqRules.exact_match_pct)}.` : "");
   const parserChart = chartFrame({
     title: "Requests read exactly right",
     subtitle: `Share of the ${o.parser.queries} template-generated queries where every field matched the expected answer.`,
     csvName: "parser_exact_match",
-    note: `Of the ${o.parser.freeform_queries} free-form queries, drafted by an AI assistant, ${fv.verified} have labels verified by the researcher, so no free-form accuracy is reported yet.`,
+    note: parserNote,
     draw: (el) => bars(el, { format: (v) => fmt.pct(v), max: 100, labelWidth: "42%", valueWidth: "4rem", rows: [
       { label: "Rules (regular expressions)", value: rulesT.exact_match_pct, color: MUTED },
       { label: "Language model, strict schema", value: tpl.exact_match_pct, emphasis: true }] }),
@@ -102,17 +109,19 @@ export default async function render(root, ctx) {
       rows: rk.methods.map((r) => [r.method, r.ndcg_at_10.toFixed(3), r.precision_at_10.toFixed(3), r.constraint_satisfaction.toFixed(2), fmt.num(r.distinct_zip_codes, 1), fmt.num(r.flagged_estimate_pct, 1)]) }),
   });
   const ahead = prop.ndcg_at_10 > rk.best.ndcg_at_10, confirmed = !/noise|cannot be distinguished/.test(rk.reading);
+  const noCap = rk.no_cap, capCosts = Boolean(noCap) && noCap.ndcg_at_10 > prop.ndcg_at_10;
+  const relLabels = o.researcher_labels && o.researcher_labels.relevance;
   root.append(h("section", { class: "section band--inverse" }, h("div", { class: "container split" },
     h("div", { class: "stack reveal" },
       h("p", { class: "eyebrow" }, "Ranking"),
-      h("h2", { class: "display-2" }, ahead ? (confirmed ? "Ahead of every baseline." : "Ahead on average. Not yet a confirmed margin.") : `${SHORT[rk.best_baseline] || rk.best_baseline} scored higher. We report it.`),
-      h("p", { class: "lead" }, `On ${rk.requests} requests the proposed ranker scored ${prop.ndcg_at_10.toFixed(3)} against ${rk.best.ndcg_at_10.toFixed(3)} for the strongest baseline (${rk.best_baseline.toLowerCase()}); ${rk.reading}. Every listing it returned met the request, each list spanned ${fmt.num(prop.distinct_zip_codes, 1)} ZIP codes on average, and listings with a low-confidence estimate made up ${fmt.num(prop.flagged_estimate_pct, 1)}% of them.`),
-      h("p", { class: "caption" }, `Relevance comes from ${rk.relevance}. ${o.human_labels.relevance ? "Relevance labels from people were also entered and are scored in the notebook." : "No person has judged these lists yet."}`),
+      h("h2", { class: "display-2" }, capCosts ? "More localities for a little relevance." : ahead ? (confirmed ? "Ahead of every baseline." : "Ahead on average. Not yet a confirmed margin.") : `${SHORT[rk.best_baseline] || rk.best_baseline} scored higher. We report it.`),
+      h("p", { class: "lead" }, `On ${rk.requests} requests the proposed ranker scored ${prop.ndcg_at_10.toFixed(3)} with at most two listings per ZIP code, and each list spanned ${fmt.num(prop.distinct_zip_codes, 1)} ZIP codes on average.${capCosts ? ` Without that cap it scored ${noCap.ndcg_at_10.toFixed(3)}, the highest of all, but spanned only ${fmt.num(noCap.distinct_zip_codes, 1)} ZIP codes: the cap trades some relevance for locality diversity.` : ""} Against the strongest baseline (${rk.best_baseline.toLowerCase()}, ${rk.best.ndcg_at_10.toFixed(3)}), ${rk.reading}. Every listing it returned met the request, and listings with a low-confidence estimate made up ${fmt.num(prop.flagged_estimate_pct, 1)}% of them.`),
+      h("p", { class: "caption" }, `Relevance comes from ${rk.relevance}. ${relLabels ? `The author also graded ${relLabels.labelled} of the proposed listings: ${fmt.pct(relLabels.exact_agreement_pct, 0)} matched the rule's grade exactly and ${fmt.pct(relLabels.within_one_pct, 0)} within one grade (weighted kappa ${relLabels.weighted_kappa.toFixed(2)}), so the rule is a proxy, not a buyer's judgement.` : "No person has judged these lists yet."}`),
       h("p", null, h("a", { class: "link-arrow link-arrow--sm", href: "#/insights/ranking" }, "All seven methods and the weight sensitivity"))),
     h("div", { class: "panel reveal", style: { "--delay": "120ms" } }, methodChart))));
 
   // ------------------------------------------------------------------ RO4 explanations
-  const ex = o.explanations;
+  const ex = o.explanations, ratings = o.researcher_labels && o.researcher_labels.ratings;
   const quote = h("blockquote", { class: "explain__text" });
   const meta = h("p", { class: "caption" });
   const pick = (name) => {
@@ -131,7 +140,7 @@ export default async function render(root, ctx) {
     h("div", { class: "explain panel" },
       segmented(ex.auto.map((v) => ({ value: v.variant, label: v.variant })), "Grounded LLM", pick, { label: "Explanation variant" }),
       quote, meta),
-    h("p", { class: "caption" }, "The deterministic check compares every number, room count, direction and low-confidence note with the evidence object. The LLM judge is a supplement only; ratings by two people are planned and not yet collected.")))));
+    h("p", { class: "caption" }, `The deterministic check compares every number, room count, direction and low-confidence note with the evidence object. The LLM judge is a supplement only. ${ratings ? `The author rated all ${ratings.author_rated} grounded explanations twice, with mean faithfulness ${ratings.author_means.faithfulness.toFixed(2)} in the first round and ${ratings.round2_means.faithfulness.toFixed(2)} in the second, which showed the full evidence; no second rater took part.` : "Ratings by people are not yet collected."}`)))));
   pick("Grounded LLM");
 
   // ------------------------------------------------------------------ what still needs people
@@ -139,7 +148,7 @@ export default async function render(root, ctx) {
     h("div", { class: "stack reveal" },
       h("p", { class: "eyebrow" }, "Open items"),
       h("h2", { class: "display-2" }, "What still needs people."),
-      h("p", { class: "lead" }, Object.values(o.human_labels).some(Boolean) ? "The language-model calls are real. Some labels now come from people; each item below gives its status in this run." : "The language-model calls are real. The labels are not yet human: queries are generated or AI-drafted, relevance comes from an independent rule, and explanations are checked automatically."),
+      h("p", { class: "lead" }, Object.values(o.human_labels).some(Boolean) ? "The language-model calls are real. The researcher's own labels are now in, from one person only; each item below gives its status in this run." : "The language-model calls are real. The labels are not yet human: queries are generated or AI-drafted, relevance comes from an independent rule, and explanations are checked automatically."),
       h("p", null, h("a", { class: "link-arrow link-arrow--sm", href: "#/reports" }, "Download the full results"))),
     h("ul", { class: "hairline-list reveal", style: { "--delay": "120ms" } }, o.remaining_work.map((item) => h("li", null,
       h("strong", null, item.item), h("p", { class: "caption", style: { marginTop: "4px" } }, item["status in this run"])))))));

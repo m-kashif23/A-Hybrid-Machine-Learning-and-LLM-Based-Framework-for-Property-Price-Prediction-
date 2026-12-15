@@ -169,6 +169,7 @@ def overview():
     judge = _by(m["explanations"]["scores_shown"], "variant")
     transfer = {("zip" if r["grouping"].startswith("ZIP") else "state"): r for r in m["ro1_extra"]["zip_vs_state"]}
     verified = m["freeform_verified"]
+    people_queries, relevance, ratings = m.get("human_queries", {}), m.get("human_relevance", {}), m.get("human_ratings", {})
     return {
         "title": config.TITLE,
         "records": {"raw": m["obtain"]["raw_records"], "cleaned": m["scrub"]["cleaned_records"],
@@ -189,10 +190,17 @@ def overview():
                    "freeform_source": m["freeform"]["source"],
                    "freeform_verified": {"verified": verified["verified"], "total": verified["total"],
                                          "reportable": verified["reportable"], "scores": verified.get("scores", [])},
+                   "freeform_scores": m["freeform"].get("scores_shown", []) if verified["reportable"] else [],
+                   # requests written by the researcher, scored beside the free-form set (report Table 4.6)
+                   "researcher_queries": {"queries": people_queries.get("queries", 0),
+                                          "scores": people_queries.get("scores_shown", [])}
+                   if people_queries.get("provided") else None,
                    "llm_vs_rules": m["parser"]["llm_vs_rules_reading"], "end_to_end": m["end_to_end"]},
         "ranking": {"methods": [mean[k] for k in rk["methods"]], "std": [std[k] for k in rk["methods"]],
                     "proposed": mean[proposed], "proposed_std": std[proposed], "best_baseline": best,
                     "best": mean[best], "reading": rk["proposed_vs_best_reading"],
+                    # the same ranker without the per-ZIP cap: higher NDCG@10, fewer ZIP codes per list
+                    "no_cap": mean.get("Proposed, no per-ZIP cap"),
                     "base_reading": rk["proposed_vs_base_reading"], "relevance": rk["relevance"],
                     "requests": rk["requests"], "personas": rk["personas"], "by_profile": rk["ndcg_by_profile"],
                     "sensitivity": {"ndcg_range_cap2": m["sensitivity"]["ndcg_range_cap2"],
@@ -209,6 +217,13 @@ def overview():
         # Whether people's labels were found and scored in this run, so no page has to assert it by hand.
         "human_labels": {name: bool(m.get(f"human_{name}", {}).get("provided"))
                          for name in ("queries", "relevance", "claims", "ratings")},
+        # The researcher's own labels (one person, the author), as the report gives them in Sections 4.4 and 4.5.
+        "researcher_labels": {
+            "relevance": {k: relevance.get(k) for k in ("labelled", "weighted_kappa", "exact_agreement_pct",
+                                                        "within_one_pct", "human_precision_at_10")}
+            if relevance.get("provided") else None,
+            "ratings": {k: ratings.get(k) for k in ("author_rated", "author_means", "round2_rated", "round2_means")}
+            if ratings.get("provided") else None},
         "run": {"reference_date": m["run"]["analysis_reference_date"], "seed": m["run"]["random_seed"],
                 "figures": len(m["run"]["figures"]), "tables": len(m["run"]["tables"]),
                 "dataset_sha256": m["obtain"]["sha256"],
